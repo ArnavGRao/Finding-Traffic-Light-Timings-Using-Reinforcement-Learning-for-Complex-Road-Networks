@@ -1,5 +1,12 @@
-sumo-rl
-gymnasium
-numpy
-pandas
-streamlit
+sumo-rl>=1.4.0
+traci>=1.20.0
+gymnasium>=0.29.0
+torch>=2.1.0
+numpy>=1.24.0
+pandas>=2.0.0
+pyarrow>=14.0.0
+scipy>=1.11.0
+psutil>=5.9.0
+streamlit>=1.30.0
+# Optional 3x-10x headless speedup (match installed SUMO version; wrapper falls back to traci automatically):
+# pip install libsumo==1.28.0

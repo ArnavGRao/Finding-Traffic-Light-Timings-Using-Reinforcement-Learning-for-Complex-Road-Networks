@@ -1,0 +1,57 @@
+{
+  "arch_version": "v2",
+  "observation": {
+    "state_dim": 59,
+    "num_lanes": 12,
+    "max_lanes": 12,
+    "max_phases": 8,
+    "include_downstream": true,
+    "include_spatial_coords": true,
+    "max_lane_capacity_veh": 25.0,
+    "max_wait_norm_s": 120.0,
+    "max_green_norm_s": 60.0
+  },
+  "shield": {
+    "delta_time_s": 5,
+    "min_green_s": 15,
+    "yellow_s": 3,
+    "all_red_s": 2,
+    "max_wait_override_s": 120.0,
+    "mask_allow": 0.0,
+    "mask_block": -1000000000.0
+  },
+  "reward": {
+    "w1_queue": 0.25,
+    "w2_delay": 0.25,
+    "w3_starvation": 0.35,
+    "w4_throughput": 0.15,
+    "w5_spillback": 0.15,
+    "w_thresh_s": 60.0,
+    "alpha": 2.0,
+    "starvation_ratio_cap": 3.0,
+    "mean_scale_lanes": true,
+    "t_max_per_step": 10.0
+  },
+  "agent": {
+    "arch_version": "v2",
+    "hidden_dim": 256,
+    "lr": 0.0003,
+    "gamma": 0.99,
+    "tau": 0.005,
+    "batch_size": 256,
+    "batch_size_small_workers": 128,
+    "buffer_capacity": 350000,
+    "warmup_steps": 500,
+    "eps_start": 1.0,
+    "eps_end": 0.05,
+    "eps_decay_steps": 15000,
+    "grad_clip_norm": 10.0
+  },
+  "evaluation": {
+    "num_seeds": 50,
+    "seed_start": 1000,
+    "val_seed": 999,
+    "eval_every": 5,
+    "fixed_time_green_s": 30
+  }
+}

@@ -1,15 +1,20 @@
-"""Shared CLI specifications, environment builders, checkpointing, and rollout runners."""
+"""Shared CLI specifications, environment builders, checkpointing, and rollout runners.
+
+Note: sumo_rl is imported lazily inside build_experiment_env() so callers can run
+configure_sumo_backend() before sumo_rl reads LIBSUMO_AS_TRACI.
+"""
 
 from __future__ import annotations
 
 import csv
 import os
+import random
+import time
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 import numpy as np
-import sumo_rl
 import torch
 
 from src.agents import D3QNAgent
@@ -18,10 +23,59 @@ from src.baselines.max_pressure import MaxPressureController
 from src.baselines.vanilla_dqn import VanillaDQNAgent
 from src.env.wrapper import SafetyShieldedTrafficEnv
 from src.utils.contracts import EPISODE_SUMMARY_COLUMNS, OBS_DIM, load_default_config
+from src.utils.controllers import inspect_checkpoint_architecture
 from src.utils.metrics import METRIC_COLUMNS, TraCIMetricsLogger
 from src.utils.telemetry import TelemetryRecorder
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
+SEVEN_CORE_METRICS: tuple[str, ...] = (
+    "avg_vehicle_delay_s_per_veh",
+    "max_lane_wait_s",
+    "lane_wait_variance_s2",
+    "max_queue_vehicles",
+    "throughput_veh_per_hr",
+    "total_co2_g_per_km",
+    "oscillation_switches_per_hr",
+)
+
+MASTER_SUMMARY_COLUMNS: tuple[str, ...] = (
+    "network",
+    "model",
+    "model_name",
+    "demand_regime",
+    "n_seeds",
+    "is_complete_50_seeds",
+    "avg_vehicle_delay_s_per_veh_mean",
+    "avg_vehicle_delay_s_per_veh_std",
+    "max_lane_wait_s_mean",
+    "max_lane_wait_s_std",
+    "lane_wait_variance_s2_mean",
+    "lane_wait_variance_s2_std",
+    "max_queue_vehicles_mean",
+    "max_queue_vehicles_std",
+    "throughput_veh_per_hr_mean",
+    "throughput_veh_per_hr_std",
+    "total_co2_g_per_km_mean",
+    "total_co2_g_per_km_std",
+    "oscillation_switches_per_hr_mean",
+    "oscillation_switches_per_hr_std",
+)
+
+MASTER_PER_SEED_COLUMNS: tuple[str, ...] = (
+    "network",
+    "model",
+    "model_name",
+    "demand_regime",
+    "seed",
+    "avg_vehicle_delay_s_per_veh",
+    "max_lane_wait_s",
+    "lane_wait_variance_s2",
+    "max_queue_vehicles",
+    "throughput_veh_per_hr",
+    "total_co2_g_per_km",
+    "oscillation_switches_per_hr",
+)
 
 
 @dataclass(frozen=True)
@@ -129,6 +183,12 @@ NETWORK_SPECS: dict[str, dict[str, Any]] = {
 }
 
 
+def is_v2_config(cfg: dict[str, Any]) -> bool:
+    """Return True when the config targets the v2 architecture/pipeline."""
+    arch = cfg.get("arch_version", cfg.get("agent", {}).get("arch_version", "v1"))
+    return str(arch).strip().lower() == "v2"
+
+
 def resolve_network_paths(
     network: str,
     demand: str,
@@ -163,30 +223,72 @@ def build_experiment_env(
     route_file_override: str | None = None,
     use_gui: bool = False,
     validate_contracts: bool = False,
+    label: str | None = None,
+    startup_retries: int = 3,
 ) -> SafetyShieldedTrafficEnv:
     """Create a SafetyShieldedTrafficEnv configured for the requested model, network, and demand."""
+    import sumo_rl
+
     net_path, route_path, single_agent = resolve_network_paths(
         network, demand, route_file_override=route_file_override
     )
-    base_env = sumo_rl.SumoEnvironment(
-        net_file=str(net_path),
-        route_file=str(route_path),
-        single_agent=single_agent,
-        use_gui=use_gui,
-        num_seconds=int(num_seconds),
-        delta_time=int(cfg["shield"]["delta_time_s"]),
-        yellow_time=0,
-        min_green=0,
-        sumo_warnings=False,
-        additional_sumo_cmd="--no-step-log",
-    )
-    return SafetyShieldedTrafficEnv(
-        base_env,
-        cfg=cfg,
-        use_shield=model_cfg.use_shield,
-        reward_mode=model_cfg.reward_mode,
-        validate_contracts=validate_contracts,
-    )
+
+    last_exc: Exception | None = None
+    for attempt in range(max(1, int(startup_retries))):
+        try:
+            base_env = sumo_rl.SumoEnvironment(
+                net_file=str(net_path),
+                route_file=str(route_path),
+                single_agent=single_agent,
+                use_gui=use_gui,
+                num_seconds=int(num_seconds),
+                delta_time=int(cfg["shield"]["delta_time_s"]),
+                yellow_time=0,
+                min_green=0,
+                sumo_warnings=False,
+                additional_sumo_cmd="--no-step-log true --duration-log.disable true",
+            )
+            if label is not None:
+                base_env.label = f"{label}_{attempt}" if attempt > 0 else label
+            return SafetyShieldedTrafficEnv(
+                base_env,
+                cfg=cfg,
+                use_shield=model_cfg.use_shield,
+                reward_mode=model_cfg.reward_mode,
+                validate_contracts=validate_contracts,
+            )
+        except Exception as exc:
+            last_exc = exc
+            if attempt + 1 < startup_retries:
+                time.sleep(0.2 * (attempt + 1) + random.uniform(0.05, 0.25))
+
+    assert last_exc is not None
+    raise last_exc
+
+
+def reset_env_with_retry(
+    env: SafetyShieldedTrafficEnv,
+    *,
+    seed: int,
+    retries: int = 3,
+) -> tuple[Any, Any]:
+    """Reset a SUMO environment with bounded retries for transient TraCI port collisions."""
+    last_exc: Exception | None = None
+    for attempt in range(max(1, int(retries))):
+        try:
+            if attempt > 0 and hasattr(env.unwrapped, "label"):
+                env.unwrapped.label = f"{env.unwrapped.label}_r{attempt}"
+            return env.reset(seed=int(seed))
+        except Exception as exc:
+            last_exc = exc
+            try:
+                env.close()
+            except Exception:
+                pass
+            if attempt + 1 < retries:
+                time.sleep(0.2 * (attempt + 1) + random.uniform(0.05, 0.25))
+    assert last_exc is not None
+    raise last_exc
 
 
 def build_controller_or_agent(
@@ -194,17 +296,43 @@ def build_controller_or_agent(
     num_actions: int,
     cfg: dict[str, Any],
     *,
-    lr: float = 5e-4,
-    gamma: float = 0.99,
-    batch_size: int = 64,
-    buffer_capacity: int = 100_000,
-    eps_start: float = 1.0,
-    eps_end: float = 0.05,
-    eps_decay_steps: int = 25_000,
+    lr: float | None = None,
+    gamma: float | None = None,
+    tau: float | None = None,
+    batch_size: int | None = None,
+    buffer_capacity: int | None = None,
+    eps_start: float | None = None,
+    eps_end: float | None = None,
+    eps_decay_steps: int | None = None,
+    hidden_dim: int | None = None,
+    arch_version: str | None = None,
+    grad_clip_norm: float | None = None,
     green_duration_s: float | None = None,
     device: str | None = None,
 ) -> Any:
-    """Instantiate a baseline controller or trainable RL agent."""
+    """Instantiate a baseline controller or trainable RL agent using config defaults."""
+    agent_cfg = cfg.get("agent", {})
+    state_dim = int(cfg["observation"]["state_dim"])
+    resolved_hidden = int(hidden_dim if hidden_dim is not None else agent_cfg.get("hidden_dim", 128))
+    resolved_arch = str(
+        arch_version
+        if arch_version is not None
+        else agent_cfg.get("arch_version", cfg.get("arch_version", "v1"))
+    )
+    resolved_lr = float(lr if lr is not None else agent_cfg.get("lr", 5e-4))
+    resolved_gamma = float(gamma if gamma is not None else agent_cfg.get("gamma", 0.99))
+    resolved_tau = float(tau if tau is not None else agent_cfg.get("tau", 0.005))
+    resolved_batch = int(batch_size if batch_size is not None else agent_cfg.get("batch_size", 64))
+    resolved_cap = int(buffer_capacity if buffer_capacity is not None else agent_cfg.get("buffer_capacity", 100_000))
+    resolved_eps_start = float(eps_start if eps_start is not None else agent_cfg.get("eps_start", 1.0))
+    resolved_eps_end = float(eps_end if eps_end is not None else agent_cfg.get("eps_end", 0.05))
+    resolved_eps_decay = int(
+        eps_decay_steps if eps_decay_steps is not None else agent_cfg.get("eps_decay_steps", 25_000)
+    )
+    resolved_grad_clip = float(
+        grad_clip_norm if grad_clip_norm is not None else agent_cfg.get("grad_clip_norm", 10.0)
+    )
+
     if model_cfg.kind == "fixed_time":
         green_s = (
             float(green_duration_s)
@@ -216,30 +344,77 @@ def build_controller_or_agent(
         return MaxPressureController(min_green_s=float(cfg["shield"]["min_green_s"]))
     if model_cfg.kind == "vanilla_dqn":
         return VanillaDQNAgent(
-            state_dim=int(cfg["observation"]["state_dim"]),
+            state_dim=state_dim,
             num_actions=num_actions,
-            lr=lr,
-            gamma=gamma,
-            batch_size=batch_size,
-            buffer_capacity=buffer_capacity,
-            eps_start=eps_start,
-            eps_end=eps_end,
-            eps_decay_steps=eps_decay_steps,
+            hidden_dim=resolved_hidden,
+            lr=resolved_lr,
+            gamma=resolved_gamma,
+            batch_size=resolved_batch,
+            buffer_capacity=resolved_cap,
+            eps_start=resolved_eps_start,
+            eps_end=resolved_eps_end,
+            eps_decay_steps=resolved_eps_decay,
             device=device,
         )
     if model_cfg.kind == "d3qn":
         return D3QNAgent(
-            state_dim=int(cfg["observation"]["state_dim"]),
+            state_dim=state_dim,
             num_actions=num_actions,
-            lr=lr,
-            gamma=gamma,
-            batch_size=batch_size,
-            buffer_capacity=buffer_capacity,
+            hidden_dim=resolved_hidden,
+            lr=resolved_lr,
+            gamma=resolved_gamma,
+            tau=resolved_tau,
+            batch_size=resolved_batch,
+            buffer_capacity=resolved_cap,
             dueling=model_cfg.dueling,
             double_dqn=model_cfg.double_dqn,
+            grad_clip_norm=resolved_grad_clip,
+            arch_version=resolved_arch,
             device=device,
         )
     raise ValueError(f"Unsupported model kind: {model_cfg.kind}")
+
+
+def build_agent_from_checkpoint(
+    checkpoint_path: str | Path,
+    model_cfg: ModelConfig,
+    num_actions: int,
+    cfg: dict[str, Any],
+    *,
+    device: str = "cpu",
+) -> tuple[Any, dict[str, Any]]:
+    """Instantiate an RL agent matching a checkpoint's exact architecture and load its weights."""
+    ckpt_meta = inspect_checkpoint_architecture(
+        checkpoint_path,
+        default_state_dim=int(cfg["observation"]["state_dim"]),
+        default_num_actions=int(num_actions),
+        default_hidden_dim=int(cfg.get("agent", {}).get("hidden_dim", 128)),
+    )
+    if model_cfg.kind == "d3qn":
+        agent = D3QNAgent(
+            state_dim=ckpt_meta["state_dim"],
+            num_actions=ckpt_meta["num_actions"],
+            hidden_dim=ckpt_meta["hidden_dim"],
+            dueling=ckpt_meta.get("dueling", model_cfg.dueling),
+            double_dqn=ckpt_meta.get("double_dqn", model_cfg.double_dqn),
+            arch_version=ckpt_meta["arch_version"],
+            buffer_capacity=64,  # minimal allocation for evaluation-only workers
+            device=device,
+        )
+    elif model_cfg.kind == "vanilla_dqn":
+        agent = VanillaDQNAgent(
+            state_dim=ckpt_meta["state_dim"],
+            num_actions=ckpt_meta["num_actions"],
+            hidden_dim=ckpt_meta["hidden_dim"],
+            buffer_capacity=64,
+            device=device,
+        )
+    else:
+        raise ValueError(f"build_agent_from_checkpoint called on non-RL model kind: {model_cfg.kind}")
+
+    load_agent_checkpoint(checkpoint_path, agent, model_cfg)
+    agent.online_net.eval()
+    return agent, ckpt_meta
 
 
 def save_agent_checkpoint(
@@ -252,7 +427,7 @@ def save_agent_checkpoint(
     global_step: int,
     best_reward: float,
 ) -> None:
-    """Save an RL checkpoint atomically so Colab disconnects do not corrupt .pt files."""
+    """Save an RL checkpoint atomically with full architecture metadata."""
     path = Path(filepath)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_suffix(path.suffix + ".tmp")
@@ -267,6 +442,10 @@ def save_agent_checkpoint(
         "model": model_cfg.key,
         "network": network,
         "demand": demand,
+        "state_dim": int(getattr(agent, "state_dim", OBS_DIM)),
+        "hidden_dim": int(getattr(agent, "hidden_dim", 128)),
+        "num_actions": int(getattr(agent, "num_actions", 4)),
+        "arch_version": str(getattr(agent, "arch_version", "v1")),
     }
     if model_cfg.kind == "d3qn":
         payload.update(
@@ -301,7 +480,10 @@ def load_agent_checkpoint(
     else:
         agent.target_net.load_state_dict(ckpt["online_net"])
     if "optimizer" in ckpt and hasattr(agent, "optimizer"):
-        agent.optimizer.load_state_dict(ckpt["optimizer"])
+        try:
+            agent.optimizer.load_state_dict(ckpt["optimizer"])
+        except Exception:
+            pass
 
     if model_cfg.kind == "d3qn":
         agent.train_steps = int(ckpt.get("train_steps", 0))
@@ -312,6 +494,10 @@ def load_agent_checkpoint(
         "episode": int(ckpt.get("episode", -1)),
         "global_step": int(ckpt.get("global_step", 0)),
         "best_reward": float(ckpt.get("best_reward", -float("inf"))),
+        "arch_version": str(ckpt.get("arch_version", getattr(agent, "arch_version", "v1"))),
+        "state_dim": int(ckpt.get("state_dim", getattr(agent, "state_dim", OBS_DIM))),
+        "hidden_dim": int(ckpt.get("hidden_dim", getattr(agent, "hidden_dim", 128))),
+        "num_actions": int(ckpt.get("num_actions", getattr(agent, "num_actions", 4))),
     }
 
 
@@ -361,11 +547,12 @@ def run_episode(
     eps_start: float = 1.0,
     eps_end: float = 0.05,
     eps_decay_steps: int = 25_000,
+    updates_per_step: int = 1,
     record_telemetry: bool = False,
     episode_idx: int = 1,
 ) -> dict[str, Any]:
     """Run one SUMO episode (single- or multi-agent) with TraCIMetricsLogger attached."""
-    obs_out, info_out = env.reset(seed=seed)
+    obs_out, info_out = reset_env_with_retry(env, seed=seed)
     logger = TraCIMetricsLogger(env.unwrapped.sumo)
     env.set_substep_callback(logger.record_step)
 
@@ -378,7 +565,11 @@ def run_episode(
 
     recorder: TelemetryRecorder | None = None
     if record_telemetry and not env.is_multi_agent:
-        recorder = TelemetryRecorder(episode=episode_idx, delta_time_s=env.delta_time_s)
+        recorder = TelemetryRecorder(
+            episode=episode_idx,
+            delta_time_s=env.delta_time_s,
+            num_lanes=env.num_lanes,
+        )
         recorder.reset(episode=episode_idx, initial_info=info_map[env.ts_id])
 
     ep_reward = 0.0
@@ -387,27 +578,46 @@ def run_episode(
     decision_steps = 0
     epsilon = 0.0
     done = False
+    use_batched_act = (
+        env.is_multi_agent
+        and model_cfg.kind in ("d3qn", "vanilla_dqn")
+        and hasattr(controller, "act_batch")
+    )
+    last_info_map = info_map
 
     while not done:
         if train:
             decay_ratio = min(1.0, global_step / max(1, eps_decay_steps))
             epsilon = eps_start - decay_ratio * (eps_start - eps_end)
 
-        action_map: dict[str, int] = {}
-        for tid in env.ts_ids:
-            obs = obs_map[tid]
-            info = info_map[tid]
-            if model_cfg.kind == "fixed_time":
-                action = int(controller.select_action(info))
-            elif model_cfg.kind == "max_pressure":
-                action = int(controller.select_action(info, env))
-            elif model_cfg.kind == "vanilla_dqn":
-                action = int(controller.select_action(obs, deterministic=not train))
-            elif model_cfg.kind == "d3qn":
-                action = int(controller.act(obs, info["action_mask"], epsilon=epsilon if train else 0.0))
+        if use_batched_act:
+            obs_batch = np.stack([obs_map[tid] for tid in env.ts_ids], axis=0)
+            if model_cfg.kind == "d3qn":
+                mask_batch = np.stack([info_map[tid]["action_mask"] for tid in env.ts_ids], axis=0)
+                actions_arr = controller.act_batch(
+                    obs_batch,
+                    mask_batch,
+                    epsilon=epsilon if train else 0.0,
+                )
             else:
-                raise ValueError(f"Unsupported model kind: {model_cfg.kind}")
-            action_map[tid] = action
+                actions_arr = controller.act_batch(obs_batch, deterministic=not train)
+            action_map = {tid: int(actions_arr[i]) for i, tid in enumerate(env.ts_ids)}
+        else:
+            action_map = {}
+            for tid in env.ts_ids:
+                obs = obs_map[tid]
+                info = info_map[tid]
+                if model_cfg.kind == "fixed_time":
+                    action = int(controller.select_action(info))
+                elif model_cfg.kind == "max_pressure":
+                    action = int(controller.select_action(info, env))
+                elif model_cfg.kind == "vanilla_dqn":
+                    action = int(controller.select_action(obs, deterministic=not train))
+                elif model_cfg.kind == "d3qn":
+                    action = int(controller.act(obs, info["action_mask"], epsilon=epsilon if train else 0.0))
+                else:
+                    raise ValueError(f"Unsupported model kind: {model_cfg.kind}")
+                action_map[tid] = action
 
         if env.is_multi_agent:
             next_obs_map, reward_map, term_map, trunc_map, next_info_map = env.step(action_map)
@@ -451,29 +661,37 @@ def run_episode(
                     )
 
         if train:
+            n_updates = max(1, int(updates_per_step))
             if model_cfg.kind == "vanilla_dqn":
                 if len(controller.replay) >= max(controller.batch_size, warmup_steps):
-                    loss = controller.train_step()
-                    if loss is not None:
-                        losses.append(float(loss))
+                    for _ in range(n_updates):
+                        loss = controller.train_step()
+                        if loss is not None:
+                            losses.append(float(loss))
             elif model_cfg.kind == "d3qn":
                 if len(controller.replay_buffer) >= max(controller.batch_size, warmup_steps):
-                    metrics = controller.train_step()
-                    if metrics is not None:
-                        losses.append(float(metrics["loss"]))
+                    for _ in range(n_updates):
+                        metrics = controller.train_step()
+                        if metrics is not None:
+                            losses.append(float(metrics["loss"]))
 
         obs_map = next_obs_map
         info_map = next_info_map
+        last_info_map = next_info_map
         decision_steps += 1
         global_step += 1
 
     env.set_substep_callback(None)
     summary = logger.summary()
+    min_green_blocks = sum(int(last_info_map[tid].get("min_green_blocks", 0)) for tid in env.ts_ids)
+    starvation_overrides = sum(int(last_info_map[tid].get("starvation_overrides", 0)) for tid in env.ts_ids)
     return {
         "total_reward": float(ep_reward),
         "mean_loss": float(np.mean(losses)) if losses else 0.0,
         "epsilon": float(controller.current_epsilon() if model_cfg.kind == "vanilla_dqn" and train else epsilon),
         "blocked_switches": int(blocked_switches),
+        "min_green_blocks": int(min_green_blocks),
+        "starvation_overrides": int(starvation_overrides),
         "decision_steps": int(decision_steps),
         "global_step": int(global_step),
         "metrics_summary": summary,
@@ -500,3 +718,116 @@ def write_summary_aggregates_csv(
         os.fsync(stream.fileno())
     os.replace(tmp_path, path)
     return path
+
+
+def upsert_v2_master_csvs(
+    *,
+    v2_log_dir: str | Path,
+    network: str,
+    model_key: str,
+    model_display_name: str,
+    demand_regime: str,
+    per_seed_rows: list[dict[str, Any]],
+) -> tuple[Path, Path]:
+    """Atomically upsert evaluation results into v2_results_summary.csv and v2_all_eval_per_seed.csv.
+
+    Preserves rows from other networks, models, and demand regimes so separate regime
+    invocations merge cleanly without overwriting each other.
+    """
+    out_dir = Path(v2_log_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    summary_path = out_dir / "v2_results_summary.csv"
+    per_seed_path = out_dir / "v2_all_eval_per_seed.csv"
+
+    # 1. Upsert v2_all_eval_per_seed.csv by (network, model, demand_regime, seed)
+    per_seed_map: dict[tuple[str, str, str, int], dict[str, Any]] = {}
+    if per_seed_path.exists() and per_seed_path.stat().st_size > 0:
+        with per_seed_path.open("r", newline="", encoding="utf-8") as stream:
+            for existing in csv.DictReader(stream):
+                try:
+                    k = (
+                        str(existing["network"]),
+                        str(existing["model"]),
+                        str(existing["demand_regime"]),
+                        int(existing["seed"]),
+                    )
+                    per_seed_map[k] = dict(existing)
+                except (KeyError, ValueError):
+                    continue
+
+    for row in per_seed_rows:
+        seed_val = int(row["seed"])
+        regime_val = str(row.get("demand_regime", demand_regime))
+        merged = {
+            "network": network,
+            "model": model_key,
+            "model_name": model_display_name,
+            "demand_regime": regime_val,
+            "seed": seed_val,
+        }
+        for metric in SEVEN_CORE_METRICS:
+            merged[metric] = round(float(row[metric]), 4)
+        per_seed_map[(network, model_key, regime_val, seed_val)] = merged
+
+    ordered_per_seed = [
+        per_seed_map[k]
+        for k in sorted(per_seed_map.keys(), key=lambda x: (x[0], x[1], x[2], x[3]))
+    ]
+    tmp_ps = per_seed_path.with_suffix(".csv.tmp")
+    with tmp_ps.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(MASTER_PER_SEED_COLUMNS))
+        writer.writeheader()
+        for r in ordered_per_seed:
+            writer.writerow({col: r.get(col, "") for col in MASTER_PER_SEED_COLUMNS})
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(tmp_ps, per_seed_path)
+
+    # 2. Upsert v2_results_summary.csv by (network, model, demand_regime)
+    summary_rows_existing: list[dict[str, Any]] = []
+    if summary_path.exists() and summary_path.stat().st_size > 0:
+        with summary_path.open("r", newline="", encoding="utf-8") as stream:
+            summary_rows_existing = list(csv.DictReader(stream))
+
+    summary_key = (network, model_key, demand_regime)
+    n_seeds = len(per_seed_rows)
+    new_summary_row: dict[str, Any] = {
+        "network": network,
+        "model": model_key,
+        "model_name": model_display_name,
+        "demand_regime": demand_regime,
+        "n_seeds": n_seeds,
+        "is_complete_50_seeds": int(n_seeds >= 50),
+    }
+    for metric in SEVEN_CORE_METRICS:
+        vals = [float(r[metric]) for r in per_seed_rows if metric in r]
+        new_summary_row[f"{metric}_mean"] = round(float(np.mean(vals)), 4) if vals else 0.0
+        new_summary_row[f"{metric}_std"] = round(float(np.std(vals)), 4) if vals else 0.0
+
+    replaced = False
+    updated_summary: list[dict[str, Any]] = []
+    for existing in summary_rows_existing:
+        ekey = (
+            str(existing.get("network", "")),
+            str(existing.get("model", "")),
+            str(existing.get("demand_regime", "")),
+        )
+        if ekey == summary_key:
+            updated_summary.append(new_summary_row)
+            replaced = True
+        else:
+            updated_summary.append(existing)
+    if not replaced:
+        updated_summary.append(new_summary_row)
+
+    tmp_sum = summary_path.with_suffix(".csv.tmp")
+    with tmp_sum.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.DictWriter(stream, fieldnames=list(MASTER_SUMMARY_COLUMNS))
+        writer.writeheader()
+        for r in updated_summary:
+            writer.writerow({col: r.get(col, "") for col in MASTER_SUMMARY_COLUMNS})
+        stream.flush()
+        os.fsync(stream.fileno())
+    os.replace(tmp_sum, summary_path)
+
+    return summary_path, per_seed_path

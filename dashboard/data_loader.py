@@ -23,6 +23,7 @@ from src.utils.controllers import (
     discover_networks_and_routes,
     get_controller_availabilities,
     infer_network_and_demand,
+    inspect_checkpoint_architecture,
     make_traffic_env,
     resolve_controller_key,
 )
@@ -426,7 +427,16 @@ class LiveRolloutSession:
         self.error_message = None
         self.exported_files = None
 
-        self.cfg = load_default_config(str(config_path))
+        resolved_config_path = Path(config_path)
+        if checkpoint_path and resolved_config_path.name == "default.json":
+            try:
+                ckpt_meta = inspect_checkpoint_architecture(checkpoint_path)
+                v2_cfg_path = REPO_ROOT / "configs" / "resco_4x4_v2.json"
+                if ckpt_meta.get("arch_version") == "v2" and v2_cfg_path.exists():
+                    resolved_config_path = v2_cfg_path
+            except Exception:
+                pass
+        self.cfg = load_default_config(str(resolved_config_path))
         resolved_key = resolve_controller_key(controller_key)
         spec = CONTROLLER_SPECS[resolved_key]
 
@@ -445,7 +455,7 @@ class LiveRolloutSession:
             f"live_{self.controller_key}_{self.network_name}_{self.demand_regime}_seed{self.seed}"
         )
 
-        self.recorder = TelemetryRecorder(episode=1, delta_time_s=float(self.delta_time_s))
+        self.recorder = TelemetryRecorder(episode=1, delta_time_s=float(self.delta_time_s), cfg=self.cfg)
         try:
             self.env = make_traffic_env(
                 cfg=self.cfg,

@@ -7,7 +7,6 @@ from pathlib import Path
 from typing import Any, Callable, Protocol
 
 import numpy as np
-import sumo_rl
 import torch
 
 from src.baselines.fixed_time import FixedTimeController
@@ -344,6 +343,63 @@ def detect_d3qn_agent_class() -> tuple[type[Any] | None, str | None]:
     return None, None
 
 
+def inspect_checkpoint_architecture(
+    checkpoint_path: str | Path,
+    default_state_dim: int = OBS_DIM,
+    default_num_actions: int = 4,
+    default_hidden_dim: int = 128,
+) -> dict[str, Any]:
+    """Read or infer (state_dim, hidden_dim, num_actions, arch_version, dueling, double_dqn) from a .pt checkpoint."""
+    try:
+        ckpt = torch.load(str(checkpoint_path), map_location="cpu", weights_only=True)
+    except Exception:
+        ckpt = torch.load(str(checkpoint_path), map_location="cpu")
+
+    meta: dict[str, Any] = {
+        "state_dim": int(default_state_dim),
+        "hidden_dim": int(default_hidden_dim),
+        "num_actions": int(default_num_actions),
+        "arch_version": "v1",
+        "dueling": True,
+        "double_dqn": True,
+    }
+    if not isinstance(ckpt, dict):
+        return meta
+
+    state_dict = ckpt.get("online_net") if isinstance(ckpt.get("online_net"), dict) else ckpt
+    if isinstance(state_dict, dict):
+        if "feature_layer.0.weight" in state_dict:
+            w0 = state_dict["feature_layer.0.weight"]
+            meta["hidden_dim"] = int(w0.shape[0])
+            meta["state_dim"] = int(w0.shape[1])
+            # v2 places LayerNorm at feature_layer.1 (1D weight); v1 has ReLU there and Linear at index 2.
+            has_ln = "feature_layer.1.weight" in state_dict and state_dict["feature_layer.1.weight"].ndim == 1
+            meta["arch_version"] = "v2" if has_ln else "v1"
+        elif "net.0.weight" in state_dict:
+            w0 = state_dict["net.0.weight"]
+            meta["hidden_dim"] = int(w0.shape[0])
+            meta["state_dim"] = int(w0.shape[1])
+            meta["dueling"] = False
+        if "advantage_stream.2.weight" in state_dict:
+            meta["num_actions"] = int(state_dict["advantage_stream.2.weight"].shape[0])
+        elif "net.4.weight" in state_dict:
+            meta["num_actions"] = int(state_dict["net.4.weight"].shape[0])
+
+    if "state_dim" in ckpt:
+        meta["state_dim"] = int(ckpt["state_dim"])
+    if "hidden_dim" in ckpt:
+        meta["hidden_dim"] = int(ckpt["hidden_dim"])
+    if "num_actions" in ckpt:
+        meta["num_actions"] = int(ckpt["num_actions"])
+    if "arch_version" in ckpt:
+        meta["arch_version"] = str(ckpt["arch_version"])
+    if "dueling" in ckpt:
+        meta["dueling"] = bool(ckpt["dueling"])
+    if "double_dqn" in ckpt:
+        meta["double_dqn"] = bool(ckpt["double_dqn"])
+    return meta
+
+
 def _instantiate_d3qn_from_checkpoint(
     agent_cls: type[Any],
     checkpoint_path: Path,
@@ -351,7 +407,7 @@ def _instantiate_d3qn_from_checkpoint(
     cfg: dict[str, Any],
     spec: ControllerSpec,
 ) -> ControllerAdapter:
-    """Instantiate a discovered D3QNAgent class and load checkpoint weights."""
+    """Instantiate a discovered D3QNAgent class using checkpoint metadata and load weights."""
     if not checkpoint_path.exists():
         raise FileNotFoundError(f"D3QN checkpoint not found: {checkpoint_path}")
 
@@ -359,16 +415,31 @@ def _instantiate_d3qn_from_checkpoint(
         agent = agent_cls.from_checkpoint(str(checkpoint_path))
         return D3QNControllerAdapter(agent, spec.display_name)
 
+    ckpt_meta = inspect_checkpoint_architecture(
+        checkpoint_path,
+        default_state_dim=int(cfg.get("observation", {}).get("state_dim", OBS_DIM)),
+        default_num_actions=num_actions,
+        default_hidden_dim=int(cfg.get("agent", {}).get("hidden_dim", 128)),
+    )
+
     init_params = inspect.signature(agent_cls.__init__).parameters
     init_kwargs: dict[str, Any] = {}
     if "state_dim" in init_params:
-        init_kwargs["state_dim"] = OBS_DIM
+        init_kwargs["state_dim"] = ckpt_meta["state_dim"]
     if "obs_dim" in init_params:
-        init_kwargs["obs_dim"] = OBS_DIM
+        init_kwargs["obs_dim"] = ckpt_meta["state_dim"]
     if "num_actions" in init_params:
-        init_kwargs["num_actions"] = num_actions
+        init_kwargs["num_actions"] = ckpt_meta["num_actions"]
     if "action_dim" in init_params:
-        init_kwargs["action_dim"] = num_actions
+        init_kwargs["action_dim"] = ckpt_meta["num_actions"]
+    if "hidden_dim" in init_params:
+        init_kwargs["hidden_dim"] = ckpt_meta["hidden_dim"]
+    if "arch_version" in init_params:
+        init_kwargs["arch_version"] = ckpt_meta["arch_version"]
+    if "dueling" in init_params:
+        init_kwargs["dueling"] = ckpt_meta["dueling"]
+    if "double_dqn" in init_params:
+        init_kwargs["double_dqn"] = ckpt_meta["double_dqn"]
     if "cfg" in init_params:
         init_kwargs["cfg"] = cfg
     if "config" in init_params:
@@ -381,7 +452,7 @@ def _instantiate_d3qn_from_checkpoint(
         agent.load(str(checkpoint_path))
     else:
         device = getattr(agent, "device", "cpu")
-        ckpt = torch.load(str(checkpoint_path), map_location=device)
+        ckpt = torch.load(str(checkpoint_path), map_location=device, weights_only=True)
         net = getattr(agent, "online_net", None) or getattr(agent, "q_network", None)
         if net is None:
             raise AttributeError("Unable to load checkpoint into D3QNAgent (no load() or online_net).")
@@ -595,6 +666,8 @@ def make_traffic_env(
     single_agent: bool | None = None,
 ) -> SafetyShieldedTrafficEnv:
     """Create a headless SafetyShieldedTrafficEnv configured with matching shield/reward flags."""
+    import sumo_rl
+
     dt = int(delta_time_s if delta_time_s is not None else cfg["shield"]["delta_time_s"])
     resolved_single = (
         bool(single_agent)
@@ -611,7 +684,7 @@ def make_traffic_env(
         yellow_time=0,
         min_green=0,
         sumo_warnings=False,
-        additional_sumo_cmd="--no-step-log",
+        additional_sumo_cmd="--no-step-log true --duration-log.disable true",
     )
     return SafetyShieldedTrafficEnv(
         base_env,

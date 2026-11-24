@@ -370,9 +370,20 @@ def reconstruct_phase_audit(
 class TelemetryRecorder:
     """Reusable recorder collecting per-step contract telemetry and episode summaries."""
 
-    def __init__(self, episode: int = 1, delta_time_s: float = 5.0):
+    def __init__(
+        self,
+        episode: int = 1,
+        delta_time_s: float = 5.0,
+        num_lanes: int = NUM_LANES,
+        cfg: dict[str, Any] | None = None,
+    ):
         self.episode = int(episode)
         self.delta_time_s = float(delta_time_s)
+        if cfg is not None and "observation" in cfg:
+            obs_cfg = cfg["observation"]
+            self.num_lanes = int(obs_cfg.get("max_lanes", obs_cfg.get("num_lanes", num_lanes)))
+        else:
+            self.num_lanes = int(num_lanes)
         self.records: list[StepRecord] = []
         self.initial_sim_time: float = 0.0
         self.lane_ids: tuple[str, ...] = ()
@@ -404,8 +415,8 @@ class TelemetryRecorder:
         """Collect one step record from SafetyShieldedTrafficEnv info and reward."""
         ep = self.episode if episode is None else int(episode)
         lane_ids = tuple(str(x) for x in info["lane_ids"])
-        if len(lane_ids) != NUM_LANES:
-            raise ValueError(f"Expected {NUM_LANES} lanes in info['lane_ids'], got {len(lane_ids)}")
+        if len(lane_ids) != self.num_lanes:
+            raise ValueError(f"Expected {self.num_lanes} lanes in info['lane_ids'], got {len(lane_ids)}")
         if not self.lane_ids:
             self.lane_ids = lane_ids
 

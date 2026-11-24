@@ -25,6 +25,12 @@ def load_default_config(path: str = "configs/default.json") -> dict:
         return json.load(f)
 
 
+def get_config_num_lanes(cfg: dict) -> int:
+    """Read configured lane count supporting both 'max_lanes' (v2) and 'num_lanes' (v1)."""
+    obs_cfg = cfg["observation"]
+    return int(obs_cfg.get("max_lanes", obs_cfg["num_lanes"]))
+
+
 # Contract 2: Standardized Gymnasium Step `info` Dictionary
 class StepInfo(TypedDict):
     sim_time: float
@@ -89,10 +95,28 @@ def validate_step_contract(
     action_mask: np.ndarray,
     info: dict,
     num_green_phases: int,
+    *,
+    obs_dim: int | None = None,
+    num_lanes: int | None = None,
+    cfg: dict | None = None,
 ) -> None:
     """Asserts that an environment step satisfies all three interface contracts."""
-    if not isinstance(obs, np.ndarray) or obs.shape != (OBS_DIM,) or obs.dtype != np.float32:
-        raise ValueError(f"obs must be float32 ndarray of shape ({OBS_DIM},), got {type(obs)} {getattr(obs, 'shape', None)} {getattr(obs, 'dtype', None)}")
+    expected_obs_dim = (
+        int(obs_dim)
+        if obs_dim is not None
+        else (int(cfg["observation"]["state_dim"]) if cfg is not None else OBS_DIM)
+    )
+    expected_num_lanes = (
+        int(num_lanes)
+        if num_lanes is not None
+        else (get_config_num_lanes(cfg) if cfg is not None else NUM_LANES)
+    )
+
+    if not isinstance(obs, np.ndarray) or obs.shape != (expected_obs_dim,) or obs.dtype != np.float32:
+        raise ValueError(
+            f"obs must be float32 ndarray of shape ({expected_obs_dim},), "
+            f"got {type(obs)} {getattr(obs, 'shape', None)} {getattr(obs, 'dtype', None)}"
+        )
 
     if not np.all(np.isfinite(obs)):
         raise ValueError("obs contains NaN or Inf values")
@@ -116,5 +140,5 @@ def validate_step_contract(
         raise KeyError(f"Step info missing required contract keys: {sorted(missing_keys)}")
 
     for list_key in ("lane_ids", "lane_vehicle_counts", "lane_queues", "lane_delays", "lane_max_waits"):
-        if len(info[list_key]) != NUM_LANES:
-            raise ValueError(f"info['{list_key}'] must have length {NUM_LANES}, got {len(info[list_key])}")
+        if len(info[list_key]) != expected_num_lanes:
+            raise ValueError(f"info['{list_key}'] must have length {expected_num_lanes}, got {len(info[list_key])}")

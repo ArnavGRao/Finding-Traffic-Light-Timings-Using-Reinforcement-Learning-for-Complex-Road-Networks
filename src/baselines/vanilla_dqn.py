@@ -50,6 +50,7 @@ class VanillaDQNAgent:
         self,
         state_dim: int = 33,
         num_actions: int = 4,
+        hidden_dim: int = 128,
         lr: float = 1e-3,
         gamma: float = 0.99,
         batch_size: int = 64,
@@ -60,7 +61,9 @@ class VanillaDQNAgent:
         eps_decay_steps: int = 5_000,
         device: str | None = None,
     ):
-        self.num_actions = num_actions
+        self.state_dim = int(state_dim)
+        self.num_actions = int(num_actions)
+        self.hidden_dim = int(hidden_dim)
         self.gamma = gamma
         self.batch_size = batch_size
         self.target_sync_steps = target_sync_steps
@@ -72,8 +75,8 @@ class VanillaDQNAgent:
         self.device = torch.device(
             device if device else ("cuda" if torch.cuda.is_available() else "cpu")
         )
-        self.online_net = QNetwork(state_dim, num_actions).to(self.device)
-        self.target_net = QNetwork(state_dim, num_actions).to(self.device)
+        self.online_net = QNetwork(self.state_dim, self.num_actions, self.hidden_dim).to(self.device)
+        self.target_net = QNetwork(self.state_dim, self.num_actions, self.hidden_dim).to(self.device)
         self.target_net.load_state_dict(self.online_net.state_dict())
         self.target_net.eval()
 
@@ -93,6 +96,38 @@ class VanillaDQNAgent:
             state_t = torch.as_tensor(obs, dtype=torch.float32, device=self.device).unsqueeze(0)
             q_values = self.online_net(state_t)
             return int(torch.argmax(q_values, dim=1).item())
+
+    @torch.no_grad()
+    def act_batch(
+        self,
+        states: np.ndarray | torch.Tensor,
+        action_masks: np.ndarray | torch.Tensor | None = None,
+        epsilon: float | None = None,
+        deterministic: bool = False,
+    ) -> np.ndarray:
+        """Select unmasked epsilon-greedy actions for a batch of states in one forward pass."""
+        if isinstance(states, torch.Tensor):
+            states_t = states.to(device=self.device, dtype=torch.float32)
+        else:
+            states_t = torch.as_tensor(np.asarray(states, dtype=np.float32), dtype=torch.float32, device=self.device)
+        if states_t.ndim == 1:
+            states_t = states_t.unsqueeze(0)
+        batch_size = int(states_t.shape[0])
+        if batch_size == 0:
+            return np.empty((0,), dtype=np.int64)
+
+        eps = 0.0 if deterministic else (self.current_epsilon() if epsilon is None else float(epsilon))
+        if not deterministic:
+            self.step_count += batch_size
+
+        q_values = self.online_net(states_t)
+        actions = torch.argmax(q_values, dim=-1).detach().cpu().numpy().astype(np.int64, copy=True)
+        if eps > 0.0:
+            explore_flags = np.random.rand(batch_size) < eps
+            n_exp = int(np.sum(explore_flags))
+            if n_exp > 0:
+                actions[explore_flags] = np.random.randint(0, self.num_actions, size=n_exp, dtype=np.int64)
+        return actions
 
     def store_transition(self, state, action, reward, next_state, done) -> None:
         self.replay.push(state, action, reward, next_state, done)
@@ -131,12 +166,15 @@ class VanillaDQNAgent:
                 "target_net": self.target_net.state_dict(),
                 "optimizer": self.optimizer.state_dict(),
                 "step_count": self.step_count,
+                "state_dim": self.state_dim,
+                "hidden_dim": self.hidden_dim,
+                "num_actions": self.num_actions,
             },
             path,
         )
 
     def load(self, path: str) -> None:
-        ckpt = torch.load(path, map_location=self.device)
+        ckpt = torch.load(path, map_location=self.device, weights_only=True)
         self.online_net.load_state_dict(ckpt["online_net"])
         self.target_net.load_state_dict(ckpt["target_net"])
         self.optimizer.load_state_dict(ckpt["optimizer"])

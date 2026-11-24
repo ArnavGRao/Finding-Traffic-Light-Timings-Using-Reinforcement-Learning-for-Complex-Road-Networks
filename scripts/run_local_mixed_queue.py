@@ -1,10 +1,16 @@
-"""Resumable sequential/parallel local queue runner for mixed-demand RL models."""
+"""Resumable sequential/parallel local queue runner for mixed-demand RL models.
+
+Cross-platform (Windows 10/11, Linux, macOS): uses psutil for process cleanup instead of
+POSIX-only pkill, and supports routing v2 runs cleanly to outputs/checkpoints/v2 and
+outputs/logs/v2 without overwriting v1 artifacts.
+"""
 
 from __future__ import annotations
 
 import argparse
 import csv
 import gc
+import multiprocessing
 import os
 import shutil
 import signal
@@ -24,7 +30,13 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from src.utils.contracts import EPISODE_SUMMARY_COLUMNS
+from src.utils.contracts import EPISODE_SUMMARY_COLUMNS, load_default_config
+from src.utils.hardware import cleanup_sumo_processes
+
+try:
+    import psutil  # type: ignore[import-untyped]
+except ImportError:
+    psutil = None  # type: ignore[assignment]
 
 MODEL_VARIANTS: tuple[str, ...] = (
     "vanilla_dqn",
@@ -54,7 +66,7 @@ SEVEN_METRICS: tuple[str, ...] = (
     "oscillation_switches_per_hr",
 )
 
-# Identical hyperparameters to Colab runner
+# Default hyperparameters (v1 baseline; v2 runs read lr/batch/buffer/decay from config)
 HPARAMS: dict[str, Any] = {
     "demand": "mixed",
     "episodes": 60,
@@ -179,14 +191,29 @@ def _is_training_complete(run_dir: Path, target_episodes: int) -> bool:
         return False
 
 
-def _model_paths(outputs_root: Path, network: str, model_variant: str) -> dict[str, Any]:
-    ckpt_dir = outputs_root / "checkpoints" / network / "mixed" / model_variant
-    run_dir = ckpt_dir / f"{model_variant}_{network}_mixed"
-    train_log_dir = outputs_root / "logs" / "training" / network / "mixed" / model_variant
-    eval_regime_dirs = {
-        regime: outputs_root / "logs" / "eval_50_seeds" / network / regime / model_variant
-        for regime in EVAL_REGIMES
-    }
+def _model_paths(
+    outputs_root: Path,
+    network: str,
+    model_variant: str,
+    *,
+    v2_mode: bool = False,
+) -> dict[str, Any]:
+    if v2_mode:
+        ckpt_dir = outputs_root / "checkpoints" / "v2" / network / "mixed" / model_variant
+        run_dir = ckpt_dir / f"{model_variant}_{network}_mixed"
+        train_log_dir = outputs_root / "logs" / "v2" / "training" / network / "mixed" / model_variant
+        eval_regime_dirs = {
+            regime: outputs_root / "logs" / "v2" / "eval_50_seeds" / network / regime / model_variant
+            for regime in EVAL_REGIMES
+        }
+    else:
+        ckpt_dir = outputs_root / "checkpoints" / network / "mixed" / model_variant
+        run_dir = ckpt_dir / f"{model_variant}_{network}_mixed"
+        train_log_dir = outputs_root / "logs" / "training" / network / "mixed" / model_variant
+        eval_regime_dirs = {
+            regime: outputs_root / "logs" / "eval_50_seeds" / network / regime / model_variant
+            for regime in EVAL_REGIMES
+        }
     return {
         "ckpt_dir": ckpt_dir,
         "run_dir": run_dir,
@@ -204,14 +231,53 @@ def _is_model_complete(paths: dict[str, Any]) -> bool:
 
 
 def _terminate_process_group(proc: subprocess.Popen[str]) -> None:
+    """Terminate a child process and its descendants cleanly on both Windows and POSIX."""
     if proc.poll() is not None:
         return
+
+    if psutil is not None:
+        try:
+            parent = psutil.Process(proc.pid)
+            children = parent.children(recursive=True)
+            for child in children:
+                try:
+                    child.terminate()
+                except (psutil.NoSuchProcess, psutil.AccessDenied):
+                    pass
+            try:
+                parent.terminate()
+            except (psutil.NoSuchProcess, psutil.AccessDenied):
+                pass
+            _, alive = psutil.wait_procs([*children, parent], timeout=5)
+            for p in alive:
+                try:
+                    p.kill()
+                except (psutil.NoSuchProcess, psutil.AccessDenied):
+                    pass
+            return
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            return
+        except Exception:
+            pass
+
+    if sys.platform != "win32" and hasattr(os, "killpg"):
+        try:
+            os.killpg(proc.pid, signal.SIGTERM)
+            proc.wait(timeout=5)
+            return
+        except Exception:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+                return
+            except Exception:
+                pass
+
     try:
-        os.killpg(proc.pid, signal.SIGTERM)
+        proc.terminate()
         proc.wait(timeout=5)
     except Exception:
         try:
-            os.killpg(proc.pid, signal.SIGKILL)
+            proc.kill()
         except Exception:
             pass
 
@@ -229,19 +295,21 @@ def _run_subprocess_with_retries(
     env.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
     worker_log_path.parent.mkdir(parents=True, exist_ok=True)
 
+    popen_kwargs: dict[str, Any] = {
+        "cwd": str(REPO_ROOT),
+        "env": env,
+        "stdout": subprocess.PIPE,
+        "stderr": subprocess.STDOUT,
+        "text": True,
+        "bufsize": 1,
+    }
+    if sys.platform != "win32":
+        popen_kwargs["start_new_session"] = True
+
     last_exc: Exception | None = None
     for attempt in range(1, max_retries + 2):
         _log(f">>> (attempt {attempt}/{max_retries + 1}) {' '.join(cmd)}", prefix=model_prefix)
-        proc = subprocess.Popen(
-            cmd,
-            cwd=str(REPO_ROOT),
-            env=env,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            text=True,
-            bufsize=1,
-            start_new_session=True,
-        )
+        proc = subprocess.Popen(cmd, **popen_kwargs)
         try:
             with worker_log_path.open("a", encoding="utf-8") as log_f:
                 log_f.write(f"\n=== [{_utc_now()}] attempt {attempt}: {' '.join(cmd)} ===\n")
@@ -253,7 +321,6 @@ def _run_subprocess_with_retries(
                         continue
                     log_f.write(line + "\n")
                     log_f.flush()
-                    # Suppress noisy SUMO retry/step-0 lines from shared stdout; keep them in worker.log
                     if line.startswith(" Retrying in ") or line.startswith("Step #"):
                         continue
                     _log(line, prefix=model_prefix)
@@ -325,15 +392,18 @@ def _build_and_print_leaderboard(
     outputs_root: Path,
     network: str,
     models: list[str],
+    *,
+    v2_mode: bool = False,
 ) -> Path:
-    leaderboard_csv = outputs_root / "logs" / f"{network}_mixed_leaderboard.csv"
+    logs_dir = outputs_root / "logs" / "v2" if v2_mode else outputs_root / "logs"
+    leaderboard_csv = logs_dir / f"{network}_mixed_leaderboard.csv"
     fieldnames = ["network", "model", "regime", "n_seeds"]
     for metric in SEVEN_METRICS:
         fieldnames.extend([f"{metric}_mean", f"{metric}_std"])
 
     rows: list[dict[str, Any]] = []
     for model_variant in models:
-        paths = _model_paths(outputs_root, network, model_variant)
+        paths = _model_paths(outputs_root, network, model_variant, v2_mode=v2_mode)
         for regime in EVAL_REGIMES:
             summary_csv = paths["eval_regime_dirs"][regime] / "summary_mu_sigma.csv"
             combined_csv = paths["eval_regime_dirs"][regime] / "combined_50_seeds.csv"
@@ -361,7 +431,8 @@ def _build_and_print_leaderboard(
 
     _atomic_write_csv(leaderboard_csv, fieldnames, rows)
 
-    title = f"{network.upper().replace('_', '-')} MIXED-DEMAND 50-SEED LEADERBOARD (mean +/- std)"
+    tag = "V2 " if v2_mode else ""
+    title = f"{tag}{network.upper().replace('_', '-')} MIXED-DEMAND 50-SEED LEADERBOARD (mean +/- std)"
     _log("\n" + "=" * 112)
     _log(title)
     _log("=" * 112)
@@ -392,6 +463,10 @@ def _run_single_model(
     outputs_root: Path,
     network: str,
     model_variant: str,
+    config_path: Path,
+    v2_mode: bool,
+    backend: str,
+    env_workers: str,
     status_csv: Path,
     status_map: dict[tuple[str, str], dict[str, Any]],
     ordered_keys: list[tuple[str, str]],
@@ -399,7 +474,7 @@ def _run_single_model(
     stagger_s: float,
 ) -> bool:
     """Train and 50-seed evaluate one model with per-stage resume & retry. Returns True on success."""
-    paths = _model_paths(outputs_root, network, model_variant)
+    paths = _model_paths(outputs_root, network, model_variant, v2_mode=v2_mode)
     ckpt_dir: Path = paths["ckpt_dir"]
     run_dir: Path = paths["run_dir"]
     train_log_dir: Path = paths["train_log_dir"]
@@ -464,6 +539,7 @@ def _run_single_model(
                 "-u",
                 "-m",
                 "scripts.train",
+                "--config", str(config_path),
                 "--model", model_variant,
                 "--network", network,
                 "--demand", str(HPARAMS["demand"]),
@@ -473,17 +549,25 @@ def _run_single_model(
                 "--checkpoint-every", str(HPARAMS["checkpoint_every"]),
                 "--eval-every", str(HPARAMS["eval_every"]),
                 "--val-seed", str(HPARAMS["val_seed"]),
-                "--lr", str(HPARAMS["lr"]),
-                "--gamma", str(HPARAMS["gamma"]),
-                "--batch-size", str(HPARAMS["batch_size"]),
-                "--buffer-capacity", str(HPARAMS["buffer_capacity"]),
-                "--warmup-steps", str(HPARAMS["warmup_steps"]),
-                "--eps-start", str(HPARAMS["eps_start"]),
-                "--eps-end", str(HPARAMS["eps_end"]),
-                "--eps-decay-steps", str(HPARAMS["eps_decay_steps"]),
+                "--backend", backend,
+                "--workers", env_workers,
                 "--output-dir", str(ckpt_dir),
                 "--resume",
             ]
+            # For legacy v1 runs, preserve exact Colab HPARAMS overrides; v2 reads them from config.
+            if not v2_mode:
+                train_cmd.extend(
+                    [
+                        "--lr", str(HPARAMS["lr"]),
+                        "--gamma", str(HPARAMS["gamma"]),
+                        "--batch-size", str(HPARAMS["batch_size"]),
+                        "--buffer-capacity", str(HPARAMS["buffer_capacity"]),
+                        "--warmup-steps", str(HPARAMS["warmup_steps"]),
+                        "--eps-start", str(HPARAMS["eps_start"]),
+                        "--eps-end", str(HPARAMS["eps_end"]),
+                        "--eps-decay-steps", str(HPARAMS["eps_decay_steps"]),
+                    ]
+                )
             _run_subprocess_with_retries(
                 train_cmd,
                 model_prefix=model_variant,
@@ -492,7 +576,7 @@ def _run_single_model(
             )
         train_wall_s = time.time() - t_train
 
-        # 2. Copy training logs into outputs/logs/training/...
+        # 2. Copy training logs
         _copy_training_logs(run_dir, train_log_dir)
 
         if not best_ckpt.exists():
@@ -519,6 +603,7 @@ def _run_single_model(
                 "-u",
                 "-m",
                 "scripts.evaluate",
+                "--config", str(config_path),
                 "--model", model_variant,
                 "--network", network,
                 "--demand", regime,
@@ -526,10 +611,14 @@ def _run_single_model(
                 "--seed-start", str(seed_start),
                 "--num-seconds", str(HPARAMS["num_seconds"]),
                 "--checkpoint", str(best_ckpt),
+                "--backend", backend,
+                "--workers", env_workers,
                 "--output-dir", str(slice_dir),
                 "--resume",
                 "--save-telemetry",
             ]
+            if v2_mode:
+                eval_cmd.extend(["--v2-log-dir", str(outputs_root / "logs" / "v2")])
             _run_subprocess_with_retries(
                 eval_cmd,
                 model_prefix=model_variant,
@@ -574,8 +663,32 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--workers",
         type=int,
-        default=4,
-        help="Number of models to train & evaluate concurrently (default: 4).",
+        default=1,
+        help="Number of models to train & evaluate concurrently (default: 1; use --env-workers for per-model SUMO parallelism).",
+    )
+    parser.add_argument(
+        "--env-workers",
+        type=str,
+        default="auto",
+        help="SUMO worker count passed to scripts.train and scripts.evaluate ('auto' or integer).",
+    )
+    parser.add_argument(
+        "--config",
+        type=str,
+        default=None,
+        help="Path to JSON config (defaults to configs/resco_4x4_v2.json with --v2, else configs/default.json).",
+    )
+    parser.add_argument(
+        "--v2",
+        action="store_true",
+        help="Use configs/resco_4x4_v2.json and route all outputs under outputs/checkpoints/v2 and outputs/logs/v2.",
+    )
+    parser.add_argument(
+        "--backend",
+        type=str,
+        default="auto",
+        choices=("auto", "libsumo", "traci"),
+        help="SUMO backend passed to child train/eval processes.",
     )
     parser.add_argument(
         "--max-retries",
@@ -593,12 +706,25 @@ def main() -> None:
     models = list(args.models)
     ordered_keys = [(network, m) for m in MODEL_VARIANTS]
 
+    if args.config is not None:
+        config_path = Path(args.config)
+    elif args.v2:
+        config_path = REPO_ROOT / "configs" / "resco_4x4_v2.json"
+    else:
+        config_path = REPO_ROOT / "configs" / "default.json"
+
+    cfg = load_default_config(str(config_path))
+    v2_mode = bool(args.v2) or str(cfg.get("arch_version", "v1")).lower() == "v2"
+
     outputs_root = REPO_ROOT / "outputs"
-    status_csv = outputs_root / "logs" / f"{network}_mixed_queue_status.csv"
+    status_dir = outputs_root / "logs" / "v2" if v2_mode else outputs_root / "logs"
+    status_csv = status_dir / f"{network}_mixed_queue_status.csv"
     status_map = _load_existing_status(status_csv)
 
     _log(
-        f"Starting local mixed queue for {network} (models={models}, workers={workers}, max_retries={args.max_retries}) on "
+        f"Starting local mixed queue for {network} (v2={v2_mode}, config={config_path.name}, "
+        f"models={models}, model_workers={workers}, env_workers={args.env_workers}, "
+        f"backend={args.backend}, max_retries={args.max_retries}) on "
         f"{'CUDA: ' + torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'}"
     )
 
@@ -610,6 +736,10 @@ def main() -> None:
                     outputs_root=outputs_root,
                     network=network,
                     model_variant=model_variant,
+                    config_path=config_path,
+                    v2_mode=v2_mode,
+                    backend=args.backend,
+                    env_workers=args.env_workers,
                     status_csv=status_csv,
                     status_map=status_map,
                     ordered_keys=ordered_keys,
@@ -626,6 +756,10 @@ def main() -> None:
                         outputs_root=outputs_root,
                         network=network,
                         model_variant=model_variant,
+                        config_path=config_path,
+                        v2_mode=v2_mode,
+                        backend=args.backend,
+                        env_workers=args.env_workers,
                         status_csv=status_csv,
                         status_map=status_map,
                         ordered_keys=ordered_keys,
@@ -638,14 +772,15 @@ def main() -> None:
                     if not fut.result():
                         any_failed = True
     finally:
-        # Clean up any orphaned SUMO processes only once all workers have exited
-        subprocess.run(["pkill", "-x", "sumo"], check=False)
+        # Cross-platform cleanup of any lingering SUMO processes once all workers have exited.
+        cleanup_sumo_processes(only_children=False)
 
-    _build_and_print_leaderboard(outputs_root, network, list(MODEL_VARIANTS))
+    _build_and_print_leaderboard(outputs_root, network, list(MODEL_VARIANTS), v2_mode=v2_mode)
     _log(f"Queue status persisted to: {status_csv}")
     if any_failed:
         sys.exit(1)
 
 
 if __name__ == "__main__":
+    multiprocessing.freeze_support()
     main()

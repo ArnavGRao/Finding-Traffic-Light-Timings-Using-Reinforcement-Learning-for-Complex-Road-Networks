@@ -1,41 +1,29 @@
-"""Integration smoke test across single-intersection and RESCO 4x4 networks.
+"""Integration smoke test across single-intersection and RESCO 4x4 networks (v1 & v2).
 
 Verifies:
 1. Multi-agent SafetyShieldedTrafficEnv wrapping across all 16 RESCO 4x4 ts_ids
-   with R^33 observations and action masks per agent.
+   with configured R^33 (v1) or R^59 (v2) observations and action masks per agent.
 2. All 4 ablation variants (Models A, B, C, D) on both networks for 500s episodes.
-3. Action masks applied during both action selection and masked Double-DQN Y_t.
-4. Prioritized Experience Replay updates executing cleanly on CUDA.
-5. Checkpoint save/reload integrity.
+3. Action masks applied during both batched/single action selection and masked Double-DQN Y_t.
+4. Prioritized Experience Replay updates executing cleanly on CUDA (or CPU fallback).
+5. Checkpoint save/reload integrity including v1/v2 architecture metadata.
 6. All 7 evaluation metrics logged by src/utils/metrics.py (TraCIMetricsLogger).
 """
 
 from __future__ import annotations
 
+import argparse
 import math
 import os
 import sys
 import tempfile
 from pathlib import Path
 
-import numpy as np
-import sumo_rl
-import torch
-
 REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from src.agents import D3QNAgent
-from src.env.wrapper import SafetyShieldedTrafficEnv
-from src.utils.contracts import EPISODE_SUMMARY_COLUMNS, MASK_ALLOW, MASK_BLOCK, OBS_DIM, load_default_config
-from src.utils.metrics import TraCIMetricsLogger
-
-EVALUATION_METRICS = tuple(
-    col for col in EPISODE_SUMMARY_COLUMNS
-    if col not in ("model_name", "network", "demand_regime", "seed")
-)
-assert len(EVALUATION_METRICS) == 7
+from src.utils.hardware import configure_sumo_backend
 
 ABLATION_VARIANTS = {
     "Model A (Baseline D3QN)":      {"dueling": True, "double_dqn": True, "shield": False, "starvation": False},
@@ -62,21 +50,42 @@ NETWORK_CONFIGS = {
 }
 
 
-def verify_masked_double_dqn_on_cuda(device: torch.device, num_actions: int) -> None:
-    """Verify Double-DQN target Y_t ignores blocked (-1e9) actions on CUDA."""
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Run D3QN integration smoke test for v1 or v2 configs.")
+    parser.add_argument("--config", type=str, default=str(REPO_ROOT / "configs/default.json"))
+    parser.add_argument("--backend", type=str, default="auto", choices=("auto", "libsumo", "traci"))
+    parser.add_argument("--num-seconds", type=int, default=500)
+    return parser.parse_args()
+
+
+def verify_masked_double_dqn_on_device(
+    device,
+    *,
+    state_dim: int,
+    num_actions: int,
+    hidden_dim: int,
+    arch_version: str,
+) -> None:
+    """Verify Double-DQN target Y_t ignores blocked (-1e9) actions on the active device."""
+    import torch
+    from src.agents import D3QNAgent
+    from src.utils.contracts import MASK_ALLOW, MASK_BLOCK
+
     agent = D3QNAgent(
-        state_dim=OBS_DIM,
+        state_dim=state_dim,
         num_actions=num_actions,
+        hidden_dim=hidden_dim,
+        arch_version=arch_version,
         gamma=0.9,
         dueling=True,
         double_dqn=True,
         device=str(device),
     )
     batch_size = 8
-    states = torch.randn(batch_size, OBS_DIM, device=device)
+    states = torch.randn(batch_size, state_dim, device=device)
     actions = torch.zeros(batch_size, dtype=torch.int64, device=device)
     rewards = torch.full((batch_size,), 1.5, dtype=torch.float32, device=device)
-    next_states = torch.randn(batch_size, OBS_DIM, device=device)
+    next_states = torch.randn(batch_size, state_dim, device=device)
     dones = torch.zeros(batch_size, dtype=torch.float32, device=device)
 
     valid_action = num_actions - 1
@@ -87,7 +96,7 @@ def verify_masked_double_dqn_on_cuda(device: torch.device, num_actions: int) -> 
         for p in agent.online_net.parameters():
             p.zero_()
         online_bias = torch.linspace(100.0, 10.0, num_actions, device=device)
-        online_bias[valid_action] = -50.0  # lowest unmasked Q, but ONLY valid action
+        online_bias[valid_action] = -50.0
         agent.online_net.advantage_stream[-1].bias.copy_(online_bias)
 
         for p in agent.target_net.parameters():
@@ -112,9 +121,29 @@ def run_episode_smoke_test(
     variant_name: str,
     variant: dict,
     cfg: dict,
-    device: torch.device,
+    device,
     num_seconds: int = 500,
 ) -> dict[str, float | int]:
+    import numpy as np
+    import sumo_rl
+    import torch
+
+    from src.agents import D3QNAgent
+    from src.env.wrapper import SafetyShieldedTrafficEnv
+    from src.utils.contracts import EPISODE_SUMMARY_COLUMNS, MASK_ALLOW, MASK_BLOCK
+    from src.utils.metrics import TraCIMetricsLogger
+
+    evaluation_metrics = tuple(
+        col for col in EPISODE_SUMMARY_COLUMNS
+        if col not in ("model_name", "network", "demand_regime", "seed")
+    )
+    assert len(evaluation_metrics) == 7
+
+    obs_dim = int(cfg["observation"]["state_dim"])
+    agent_cfg = cfg.get("agent", {})
+    hidden_dim = int(agent_cfg.get("hidden_dim", 128))
+    arch_version = str(agent_cfg.get("arch_version", cfg.get("arch_version", "v1"))).lower()
+
     base_env = sumo_rl.SumoEnvironment(
         net_file=str(REPO_ROOT / net_cfg["net_file"]),
         route_file=str(REPO_ROOT / net_cfg["route_file"]),
@@ -124,6 +153,8 @@ def run_episode_smoke_test(
         delta_time=int(cfg["shield"]["delta_time_s"]),
         yellow_time=0,
         min_green=0,
+        sumo_warnings=False,
+        additional_sumo_cmd="--no-step-log true --duration-log.disable true",
     )
     env = SafetyShieldedTrafficEnv(
         base_env,
@@ -143,8 +174,10 @@ def run_episode_smoke_test(
             assert env.num_actions_map[tid] == num_actions
 
         agent = D3QNAgent(
-            state_dim=OBS_DIM,
+            state_dim=obs_dim,
             num_actions=num_actions,
+            hidden_dim=hidden_dim,
+            arch_version=arch_version,
             batch_size=32,
             buffer_capacity=4096,
             dueling=variant["dueling"],
@@ -165,7 +198,7 @@ def run_episode_smoke_test(
             info_map = {env.ts_id: info_out}
 
         for tid in env.ts_ids:
-            assert obs_map[tid].shape == (OBS_DIM,)
+            assert obs_map[tid].shape == (obs_dim,)
             assert info_map[tid]["action_mask"].shape == (num_actions,)
 
         mask_blocks_observed = 0
@@ -176,7 +209,21 @@ def run_episode_smoke_test(
         while not done:
             epsilon = max(0.05, 0.5 - 0.004 * step_count)
             action_map: dict[str, int] = {}
-            for tid in env.ts_ids:
+            if env.is_multi_agent:
+                obs_batch = np.stack([obs_map[tid] for tid in env.ts_ids], axis=0)
+                mask_batch = np.stack([info_map[tid]["action_mask"] for tid in env.ts_ids], axis=0)
+                for row_mask in mask_batch:
+                    if np.any(np.isclose(row_mask, MASK_BLOCK)):
+                        mask_blocks_observed += 1
+                actions_arr = agent.act_batch(obs_batch, mask_batch, epsilon=epsilon)
+                for i, tid in enumerate(env.ts_ids):
+                    act = int(actions_arr[i])
+                    assert np.isclose(mask_batch[i, act], MASK_ALLOW), (
+                        f"{network_name}/{variant_name}/{tid}: selected blocked action {act}"
+                    )
+                    action_map[tid] = act
+            else:
+                tid = env.ts_id
                 mask = info_map[tid]["action_mask"]
                 if np.any(np.isclose(mask, MASK_BLOCK)):
                     mask_blocks_observed += 1
@@ -198,7 +245,7 @@ def run_episode_smoke_test(
                 done = bool(term or trunc)
 
             for tid in env.ts_ids:
-                assert next_obs_map[tid].shape == (OBS_DIM,)
+                assert next_obs_map[tid].shape == (obs_dim,)
                 assert next_info_map[tid]["action_mask"].shape == (num_actions,)
                 agent.store_transition(
                     state=obs_map[tid],
@@ -226,13 +273,13 @@ def run_episode_smoke_test(
         else:
             assert mask_blocks_observed == 0, f"{variant_name} should not block actions when shield is disabled"
 
-        assert len(train_metrics_list) > 0, "Expected at least one PER + CUDA training update"
+        assert len(train_metrics_list) > 0, "Expected at least one PER training update"
         assert agent.train_steps == len(train_metrics_list)
         assert agent.replay_buffer.tree.total() > 0.0
 
         summary = logger.summary()
         assert int(summary["steps"]) == num_seconds, f"Expected {num_seconds} TraCI substeps, got {summary['steps']}"
-        for metric_name in EVALUATION_METRICS:
+        for metric_name in evaluation_metrics:
             assert metric_name in summary, f"Missing evaluation metric: {metric_name}"
             assert math.isfinite(float(summary[metric_name])), (
                 f"Non-finite metric {metric_name}={summary[metric_name]}"
@@ -242,8 +289,10 @@ def run_episode_smoke_test(
             ckpt_path = os.path.join(tmpdir, "integration_ckpt.pt")
             agent.save(ckpt_path)
             reloaded = D3QNAgent(
-                state_dim=OBS_DIM,
+                state_dim=obs_dim,
                 num_actions=num_actions,
+                hidden_dim=hidden_dim,
+                arch_version=arch_version,
                 dueling=variant["dueling"],
                 double_dqn=variant["double_dqn"],
                 device=str(device),
@@ -260,7 +309,7 @@ def run_episode_smoke_test(
 
         print(
             f"[PASS] {network_name:19s} | {variant_name:27s} | "
-            f"ts={len(env.ts_ids):2d} | steps={step_count:3d} | "
+            f"obs={obs_dim:2d} | ts={len(env.ts_ids):2d} | steps={step_count:3d} | "
             f"train_steps={agent.train_steps:3d} | last_loss={train_metrics_list[-1]['loss']:.4f} | "
             f"delay={summary['avg_vehicle_delay_s_per_veh']:.2f}s | "
             f"max_wait={summary['max_lane_wait_s']:.1f}s | "
@@ -273,18 +322,38 @@ def run_episode_smoke_test(
 
 
 def main() -> None:
+    args = parse_args()
+    backend = configure_sumo_backend(args.backend, use_gui=False)
+
+    import numpy as np
+    import torch
+    from src.utils.contracts import load_default_config
+
     np.random.seed(42)
     torch.manual_seed(42)
 
-    assert torch.cuda.is_available(), "CUDA is required for integration verification on this host"
-    device = torch.device("cuda")
-    print(f"Running D3QN integration smoke test on device={device} ({torch.cuda.get_device_name(0)})")
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    dev_desc = torch.cuda.get_device_name(0) if device.type == "cuda" else "CPU"
+    cfg = load_default_config(args.config)
+    obs_dim = int(cfg["observation"]["state_dim"])
+    agent_cfg = cfg.get("agent", {})
+    hidden_dim = int(agent_cfg.get("hidden_dim", 128))
+    arch_version = str(agent_cfg.get("arch_version", cfg.get("arch_version", "v1"))).lower()
 
-    verify_masked_double_dqn_on_cuda(device, num_actions=4)
-    verify_masked_double_dqn_on_cuda(device, num_actions=8)
-    print("[PASS] Masked Double-DQN Y_t CUDA checks (4-action and 8-action).")
+    print(
+        f"Running D3QN integration smoke test | config={Path(args.config).name} | "
+        f"arch={arch_version} (obs={obs_dim}, hidden={hidden_dim}) | "
+        f"backend={backend} | device={device} ({dev_desc})"
+    )
 
-    cfg = load_default_config(str(REPO_ROOT / "configs/default.json"))
+    verify_masked_double_dqn_on_device(
+        device, state_dim=obs_dim, num_actions=4, hidden_dim=hidden_dim, arch_version=arch_version
+    )
+    verify_masked_double_dqn_on_device(
+        device, state_dim=obs_dim, num_actions=8, hidden_dim=hidden_dim, arch_version=arch_version
+    )
+    print(f"[PASS] Masked Double-DQN Y_t {device.type.upper()} checks (4-action and 8-action).")
+
     for network_name, net_cfg in NETWORK_CONFIGS.items():
         for variant_name, variant in ABLATION_VARIANTS.items():
             run_episode_smoke_test(
@@ -294,10 +363,12 @@ def main() -> None:
                 variant=variant,
                 cfg=cfg,
                 device=device,
-                num_seconds=500,
+                num_seconds=args.num_seconds,
             )
 
-    print("\nAll 8 integration smoke tests (4 variants x 2 networks) passed cleanly.")
+    print(
+        f"\nAll 8 integration smoke tests (4 variants x 2 networks) passed cleanly for {Path(args.config).name}."
+    )
 
 
 if __name__ == "__main__":

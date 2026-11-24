@@ -25,10 +25,13 @@ class D3QNAgent:
         dueling: bool = True,
         double_dqn: bool = True,
         grad_clip_norm: float = 10.0,
+        arch_version: str = "v1",
         device: str | None = None,
     ):
-        self.state_dim = state_dim
-        self.num_actions = num_actions
+        self.state_dim = int(state_dim)
+        self.num_actions = int(num_actions)
+        self.hidden_dim = int(hidden_dim)
+        self.arch_version = str(arch_version).strip().lower()
         self.gamma = float(gamma)
         self.tau = float(tau)
         self.batch_size = int(batch_size)
@@ -41,7 +44,12 @@ class D3QNAgent:
         )
 
         net_cls = DuelingQNetwork if self.dueling else VanillaQNetwork
-        self.online_net = net_cls(state_dim, num_actions, hidden_dim).to(self.device)
+        self.online_net = net_cls(
+            self.state_dim,
+            self.num_actions,
+            self.hidden_dim,
+            arch_version=self.arch_version,
+        ).to(self.device)
         self.target_net = copy.deepcopy(self.online_net).to(self.device)
         self.target_net.eval()
 
@@ -50,8 +58,8 @@ class D3QNAgent:
 
         self.replay_buffer = PrioritizedReplayBuffer(
             capacity=buffer_capacity,
-            state_dim=state_dim,
-            num_actions=num_actions,
+            state_dim=self.state_dim,
+            num_actions=self.num_actions,
             alpha=per_alpha,
             beta_start=per_beta_start,
             beta_frames=per_beta_frames,
@@ -75,6 +83,57 @@ class D3QNAgent:
         q_values = self.online_net(state_t)
         masked_q = q_values + mask_t
         return int(torch.argmax(masked_q, dim=-1).item())
+
+    @torch.no_grad()
+    def act_batch(
+        self,
+        states: np.ndarray | torch.Tensor,
+        action_masks: np.ndarray | torch.Tensor,
+        epsilon: float = 0.0,
+    ) -> np.ndarray:
+        """Select masked epsilon-greedy actions for a batch of states in one forward pass."""
+        if isinstance(states, torch.Tensor):
+            states_t = states.to(device=self.device, dtype=torch.float32)
+        else:
+            states_t = torch.as_tensor(np.asarray(states, dtype=np.float32), dtype=torch.float32, device=self.device)
+
+        if isinstance(action_masks, torch.Tensor):
+            masks_t = action_masks.to(device=self.device, dtype=torch.float32)
+            masks_np = action_masks.detach().cpu().numpy()
+        else:
+            masks_np = np.asarray(action_masks, dtype=np.float32)
+            masks_t = torch.as_tensor(masks_np, dtype=torch.float32, device=self.device)
+
+        if states_t.ndim == 1:
+            states_t = states_t.unsqueeze(0)
+            masks_t = masks_t.unsqueeze(0)
+            masks_np = masks_np[None, :]
+
+        batch_size = int(states_t.shape[0])
+        if batch_size == 0:
+            return np.empty((0,), dtype=np.int64)
+
+        eps = float(epsilon)
+        if eps > 0.0:
+            explore_flags = np.random.rand(batch_size) < eps
+        else:
+            explore_flags = None
+
+        if explore_flags is not None and bool(np.all(explore_flags)):
+            actions = np.empty((batch_size,), dtype=np.int64)
+        else:
+            q_values = self.online_net(states_t)
+            masked_q = q_values + masks_t
+            actions = torch.argmax(masked_q, dim=-1).detach().cpu().numpy().astype(np.int64, copy=True)
+
+        if explore_flags is not None:
+            for idx in np.flatnonzero(explore_flags):
+                valid_actions = np.where(masks_np[idx] > -1e8)[0]
+                if len(valid_actions) == 0:
+                    valid_actions = np.arange(self.num_actions)
+                actions[idx] = int(np.random.choice(valid_actions))
+
+        return actions
 
     def store_transition(
         self,
@@ -113,9 +172,8 @@ class D3QNAgent:
                 online_next_q = self.online_net(next_states)
                 masked_online_next_q = online_next_q + next_masks
                 best_next_actions = masked_online_next_q.argmax(dim=-1, keepdim=True)
-                target_next_q = (
-                    self.target_net(next_states).gather(1, best_next_actions).squeeze(1)
-                )
+                masked_target_next_q = self.target_net(next_states) + next_masks
+                target_next_q = masked_target_next_q.gather(1, best_next_actions).squeeze(1)
             else:
                 masked_target_next_q = self.target_net(next_states) + next_masks
                 target_next_q = masked_target_next_q.max(dim=-1).values
@@ -182,6 +240,10 @@ class D3QNAgent:
                 "train_steps": self.train_steps,
                 "dueling": self.dueling,
                 "double_dqn": self.double_dqn,
+                "arch_version": self.arch_version,
+                "state_dim": self.state_dim,
+                "hidden_dim": self.hidden_dim,
+                "num_actions": self.num_actions,
             },
             filepath,
         )
@@ -189,6 +251,10 @@ class D3QNAgent:
     def load(self, filepath: str) -> None:
         ckpt = torch.load(filepath, map_location=self.device, weights_only=True)
         self.online_net.load_state_dict(ckpt["online_net"])
-        self.target_net.load_state_dict(ckpt["target_net"])
-        self.optimizer.load_state_dict(ckpt["optimizer"])
-        self.train_steps = int(ckpt["train_steps"])
+        if "target_net" in ckpt:
+            self.target_net.load_state_dict(ckpt["target_net"])
+        else:
+            self.target_net.load_state_dict(ckpt["online_net"])
+        if "optimizer" in ckpt:
+            self.optimizer.load_state_dict(ckpt["optimizer"])
+        self.train_steps = int(ckpt.get("train_steps", 0))
