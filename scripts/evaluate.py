@@ -48,6 +48,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--num-seconds", type=int, default=3600)
     parser.add_argument("--config", type=str, default=str(REPO_ROOT / "configs/default.json"))
     parser.add_argument("--route-file", type=str, default=None, help="Optional custom SUMO .rou.xml override.")
+    parser.add_argument(
+        "--green-duration",
+        type=float,
+        default=None,
+        help="Fixed-Time green phase duration in seconds (overrides config evaluation.fixed_time_green_s).",
+    )
     parser.add_argument("--save-telemetry", action="store_true", help="Export single-intersection telemetry for the first evaluated seed.")
     parser.add_argument("--gui", action="store_true")
     return parser.parse_args()
@@ -74,7 +80,14 @@ def main() -> None:
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    run_stem = f"{args.model}_{args.network}_{args.demand}"
+    model_tag = args.model
+    model_display_name = model_cfg.display_name
+    if model_cfg.kind == "fixed_time" and args.green_duration is not None:
+        g_int = int(round(args.green_duration))
+        model_tag = f"fixed_time_{g_int}s"
+        model_display_name = f"Fixed-Time ({g_int}s)"
+
+    run_stem = f"{model_tag}_{args.network}_{args.demand}"
     per_seed_csv = out_dir / f"{run_stem}_per_seed.csv"
     summary_csv = out_dir / f"{run_stem}_summary.csv"
 
@@ -101,7 +114,12 @@ def main() -> None:
             env.close()
             env = None
 
-        controller = build_controller_or_agent(model_cfg, num_actions=num_actions, cfg=cfg)
+        controller = build_controller_or_agent(
+            model_cfg,
+            num_actions=num_actions,
+            cfg=cfg,
+            green_duration_s=args.green_duration,
+        )
         if is_rl and args.checkpoint:
             load_agent_checkpoint(args.checkpoint, controller, model_cfg)
             controller.online_net.eval()
@@ -162,7 +180,7 @@ def main() -> None:
 
             row = build_eval_row(
                 summary,
-                model_name=model_cfg.display_name,
+                model_name=model_display_name,
                 network=args.network,
                 demand_regime=demand_label,
                 seed=seed,
@@ -176,14 +194,14 @@ def main() -> None:
                 recorder.export(
                     output_dir=out_dir,
                     run_name=f"{run_stem}_seed{seed}",
-                    model_name=model_cfg.display_name,
+                    model_name=model_display_name,
                     network=args.network,
                     demand_regime=demand_label,
                     seed=seed,
                 )
 
             print(
-                f"[{args.model} | {args.network}/{demand_label}] Seed {idx + 1:02d}/{args.episodes:02d} "
+                f"[{model_tag} | {args.network}/{demand_label}] Seed {idx + 1:02d}/{args.episodes:02d} "
                 f"(seed={seed}) | Delay={summary['avg_vehicle_delay_s_per_veh']:.2f}s | "
                 f"MaxWait={summary['max_lane_wait_s']:.1f}s | "
                 f"Thru={summary['throughput_veh_per_hr']:.1f}/hr | "

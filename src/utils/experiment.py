@@ -201,11 +201,16 @@ def build_controller_or_agent(
     eps_start: float = 1.0,
     eps_end: float = 0.05,
     eps_decay_steps: int = 25_000,
+    green_duration_s: float | None = None,
     device: str | None = None,
 ) -> Any:
     """Instantiate a baseline controller or trainable RL agent."""
     if model_cfg.kind == "fixed_time":
-        green_s = float(cfg["evaluation"]["fixed_time_green_s"])
+        green_s = (
+            float(green_duration_s)
+            if green_duration_s is not None
+            else float(cfg["evaluation"]["fixed_time_green_s"])
+        )
         return FixedTimeController(num_actions=num_actions, green_duration_s=green_s)
     if model_cfg.kind == "max_pressure":
         return MaxPressureController(min_green_s=float(cfg["shield"]["min_green_s"]))
