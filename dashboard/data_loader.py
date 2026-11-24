@@ -87,9 +87,40 @@ def _derive_run_name(path: Path) -> str:
     return stem
 
 
+_NON_TELEMETRY_EXACT_STEMS: frozenset[str] = frozenset(
+    {
+        "training_curve",
+        "validation_curve",
+        "per_seed_eval",
+        "summary_mu_sigma",
+        "master_results_summary",
+        "master_all_eval_per_seed",
+        "v2_results_summary",
+        "v2_all_eval_per_seed",
+    }
+)
+
+_NON_TELEMETRY_SUFFIXES: tuple[str, ...] = (
+    "_lanes",
+    "-lanes",
+    "_summary",
+    "-summary",
+    "_per_seed",
+    "_leaderboard",
+    "_queue_status",
+    "_seeds",
+)
+
+
 def _is_companion_file(path: Path) -> bool:
     stem = path.stem.lower()
-    return stem.endswith("_lanes") or stem.endswith("_summary") or stem.endswith("-lanes") or stem.endswith("-summary")
+    if stem in _NON_TELEMETRY_EXACT_STEMS:
+        return True
+    if stem.endswith(_NON_TELEMETRY_SUFFIXES):
+        return True
+    if stem.startswith(("combined_", "master_results", "v2_results")):
+        return True
+    return False
 
 
 def _read_schema_columns(path: Path) -> list[str]:

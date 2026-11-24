@@ -48,6 +48,10 @@ def save_training_state(filepath: str, agent: D3QNAgent, episode: int, global_st
             "train_steps": agent.train_steps,
             "dueling": agent.dueling,
             "double_dqn": agent.double_dqn,
+            "arch_version": agent.arch_version,
+            "state_dim": agent.state_dim,
+            "hidden_dim": agent.hidden_dim,
+            "num_actions": agent.num_actions,
             "episode": episode,
             "global_step": global_step,
             "best_reward": best_reward,
@@ -94,11 +98,14 @@ def main():
     log_csv = os.path.join(run_dir, "train_log.csv")
 
     env = build_env(cfg, args.net_file, args.route_file, args.num_seconds, variant, use_gui=args.gui)
-    num_actions = env.action_space.n
+    num_actions = env.num_actions_map[env.ts_id]
+    agent_cfg = cfg.get("agent", {})
 
     agent = D3QNAgent(
-        state_dim=33,
+        state_dim=int(cfg["observation"]["state_dim"]),
         num_actions=num_actions,
+        hidden_dim=int(agent_cfg.get("hidden_dim", 128)),
+        arch_version=str(agent_cfg.get("arch_version", cfg.get("arch_version", "v1"))),
         lr=args.lr,
         gamma=args.gamma,
         batch_size=args.batch_size,

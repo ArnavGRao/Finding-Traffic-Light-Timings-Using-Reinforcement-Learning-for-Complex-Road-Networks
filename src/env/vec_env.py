@@ -85,6 +85,7 @@ def _create_and_reset_worker_env(
                     validate_contracts=False,
                 )
             else:
+                _close_env_quietly(env)
                 env.unwrapped.label = f"w{worker_id}_{os.getpid()}_{ep_idx}_{attempt}"
 
             obs_out, info_out = env.reset(seed=int(ep_seed))

@@ -31,7 +31,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from src.utils.contracts import EPISODE_SUMMARY_COLUMNS, load_default_config
-from src.utils.hardware import cleanup_sumo_processes
+from src.utils.hardware import auto_configure_parallelism, cleanup_sumo_processes
 
 try:
     import psutil  # type: ignore[import-untyped]
@@ -721,9 +721,15 @@ def main() -> None:
     status_csv = status_dir / f"{network}_mixed_queue_status.csv"
     status_map = _load_existing_status(status_csv)
 
+    # Prevent worker oversubscription when running multiple models concurrently with --env-workers auto.
+    effective_env_workers = str(args.env_workers)
+    if workers > 1 and effective_env_workers.strip().lower() == "auto":
+        total_auto, _ = auto_configure_parallelism(mode="train")
+        effective_env_workers = str(max(1, total_auto // workers))
+
     _log(
         f"Starting local mixed queue for {network} (v2={v2_mode}, config={config_path.name}, "
-        f"models={models}, model_workers={workers}, env_workers={args.env_workers}, "
+        f"models={models}, model_workers={workers}, env_workers={effective_env_workers}, "
         f"backend={args.backend}, max_retries={args.max_retries}) on "
         f"{'CUDA: ' + torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'}"
     )
@@ -739,7 +745,7 @@ def main() -> None:
                     config_path=config_path,
                     v2_mode=v2_mode,
                     backend=args.backend,
-                    env_workers=args.env_workers,
+                    env_workers=effective_env_workers,
                     status_csv=status_csv,
                     status_map=status_map,
                     ordered_keys=ordered_keys,
@@ -759,7 +765,7 @@ def main() -> None:
                         config_path=config_path,
                         v2_mode=v2_mode,
                         backend=args.backend,
-                        env_workers=args.env_workers,
+                        env_workers=effective_env_workers,
                         status_csv=status_csv,
                         status_map=status_map,
                         ordered_keys=ordered_keys,

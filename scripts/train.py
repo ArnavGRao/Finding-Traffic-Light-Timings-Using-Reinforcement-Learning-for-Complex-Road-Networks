@@ -541,6 +541,8 @@ def main() -> None:
     resume_path: Path | None = None
     if args.checkpoint is not None:
         resume_path = Path(args.checkpoint)
+        if is_rl and not resume_path.exists():
+            raise FileNotFoundError(f"Checkpoint not found: {resume_path}")
     elif args.resume and latest_ckpt.exists():
         resume_path = latest_ckpt
 
@@ -805,7 +807,7 @@ def main() -> None:
 
                     best_reward = _save_checkpoints_and_validate(
                         completed_ep_num=completed_episodes,
-                        last_ep_idx=last_ep_idx,
+                        last_ep_idx=max(0, completed_episodes - 1),
                         total_episodes=args.episodes,
                         is_mixed=is_mixed,
                         eval_every=eval_every,

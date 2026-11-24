@@ -1,14 +1,28 @@
+"""Legacy deterministic RL evaluation script aligned with v1/v2 contracts & TraCIMetricsLogger."""
+
+from __future__ import annotations
+
 import argparse
 import csv
 import json
 import os
+import sys
+from pathlib import Path
+
 import numpy as np
 import sumo_rl
 import torch
 
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 from src.agents import D3QNAgent
 from src.env.wrapper import SafetyShieldedTrafficEnv
 from src.utils.contracts import EPISODE_SUMMARY_COLUMNS, TELEMETRY_COLUMNS
+from src.utils.controllers import infer_network_and_demand, inspect_checkpoint_architecture
+from src.utils.metrics import TraCIMetricsLogger
+from src.utils.telemetry import TelemetryRecorder
 
 MODEL_VARIANTS = {
     "vanilla_dqn": {"dueling": False, "double_dqn": False, "shield": False, "starvation": False},
@@ -19,39 +33,12 @@ MODEL_VARIANTS = {
 }
 
 
-def align_row_to_contract(metrics: dict, contract_columns: list[str]) -> dict:
-    aliases = {
-        "controller": metrics["model"],
-        "model": metrics["model"],
-        "model_name": metrics["model"],
-        "regime": metrics["regime"],
-        "demand_regime": metrics["regime"],
-        "seed": metrics["seed"],
-        "avg_delay_s": metrics["avg_delay_s"],
-        "mean_delay_s": metrics["avg_delay_s"],
-        "max_wait_s": metrics["max_wait_s"],
-        "peak_wait_s": metrics["max_wait_s"],
-        "avg_queue_length": metrics["avg_queue_length"],
-        "mean_queue_length": metrics["avg_queue_length"],
-        "total_throughput": metrics["total_throughput"],
-        "throughput": metrics["total_throughput"],
-        "total_co2_kg": metrics["total_co2_kg"],
-        "co2_kg": metrics["total_co2_kg"],
-        "total_co2_mg": metrics["total_co2_mg"],
-        "shield_interventions": metrics["shield_interventions"],
-        "blocked_switches": metrics["shield_interventions"],
-        "total_reward": metrics["total_reward"],
-        "episode_reward": metrics["total_reward"],
-    }
-    return {col: aliases.get(col, metrics.get(col, 0.0)) for col in contract_columns}
-
-
-def main():
+def main() -> None:
     parser = argparse.ArgumentParser(description="50-Seed Deterministic Evaluation for RL Traffic Agents")
     parser.add_argument("--model", type=str, required=True, choices=list(MODEL_VARIANTS.keys()))
     parser.add_argument("--regime", type=str, default="balanced")
     parser.add_argument("--checkpoint", type=str, required=True, help="Path to trained .pt checkpoint")
-    parser.add_argument("--config", type=str, default="configs/default.json")
+    parser.add_argument("--config", type=str, default=None)
     parser.add_argument("--net-file", type=str, default="networks/single_intersection/single-intersection.net.xml")
     parser.add_argument("--route-file", type=str, default="networks/single_intersection/single-intersection-vhvh.rou.xml")
     parser.add_argument("--start-seed", type=int, default=1000)
@@ -60,21 +47,31 @@ def main():
     parser.add_argument("--output-dir", type=str, default="outputs/eval")
     args = parser.parse_args()
 
-    with open(args.config) as f:
+    ckpt_meta = inspect_checkpoint_architecture(args.checkpoint)
+    cfg_path = args.config
+    if cfg_path is None:
+        v2_cfg = REPO_ROOT / "configs/resco_4x4_v2.json"
+        cfg_path = str(v2_cfg) if ckpt_meta.get("arch_version") == "v2" and v2_cfg.exists() else "configs/default.json"
+
+    with open(cfg_path, "r", encoding="utf-8") as f:
         cfg = json.load(f)
 
     variant = MODEL_VARIANTS[args.model]
     os.makedirs(args.output_dir, exist_ok=True)
+    network_name, _ = infer_network_and_demand(args.net_file, args.route_file)
+    single_agent = "grid4x4" not in Path(args.net_file).name.lower()
 
     base_env = sumo_rl.SumoEnvironment(
         net_file=args.net_file,
         route_file=args.route_file,
-        single_agent=True,
+        single_agent=single_agent,
         use_gui=False,
         num_seconds=args.num_seconds,
         delta_time=int(cfg["shield"]["delta_time_s"]),
         yellow_time=0,
         min_green=0,
+        sumo_warnings=False,
+        additional_sumo_cmd="--no-step-log true --duration-log.disable true",
     )
     env = SafetyShieldedTrafficEnv(
         base_env,
@@ -84,117 +81,104 @@ def main():
         validate_contracts=False,
     )
 
-    agent = D3QNAgent(
-        state_dim=33,
-        num_actions=env.action_space.n,
-        dueling=variant["dueling"],
-        double_dqn=variant["double_dqn"],
-    )
-    ckpt = torch.load(args.checkpoint, map_location=agent.device, weights_only=True)
-    agent.online_net.load_state_dict(ckpt["online_net"])
-    agent.online_net.eval()
+    try:
+        num_actions = env.num_actions_map[env.ts_id]
+        agent = D3QNAgent(
+            state_dim=int(ckpt_meta["state_dim"]),
+            num_actions=int(ckpt_meta.get("num_actions", num_actions)),
+            hidden_dim=int(ckpt_meta["hidden_dim"]),
+            arch_version=str(ckpt_meta["arch_version"]),
+            dueling=bool(ckpt_meta.get("dueling", variant["dueling"])),
+            double_dqn=bool(ckpt_meta.get("double_dqn", variant["double_dqn"])),
+            buffer_capacity=64,
+        )
+        ckpt = torch.load(args.checkpoint, map_location=agent.device, weights_only=True)
+        agent.online_net.load_state_dict(ckpt["online_net"])
+        agent.online_net.eval()
 
-    summary_csv = os.path.join(args.output_dir, f"eval_{args.model}_{args.regime}.csv")
-    telemetry_csv = os.path.join(args.output_dir, f"telemetry_{args.model}_{args.regime}_seed{args.start_seed}.csv")
+        summary_csv = os.path.join(args.output_dir, f"eval_{args.model}_{args.regime}.csv")
+        telemetry_csv = os.path.join(args.output_dir, f"telemetry_{args.model}_{args.regime}_seed{args.start_seed}.csv")
 
-    summary_rows = []
-    telemetry_rows = []
+        summary_rows: list[dict] = []
+        first_seed_recorder: TelemetryRecorder | None = None
 
-    for i in range(args.num_seeds):
-        seed = args.start_seed + i
-        obs, info = env.reset(seed=seed)
-        mask = info["action_mask"]
+        for i in range(args.num_seeds):
+            seed = args.start_seed + i
+            obs_out, info_out = env.reset(seed=seed)
+            logger = TraCIMetricsLogger(env.unwrapped.sumo)
+            env.set_substep_callback(logger.record_step)
 
-        ep_reward = 0.0
-        delays = []
-        queues = []
-        max_wait_s = 0.0
-        total_throughput = 0
-        total_co2_mg = 0.0
-        shield_interventions = 0
+            if env.is_multi_agent:
+                obs_map = obs_out
+                info_map = info_out
+            else:
+                obs_map = {env.ts_id: obs_out}
+                info_map = {env.ts_id: info_out}
 
-        done = False
-        while not done:
-            action = agent.act(obs, mask, epsilon=0.0)
-            next_obs, reward, terminated, truncated, next_info = env.step(action)
-            done = bool(terminated or truncated)
+            recorder: TelemetryRecorder | None = None
+            if i == 0:
+                recorder = TelemetryRecorder(episode=1, delta_time_s=env.delta_time_s, cfg=cfg)
+                recorder.reset(episode=1, initial_info=info_map[env.ts_id])
 
-            ep_reward += reward
-            step_delay = float(np.mean(next_info["lane_delays"]))
-            step_queue = float(np.mean(next_info["lane_queues"]))
-            step_max_wait = float(np.max(next_info["lane_max_waits"]))
+            done = False
+            while not done:
+                if env.is_multi_agent:
+                    obs_batch = np.stack([obs_map[tid] for tid in env.ts_ids], axis=0)
+                    mask_batch = np.stack([info_map[tid]["action_mask"] for tid in env.ts_ids], axis=0)
+                    acts = agent.act_batch(obs_batch, mask_batch, epsilon=0.0)
+                    action_map = {tid: int(acts[idx]) for idx, tid in enumerate(env.ts_ids)}
+                    obs_map, reward_map, term_map, trunc_map, info_map = env.step(action_map)
+                    done = bool(term_map["__all__"] or trunc_map["__all__"])
+                else:
+                    tid = env.ts_id
+                    action = agent.act(obs_map[tid], info_map[tid]["action_mask"], epsilon=0.0)
+                    n_obs, rew, term, trunc, n_info = env.step(action)
+                    obs_map = {tid: n_obs}
+                    reward_map = {tid: rew}
+                    info_map = {tid: n_info}
+                    done = bool(term or trunc)
 
-            delays.append(step_delay)
-            queues.append(step_queue)
-            max_wait_s = max(max_wait_s, step_max_wait)
-            total_throughput += int(next_info["step_throughput"])
-            total_co2_mg += float(next_info["step_co2_mg"])
-            if not next_info["mask_approved"]:
-                shield_interventions += 1
+                if recorder is not None:
+                    recorder.record_step(info_map[env.ts_id], float(reward_map[env.ts_id]), episode=1)
+
+            env.set_substep_callback(None)
+            metrics_summary = logger.summary()
+            row = {
+                "model_name": args.model,
+                "network": network_name,
+                "demand_regime": args.regime,
+                "seed": int(seed),
+            }
+            for col in EPISODE_SUMMARY_COLUMNS:
+                if col not in row:
+                    row[col] = float(metrics_summary[col])
+            summary_rows.append(row)
 
             if i == 0:
-                t_row = {col: next_info.get(col, 0) for col in TELEMETRY_COLUMNS}
-                t_row.update(
-                    {
-                        "model": args.model,
-                        "regime": args.regime,
-                        "seed": seed,
-                        "sim_time": next_info["sim_time"],
-                        "active_phase": next_info["active_phase"],
-                        "elapsed_green_s": next_info["elapsed_green_s"],
-                        "proposed_action": next_info["proposed_action"],
-                        "executed_action": next_info["executed_action"],
-                        "mask_approved": int(next_info["mask_approved"]),
-                        "avg_delay_s": round(step_delay, 3),
-                        "avg_queue": round(step_queue, 3),
-                        "max_wait_s": round(step_max_wait, 3),
-                        "step_throughput": next_info["step_throughput"],
-                        "step_co2_mg": round(next_info["step_co2_mg"], 2),
-                        "reward": round(reward, 4),
-                    }
+                first_seed_recorder = recorder
+
+            if (i + 1) % 10 == 0 or (i + 1) == args.num_seeds:
+                print(
+                    f"[{args.model} | {args.regime}] Seed {i+1:02d}/{args.num_seeds:02d} -> "
+                    f"Delay={row['avg_vehicle_delay_s_per_veh']:.2f}s | "
+                    f"MaxWait={row['max_lane_wait_s']:.1f}s | "
+                    f"Thru={row['throughput_veh_per_hr']:.1f}/hr | "
+                    f"CO2={row['total_co2_g_per_km']:.1f}g/km"
                 )
-                telemetry_rows.append({col: t_row[col] for col in TELEMETRY_COLUMNS})
 
-            obs = next_obs
-            mask = next_info["action_mask"]
-
-        raw_metrics = {
-            "model": args.model,
-            "regime": args.regime,
-            "seed": seed,
-            "avg_delay_s": round(float(np.mean(delays)), 4),
-            "max_wait_s": round(max_wait_s, 4),
-            "avg_queue_length": round(float(np.mean(queues)), 4),
-            "total_throughput": int(total_throughput),
-            "total_co2_mg": round(total_co2_mg, 2),
-            "total_co2_kg": round(total_co2_mg / 1_000_000.0, 4),
-            "shield_interventions": int(shield_interventions),
-            "total_reward": round(ep_reward, 4),
-        }
-        summary_rows.append(align_row_to_contract(raw_metrics, list(EPISODE_SUMMARY_COLUMNS)))
-
-        if (i + 1) % 10 == 0 or (i + 1) == args.num_seeds:
-            print(
-                f"[{args.model} | {args.regime}] Seed {i+1:02d}/{args.num_seeds:02d} -> "
-                f"Delay={raw_metrics['avg_delay_s']:.2f}s | MaxWait={raw_metrics['max_wait_s']:.1f}s | "
-                f"Thru={raw_metrics['total_throughput']}"
-            )
-
-    env.close()
-
-    with open(summary_csv, "w", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=list(EPISODE_SUMMARY_COLUMNS))
-        writer.writeheader()
-        writer.writerows(summary_rows)
-
-    if telemetry_rows:
-        with open(telemetry_csv, "w", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=list(TELEMETRY_COLUMNS))
+        with open(summary_csv, "w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=list(EPISODE_SUMMARY_COLUMNS))
             writer.writeheader()
-            writer.writerows(telemetry_rows)
+            writer.writerows(summary_rows)
 
-    print(f"\nSaved 50-seed summary to: {summary_csv}")
-    print(f"Saved sample telemetry to: {telemetry_csv}")
+        if first_seed_recorder is not None:
+            t_df = first_seed_recorder.telemetry_dataframe()
+            t_df[list(TELEMETRY_COLUMNS)].to_csv(telemetry_csv, index=False)
+
+        print(f"\nSaved evaluation summary to: {summary_csv}")
+        print(f"Saved sample telemetry to: {telemetry_csv}")
+    finally:
+        env.close()
 
 
 if __name__ == "__main__":

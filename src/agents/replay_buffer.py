@@ -21,11 +21,11 @@ class SumTree:
         return data_idx
 
     def update(self, tree_idx: int, priority: float) -> None:
-        delta = priority - self.tree[tree_idx]
         self.tree[tree_idx] = priority
         while tree_idx != 0:
             tree_idx = (tree_idx - 1) // 2
-            self.tree[tree_idx] += delta
+            left = 2 * tree_idx + 1
+            self.tree[tree_idx] = self.tree[left] + self.tree[left + 1]
 
     def get(self, cumulative_value: float) -> tuple[int, float, int]:
         idx = 0
@@ -119,8 +119,11 @@ class PrioritizedReplayBuffer:
             high = segment * (i + 1)
             val = np.random.uniform(low, min(high, total_p - 1e-8))
             t_idx, prio, d_idx = self.tree.get(val)
-            # Guard against rounding into unpopulated tail slots
-            d_idx = min(max(d_idx, 0), len(self) - 1)
+            # Guard against rounding into unpopulated tail slots and keep tree_idx synchronized
+            if d_idx < 0 or d_idx >= len(self):
+                d_idx = min(max(d_idx, 0), len(self) - 1)
+                t_idx = d_idx + self.capacity - 1
+                prio = float(self.tree.tree[t_idx])
             tree_indices[i] = t_idx
             priorities[i] = max(prio, self.eps)
             data_indices[i] = d_idx

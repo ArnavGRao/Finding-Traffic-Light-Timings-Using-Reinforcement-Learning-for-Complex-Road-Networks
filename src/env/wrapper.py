@@ -392,7 +392,7 @@ class SafetyShieldedTrafficEnv(gym.Wrapper):
                 "curr_state": curr_state,
                 "next_state": next_state,
                 "yellow_state": shield.build_yellow_state(curr_state, next_state) if phase_switched else curr_state,
-                "all_red_state": shield.build_all_red_state(curr_state) if phase_switched else curr_state,
+                "all_red_state": shield.build_all_red_state(curr_state, next_state) if phase_switched else curr_state,
                 "yellow_s": shield.yellow_s,
                 "all_red_s": shield.all_red_s,
             }
@@ -420,7 +420,8 @@ class SafetyShieldedTrafficEnv(gym.Wrapper):
             dec = step_decisions[tid]
             if dec["phase_switched"]:
                 self.current_phases[tid] = dec["executed_action"]
-                self.elapsed_greens[tid] = 0.0
+                clearance_s = self.shields[tid].yellow_s + self.shields[tid].all_red_s
+                self.elapsed_greens[tid] = max(0.0, self.delta_time_s - clearance_s)
                 traci.trafficlight.setRedYellowGreenState(tid, dec["next_state"])
             else:
                 self.elapsed_greens[tid] += self.delta_time_s

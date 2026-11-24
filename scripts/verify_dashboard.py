@@ -77,8 +77,12 @@ def create_sample_vanilla_dqn_checkpoint(ckpt_path: Path, seed: int = 42) -> Pat
 def verify_recorded_fixed_time_log() -> None:
     logs, invalid = discover_recorded_logs("outputs")
     assert not invalid, f"Unexpected invalid telemetry files in outputs/: {invalid}"
-    fixed_entries = [e for e in logs if "fixed_time" in e.run_name]
-    assert fixed_entries, "Fixed-Time 3600s baseline log not found in outputs/."
+    fixed_entries = [
+        e for e in logs
+        if "fixed_time_30s" in e.run_name
+        or ("fixed_time" in e.run_name and "20s" not in e.run_name and "45s" not in e.run_name)
+    ]
+    assert fixed_entries, "Fixed-Time 30s 3600s baseline log not found in outputs/."
 
     entry = fixed_entries[0]
     view = load_recorded_log(entry)
@@ -139,8 +143,7 @@ def verify_parquet_and_d3qn_hooks() -> None:
     avail = get_controller_availabilities()
     assert avail["fixed_time"].ready and avail["max_pressure"].ready and avail["vanilla_dqn"].ready
     for d3qn_key in ("d3qn_a", "d3qn_b", "d3qn_c", "d3qn_d"):
-        assert not avail[d3qn_key].code_available
-        assert not avail[d3qn_key].ready
+        assert avail[d3qn_key].code_available, f"Expected D3QNAgent code_available for {d3qn_key}"
 
     class _MockD3QNAdapter:
         name = "MockD3QN"

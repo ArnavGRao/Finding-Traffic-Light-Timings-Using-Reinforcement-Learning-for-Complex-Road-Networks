@@ -16,6 +16,7 @@ from src.utils.controllers import (
     ControllerAdapter,
     build_controller,
     infer_network_and_demand,
+    inspect_checkpoint_architecture,
     make_traffic_env,
     resolve_controller_key,
 )
@@ -57,7 +58,16 @@ def run_rollout(
     allow_untrained: bool = False,
 ) -> RolloutResult:
     """Execute one headless SUMO episode with a pluggable controller and export telemetry."""
-    cfg = load_default_config(str(config_path))
+    resolved_cfg_path = Path(config_path)
+    if checkpoint_path and resolved_cfg_path.name == "default.json":
+        try:
+            ckpt_meta = inspect_checkpoint_architecture(checkpoint_path)
+            v2_cfg = REPO_ROOT / "configs" / "resco_4x4_v2.json"
+            if ckpt_meta.get("arch_version") == "v2" and v2_cfg.exists():
+                resolved_cfg_path = v2_cfg
+        except Exception:
+            pass
+    cfg = load_default_config(str(resolved_cfg_path))
     inferred_net, inferred_demand = infer_network_and_demand(net_file, route_file)
     resolved_net = network_name or inferred_net
     resolved_demand = demand_regime or inferred_demand
@@ -94,15 +104,16 @@ def run_rollout(
         validate_contracts=True,
     )
 
-    recorder = TelemetryRecorder(episode=episode, delta_time_s=float(dt))
+    recorder = TelemetryRecorder(episode=episode, delta_time_s=float(dt), cfg=cfg)
     try:
         obs, info = env.reset(seed=int(seed))
-        recorder.reset(episode=episode, initial_info=info)
+        initial_info = info[env.ts_id] if env.is_multi_agent else info
+        recorder.reset(episode=episode, initial_info=initial_info)
 
         if isinstance(controller, str):
             adapter = build_controller(
                 controller_key=ctrl_key,
-                num_actions=env.action_space.n,
+                num_actions=env.num_actions_map[env.ts_id],
                 cfg=cfg,
                 checkpoint_path=checkpoint_path,
                 green_duration_s=green_duration_s,
@@ -114,10 +125,24 @@ def run_rollout(
 
         done = False
         while not done:
-            action = adapter.select_action(obs, info, env)
-            obs, reward, terminated, truncated, info = env.step(action)
-            recorder.record_step(info=info, reward=reward, episode=episode)
-            done = bool(terminated or truncated)
+            if env.is_multi_agent:
+                action_map = {
+                    tid: adapter.select_action(obs[tid], info[tid], env)
+                    for tid in env.ts_ids
+                }
+                obs, reward, terminated, truncated, info = env.step(action_map)
+                focal_tid = env.ts_id
+                recorder.record_step(
+                    info=info[focal_tid],
+                    reward=float(reward[focal_tid]),
+                    episode=episode,
+                )
+                done = bool(terminated["__all__"] or truncated["__all__"])
+            else:
+                action = adapter.select_action(obs, info, env)
+                obs, reward, terminated, truncated, info = env.step(action)
+                recorder.record_step(info=info, reward=reward, episode=episode)
+                done = bool(terminated or truncated)
     finally:
         env.close()
 

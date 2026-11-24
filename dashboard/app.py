@@ -171,10 +171,11 @@ def _render_queue_and_starvation_section(
     view: LoadedEpisodeView,
     baseline_view: LoadedEpisodeView | None,
 ) -> None:
-    st.subheader("Queue and Starvation Monitoring (8 Incoming Lanes)")
     w_thresh = float(view.metadata.get("w_thresh_s", 60.0))
     t_df = view.telemetry_df
     l_df = view.lane_df
+    n_lanes = int(l_df["lane_id"].nunique()) if (l_df is not None and not l_df.empty and "lane_id" in l_df.columns) else 8
+    st.subheader(f"Queue and Starvation Monitoring ({n_lanes} Incoming Lanes)")
     b_df = baseline_view.telemetry_df if baseline_view is not None else None
     b_label = baseline_view.model_name if baseline_view is not None else "Baseline"
 
@@ -288,7 +289,7 @@ def _render_phase_and_shield_section(view: LoadedEpisodeView) -> None:
     m2.metric("Phase Switches", f"{audit.total_switches:,}")
     m3.metric("Shield Blocks (mask_approved=False)", f"{audit.shield_interventions:,}")
     m4.metric("Intervention Rate", f"{audit.intervention_rate_pct:.1f}%")
-    m5.metric("t_min_green (<10s) Violations", f"{audit.min_green_violations:,}")
+    m5.metric(f"t_min_green (<{min_green_s:.0f}s) Violations", f"{audit.min_green_violations:,}")
 
     if not audit.signal_intervals_df.empty:
         st.markdown(
@@ -667,7 +668,7 @@ def main() -> None:
 
             with st.expander("Environment Shield & Reward Flags", expanded=False):
                 use_shield = st.checkbox(
-                    "Enable Safety Shield (t_min_green=10s)",
+                    "Enable Safety Shield (min_green + starvation guard)",
                     value=spec.default_use_shield,
                     key=f"shield_{chosen_ctrl}",
                 )

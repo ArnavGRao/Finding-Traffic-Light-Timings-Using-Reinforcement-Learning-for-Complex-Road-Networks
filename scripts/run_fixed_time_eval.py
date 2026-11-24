@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import multiprocessing
 import os
 import signal
 import subprocess
@@ -21,6 +22,12 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from src.utils.contracts import EPISODE_SUMMARY_COLUMNS
+from src.utils.hardware import cleanup_sumo_processes
+
+try:
+    import psutil  # type: ignore[import-untyped]
+except ImportError:
+    psutil = None  # type: ignore[assignment]
 
 DEFAULT_TIMINGS_S: tuple[int, ...] = (20, 30, 45)
 DEFAULT_NETWORKS: tuple[str, ...] = ("single_intersection", "resco_4x4")
@@ -73,12 +80,47 @@ def _has_all_seeds(csv_path: Path, seed_start: int, num_seeds: int) -> bool:
 def _terminate_process_group(proc: subprocess.Popen[str]) -> None:
     if proc.poll() is not None:
         return
+    if psutil is not None:
+        try:
+            parent = psutil.Process(proc.pid)
+            children = parent.children(recursive=True)
+            for child in children:
+                try:
+                    child.terminate()
+                except (psutil.NoSuchProcess, psutil.AccessDenied):
+                    pass
+            try:
+                parent.terminate()
+            except (psutil.NoSuchProcess, psutil.AccessDenied):
+                pass
+            _, alive = psutil.wait_procs([*children, parent], timeout=5)
+            for p in alive:
+                try:
+                    p.kill()
+                except (psutil.NoSuchProcess, psutil.AccessDenied):
+                    pass
+            return
+        except (psutil.NoSuchProcess, psutil.AccessDenied):
+            return
+        except Exception:
+            pass
+    if sys.platform != "win32" and hasattr(os, "killpg"):
+        try:
+            os.killpg(proc.pid, signal.SIGTERM)
+            proc.wait(timeout=5)
+            return
+        except Exception:
+            try:
+                os.killpg(proc.pid, signal.SIGKILL)
+                return
+            except Exception:
+                pass
     try:
-        os.killpg(proc.pid, signal.SIGTERM)
+        proc.terminate()
         proc.wait(timeout=5)
     except Exception:
         try:
-            os.killpg(proc.pid, signal.SIGKILL)
+            proc.kill()
         except Exception:
             pass
 
@@ -94,6 +136,7 @@ def _run_chunk(
     slice_dir: Path,
     save_telemetry: bool,
     stagger_s: float,
+    backend: str = "auto",
     max_retries: int = 2,
 ) -> Path:
     if stagger_s > 0.0:
@@ -112,6 +155,8 @@ def _run_chunk(
         "--seed-start", str(seed_start),
         "--num-seconds", str(num_seconds),
         "--output-dir", str(slice_dir),
+        "--workers", "1",
+        "--backend", backend,
         "--resume",
     ]
     if save_telemetry:
@@ -119,17 +164,19 @@ def _run_chunk(
 
     env = os.environ.copy()
     env["PYTHONUNBUFFERED"] = "1"
+    popen_kwargs: dict[str, Any] = {
+        "cwd": str(REPO_ROOT),
+        "env": env,
+        "stdout": subprocess.DEVNULL,
+        "stderr": subprocess.PIPE,
+        "text": True,
+    }
+    if sys.platform != "win32":
+        popen_kwargs["start_new_session"] = True
+
     last_exc: Exception | None = None
     for attempt in range(1, max_retries + 2):
-        proc = subprocess.Popen(
-            cmd,
-            cwd=str(REPO_ROOT),
-            env=env,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.PIPE,
-            text=True,
-            start_new_session=True,
-        )
+        proc = subprocess.Popen(cmd, **popen_kwargs)
         try:
             _, stderr_text = proc.communicate()
             if proc.returncode == 0:
@@ -161,6 +208,7 @@ def _evaluate_combo(
     num_seeds: int,
     num_seconds: int,
     workers: int,
+    backend: str = "auto",
 ) -> dict[str, tuple[float, float]]:
     model_dir_name = f"fixed_time_{green_s}s"
     regime_dir = outputs_root / "logs" / "eval_50_seeds" / network / regime / model_dir_name
@@ -201,6 +249,7 @@ def _evaluate_combo(
                 slice_dir=s_dir,
                 save_telemetry=save_tel,
                 stagger_s=idx * 0.6,
+                backend=backend,
             )
             for idx, (c_start, c_count, s_dir, save_tel) in enumerate(chunks)
         ]
@@ -313,6 +362,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--episodes", type=int, default=50)
     parser.add_argument("--num-seconds", type=int, default=3600)
     parser.add_argument("--workers", type=int, default=8)
+    parser.add_argument("--backend", type=str, default="auto", choices=("auto", "libsumo", "traci"))
     return parser.parse_args()
 
 
@@ -321,7 +371,7 @@ def main() -> None:
     outputs_root = REPO_ROOT / "outputs"
     _log(
         f"Starting Fixed-Time 50-seed evaluation: networks={args.networks}, "
-        f"timings={args.timings}s, regimes={list(EVAL_REGIMES)}, workers={args.workers}"
+        f"timings={args.timings}s, regimes={list(EVAL_REGIMES)}, workers={args.workers}, backend={args.backend}"
     )
 
     try:
@@ -337,11 +387,13 @@ def main() -> None:
                         num_seeds=args.episodes,
                         num_seconds=args.num_seconds,
                         workers=args.workers,
+                        backend=args.backend,
                     )
             _write_network_leaderboard(outputs_root, network, args.timings, args.episodes)
     finally:
-        subprocess.run(["pkill", "-x", "sumo"], check=False)
+        cleanup_sumo_processes(only_children=False)
 
 
 if __name__ == "__main__":
+    multiprocessing.freeze_support()
     main()

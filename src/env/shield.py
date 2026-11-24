@@ -62,8 +62,13 @@ class SafetyShield:
         serving_phases = self._serving_phases_for_starvation(lane_max_waits_s, phase_to_lanes)
         if serving_phases:
             mask[:] = self.mask_block
-            for p in serving_phases:
-                mask[p] = self.mask_allow
+            # If the active phase already serves the starved lane, hold it continuously
+            # to avoid wasting 5s clearance cycles bouncing between dual serving phases.
+            if int(current_phase) in serving_phases:
+                mask[int(current_phase)] = self.mask_allow
+            else:
+                for p in serving_phases:
+                    mask[p] = self.mask_allow
         return mask
 
     def validate_action_detailed(
@@ -85,8 +90,13 @@ class SafetyShield:
 
         serving_phases = self._serving_phases_for_starvation(lane_max_waits_s, phase_to_lanes)
         if serving_phases:
-            if int(proposed_action) not in serving_phases:
-                return int(serving_phases[0]), False, "starvation_override", True
+            allowed_phases = (
+                [int(current_phase)]
+                if int(current_phase) in serving_phases
+                else serving_phases
+            )
+            if int(proposed_action) not in allowed_phases:
+                return int(allowed_phases[0]), False, "starvation_override", True
             return int(proposed_action), True, "starvation_guided", True
 
         return int(proposed_action), True, "approved", False
@@ -109,8 +119,20 @@ class SafetyShield:
         return executed, approved
 
     @staticmethod
-    def build_all_red_state(green_state: str) -> str:
-        return "".join("r" if c in ("G", "g", "y", "Y") else c for c in green_state)
+    def build_all_red_state(
+        current_green_state: str,
+        next_green_state: str | None = None,
+    ) -> str:
+        """Turn terminating green/yellow movements red while preserving movements continuing green."""
+        if next_green_state is None:
+            return "".join("r" if c in ("G", "g", "y", "Y") else c for c in current_green_state)
+        chars = []
+        for curr_c, next_c in zip(current_green_state, next_green_state):
+            if curr_c in ("G", "g", "y", "Y") and next_c not in ("G", "g"):
+                chars.append("r")
+            else:
+                chars.append(curr_c)
+        return "".join(chars)
 
     @staticmethod
     def build_yellow_state(current_green_state: str, next_green_state: str) -> str:
