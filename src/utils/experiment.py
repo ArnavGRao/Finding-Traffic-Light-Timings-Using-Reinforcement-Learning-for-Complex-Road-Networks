@@ -25,6 +25,7 @@ from src.env.wrapper import SafetyShieldedTrafficEnv
 from src.utils.contracts import EPISODE_SUMMARY_COLUMNS, OBS_DIM, load_default_config
 from src.utils.controllers import inspect_checkpoint_architecture
 from src.utils.metrics import METRIC_COLUMNS, TraCIMetricsLogger
+from src.utils.safeguards import check_module_weights_finite
 from src.utils.telemetry import TelemetryRecorder
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
@@ -427,7 +428,10 @@ def save_agent_checkpoint(
     global_step: int,
     best_reward: float,
 ) -> None:
-    """Save an RL checkpoint atomically with full architecture metadata."""
+    """Save an RL checkpoint atomically with full architecture metadata and finiteness check."""
+    if hasattr(agent, "online_net") and not check_module_weights_finite(agent.online_net):
+        raise ValueError(f"Refusing to save checkpoint {filepath}: online_net contains NaN/Inf weights.")
+
     path = Path(filepath)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp_path = path.with_suffix(path.suffix + ".tmp")
@@ -457,6 +461,7 @@ def save_agent_checkpoint(
         )
     elif model_cfg.kind == "vanilla_dqn":
         payload["step_count"] = int(agent.step_count)
+        payload["train_steps"] = int(getattr(agent, "train_steps", 0))
 
     torch.save(payload, str(tmp_path))
     os.replace(tmp_path, path)
@@ -489,6 +494,7 @@ def load_agent_checkpoint(
         agent.train_steps = int(ckpt.get("train_steps", 0))
     elif model_cfg.kind == "vanilla_dqn":
         agent.step_count = int(ckpt.get("step_count", ckpt.get("global_step", 0)))
+        agent.train_steps = int(ckpt.get("train_steps", 0))
 
     return {
         "episode": int(ckpt.get("episode", -1)),

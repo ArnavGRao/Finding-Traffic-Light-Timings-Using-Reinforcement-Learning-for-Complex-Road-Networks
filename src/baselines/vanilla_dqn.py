@@ -71,6 +71,9 @@ class VanillaDQNAgent:
         self.eps_end = eps_end
         self.eps_decay_steps = eps_decay_steps
         self.step_count = 0
+        self.train_steps = 0
+        self.non_finite_skips = 0
+        self.oom_recoveries = 0
 
         self.device = torch.device(
             device if device else ("cuda" if torch.cuda.is_available() else "cpu")
@@ -120,8 +123,14 @@ class VanillaDQNAgent:
         if not deterministic:
             self.step_count += batch_size
 
-        q_values = self.online_net(states_t)
-        actions = torch.argmax(q_values, dim=-1).detach().cpu().numpy().astype(np.int64, copy=True)
+        try:
+            q_values = self.online_net(states_t)
+            actions = torch.argmax(q_values, dim=-1).detach().cpu().numpy().astype(np.int64, copy=True)
+        except torch.cuda.OutOfMemoryError:
+            self.oom_recoveries += 1
+            torch.cuda.empty_cache()
+            q_values = self.online_net(states_t)
+            actions = torch.argmax(q_values, dim=-1).detach().cpu().numpy().astype(np.int64, copy=True)
         if eps > 0.0:
             explore_flags = np.random.rand(batch_size) < eps
             n_exp = int(np.sum(explore_flags))
@@ -137,27 +146,63 @@ class VanillaDQNAgent:
             return None
 
         states, actions, rewards, next_states, dones = self.replay.sample(self.batch_size)
-        states_t = torch.as_tensor(states, device=self.device)
-        actions_t = torch.as_tensor(actions, device=self.device).unsqueeze(1)
-        rewards_t = torch.as_tensor(rewards, device=self.device)
-        next_states_t = torch.as_tensor(next_states, device=self.device)
-        dones_t = torch.as_tensor(dones, device=self.device)
+        for attempt in range(2):
+            try:
+                states_t = torch.as_tensor(states, device=self.device)
+                actions_t = torch.as_tensor(actions, device=self.device).unsqueeze(1)
+                rewards_t = torch.as_tensor(rewards, device=self.device)
+                next_states_t = torch.as_tensor(next_states, device=self.device)
+                dones_t = torch.as_tensor(dones, device=self.device)
 
-        q_pred = self.online_net(states_t).gather(1, actions_t).squeeze(1)
-        with torch.no_grad():
-            max_next_q = self.target_net(next_states_t).max(dim=1).values
-            q_target = rewards_t + self.gamma * (1.0 - dones_t) * max_next_q
+                q_pred = self.online_net(states_t).gather(1, actions_t).squeeze(1)
+                with torch.no_grad():
+                    max_next_q = self.target_net(next_states_t).max(dim=1).values
+                    q_target = rewards_t + self.gamma * (1.0 - dones_t) * max_next_q
 
-        loss = F.smooth_l1_loss(q_pred, q_target)
-        self.optimizer.zero_grad()
-        loss.backward()
-        nn.utils.clip_grad_norm_(self.online_net.parameters(), max_norm=10.0)
-        self.optimizer.step()
+                loss = F.smooth_l1_loss(q_pred, q_target)
+                if not bool(torch.isfinite(loss).item()):
+                    self.optimizer.zero_grad(set_to_none=True)
+                    self.non_finite_skips += 1
+                    print(
+                        f"[SAFETY][NaN-GUARD] Skipping VanillaDQN update due to non-finite loss "
+                        f"(skips={self.non_finite_skips}).",
+                        flush=True,
+                    )
+                    return None
 
-        if self.step_count % self.target_sync_steps == 0:
-            self.target_net.load_state_dict(self.online_net.state_dict())
+                self.optimizer.zero_grad(set_to_none=True)
+                loss.backward()
+                grad_norm = nn.utils.clip_grad_norm_(self.online_net.parameters(), max_norm=10.0)
+                if not bool(torch.isfinite(grad_norm).item()):
+                    self.optimizer.zero_grad(set_to_none=True)
+                    self.non_finite_skips += 1
+                    print(
+                        f"[SAFETY][NaN-GUARD] Skipping VanillaDQN optimizer step due to non-finite grad_norm "
+                        f"(skips={self.non_finite_skips}).",
+                        flush=True,
+                    )
+                    return None
+                self.optimizer.step()
 
-        return float(loss.item())
+                self.train_steps += 1
+                if self.train_steps % self.target_sync_steps == 0:
+                    self.target_net.load_state_dict(self.online_net.state_dict())
+
+                return float(loss.item())
+            except torch.cuda.OutOfMemoryError:
+                self.optimizer.zero_grad(set_to_none=True)
+                self.oom_recoveries += 1
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
+                if attempt == 0:
+                    print(
+                        f"[SAFETY][CUDA-OOM] Cleared CUDA cache and retrying VanillaDQN train_step "
+                        f"(recoveries={self.oom_recoveries}).",
+                        flush=True,
+                    )
+                    continue
+                raise
+        return None
 
     def save(self, path: str) -> None:
         torch.save(
@@ -166,6 +211,7 @@ class VanillaDQNAgent:
                 "target_net": self.target_net.state_dict(),
                 "optimizer": self.optimizer.state_dict(),
                 "step_count": self.step_count,
+                "train_steps": self.train_steps,
                 "state_dim": self.state_dim,
                 "hidden_dim": self.hidden_dim,
                 "num_actions": self.num_actions,
@@ -179,3 +225,4 @@ class VanillaDQNAgent:
         self.target_net.load_state_dict(ckpt["target_net"])
         self.optimizer.load_state_dict(ckpt["optimizer"])
         self.step_count = int(ckpt["step_count"])
+        self.train_steps = int(ckpt.get("train_steps", 0))

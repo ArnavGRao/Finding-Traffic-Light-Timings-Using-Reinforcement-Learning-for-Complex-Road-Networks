@@ -7,6 +7,7 @@ before those heavy libraries read environment variables.
 
 from __future__ import annotations
 
+import importlib.util
 import math
 import os
 import shutil
@@ -77,33 +78,53 @@ def get_available_ram_gb() -> float:
     return 4.0
 
 
+def get_physical_cpu_cores() -> int:
+    """Return physical CPU cores when detectable, falling back to logical cores."""
+    logical = get_usable_cpu_cores()
+    if psutil is not None:
+        try:
+            phys = psutil.cpu_count(logical=False)
+            if phys is not None and phys > 0:
+                return max(1, min(int(phys), logical))
+        except Exception:
+            pass
+    return logical
+
+
 def auto_configure_parallelism(
     mode: str,
     max_tasks: int | None = None,
-    ram_per_worker_gb: float = 0.65,
+    ram_per_worker_gb: float = 0.75,
+    ram_reserve_gb: float = 2.5,
 ) -> tuple[int, int]:
-    """Select safe (workers, torch_threads) based on usable CPU cores, free RAM, and mode."""
-    cores = get_usable_cpu_cores()
+    """Select thermally & memory-safe (workers, torch_threads) based on physical/logical cores & free RAM."""
+    logical_cores = get_usable_cpu_cores()
+    phys_cores = get_physical_cpu_cores()
     free_ram_gb = get_available_ram_gb()
 
-    reserve = 2 if cores > 2 else 1
-    by_cpu = max(1, cores - reserve)
-    by_ram = max(1, int(free_ram_gb // max(0.1, float(ram_per_worker_gb))))
+    # Keep >=2 cores free for OS, GPU learner, and thermal headroom; avoid oversubscribing hyperthreads.
+    logical_cap = max(1, logical_cores - (2 if logical_cores > 2 else 1))
+    phys_cap = max(1, phys_cores - 2) if phys_cores >= 4 else max(1, phys_cores - 1) if phys_cores > 1 else 1
+    by_cpu = min(logical_cap, phys_cap)
+
+    usable_ram_gb = max(0.0, free_ram_gb - max(0.5, float(ram_reserve_gb)))
+    by_ram = max(1, int(usable_ram_gb // max(0.1, float(ram_per_worker_gb))))
     workers = min(by_cpu, by_ram)
 
     mode_norm = mode.strip().lower()
     if mode_norm == "train":
-        workers = min(workers, 8)
+        workers = min(workers, 6)
     elif mode_norm == "val":
         workers = min(workers, 3)
     elif mode_norm == "eval":
+        workers = min(workers, 6)
         if max_tasks is not None and max_tasks > 0:
             workers = min(workers, int(max_tasks))
     else:
         raise ValueError(f"Unsupported parallelism mode '{mode}'. Expected 'train', 'val', or 'eval'.")
 
     workers = max(1, int(workers))
-    torch_threads = 1 if workers > 1 else max(1, cores // 2)
+    torch_threads = 1 if workers > 1 else max(1, min(4, logical_cores // 2))
     return workers, torch_threads
 
 
@@ -158,6 +179,21 @@ def discover_sumo_binary(gui: bool = False) -> str | None:
     return None
 
 
+def _register_sumo_tools_path() -> None:
+    """Append $SUMO_HOME/tools to sys.path so libsumo is discoverable without shadowing site-packages."""
+    candidates: list[Path] = []
+    sumo_home = os.environ.get("SUMO_HOME")
+    if sumo_home:
+        candidates.append(Path(sumo_home) / "tools")
+    if sys.platform != "win32":
+        candidates.append(Path("/usr/share/sumo/tools"))
+    for tools_dir in candidates:
+        if tools_dir.is_dir():
+            tools_str = str(tools_dir)
+            if tools_str not in sys.path:
+                sys.path.append(tools_str)
+
+
 def _register_windows_sumo_dlls() -> None:
     if sys.platform != "win32":
         return
@@ -176,6 +212,10 @@ def _register_windows_sumo_dlls() -> None:
 def configure_sumo_backend(backend: str = "auto", use_gui: bool = False) -> str:
     """Select libsumo or traci BEFORE importing sumo_rl or traci.
 
+    Note: Setting LIBSUMO_AS_TRACI before importing traci (rather than importing libsumo
+    directly first) avoids libsumo->traci->libsumo circular imports in spawned workers
+    and guarantees traci binds to C++ libsumo instead of pure-Python TCP sockets.
+
     Returns the resolved backend name: 'libsumo' or 'traci'.
     """
     mode = backend.strip().lower()
@@ -183,18 +223,36 @@ def configure_sumo_backend(backend: str = "auto", use_gui: bool = False) -> str:
         raise ValueError(f"Unsupported backend '{backend}'. Expected 'auto', 'libsumo', or 'traci'.")
 
     _register_windows_sumo_dlls()
+    _register_sumo_tools_path()
 
     if use_gui or mode == "traci":
         os.environ.pop("LIBSUMO_AS_TRACI", None)
         return "traci"
 
-    try:
-        import libsumo  # noqa: F401
-    except (ImportError, OSError) as exc:
+    if importlib.util.find_spec("libsumo") is None:
         os.environ.pop("LIBSUMO_AS_TRACI", None)
         if mode == "libsumo":
+            raise RuntimeError("Requested --backend libsumo, but 'libsumo' package was not found on sys.path.")
+        warnings.warn(
+            "libsumo unavailable (module not found); falling back automatically to traci.",
+            RuntimeWarning,
+            stacklevel=2,
+        )
+        return "traci"
+
+    os.environ["LIBSUMO_AS_TRACI"] = "quiet"
+    try:
+        import traci
+
+        is_libsumo = bool(getattr(traci, "isLibsumo", lambda: False)())
+    except (ImportError, OSError) as exc:
+        os.environ.pop("LIBSUMO_AS_TRACI", None)
+        for mod_name in list(sys.modules):
+            if mod_name == "traci" or mod_name.startswith("traci.") or mod_name == "libsumo" or mod_name.startswith("libsumo."):
+                sys.modules.pop(mod_name, None)
+        if mode == "libsumo":
             raise RuntimeError(
-                f"Requested --backend libsumo, but importing libsumo failed: {exc}"
+                f"Requested --backend libsumo, but loading libsumo via traci failed: {exc}"
             ) from exc
         warnings.warn(
             f"libsumo unavailable ({exc}); falling back automatically to traci.",
@@ -203,7 +261,19 @@ def configure_sumo_backend(backend: str = "auto", use_gui: bool = False) -> str:
         )
         return "traci"
 
-    os.environ["LIBSUMO_AS_TRACI"] = "1"
+    if not is_libsumo:
+        os.environ.pop("LIBSUMO_AS_TRACI", None)
+        if mode == "libsumo":
+            raise RuntimeError(
+                "Requested --backend libsumo, but traci fell back to pure-Python mode (traci.isLibsumo() is False)."
+            )
+        warnings.warn(
+            "libsumo could not be activated via traci; falling back automatically to traci.",
+            RuntimeWarning,
+            stacklevel=2,
+        )
+        return "traci"
+
     return "libsumo"
 
 
@@ -213,7 +283,7 @@ def cleanup_sumo_processes(only_children: bool = False) -> int:
         return 0
 
     targets = {"sumo", "sumo.exe"}
-    killed = 0
+    matched: list[Any] = []
     try:
         if only_children:
             proc_iter = psutil.Process(os.getpid()).children(recursive=True)
@@ -224,9 +294,16 @@ def cleanup_sumo_processes(only_children: bool = False) -> int:
                 name = (proc.info.get("name") if hasattr(proc, "info") else proc.name()) or ""
                 if name.lower() in targets:
                     proc.terminate()
-                    killed += 1
+                    matched.append(proc)
             except (psutil.NoSuchProcess, psutil.AccessDenied):
                 continue
+        if matched:
+            _, alive = psutil.wait_procs(matched, timeout=3.0)
+            for proc in alive:
+                try:
+                    proc.kill()
+                except (psutil.NoSuchProcess, psutil.AccessDenied):
+                    continue
     except Exception:
         pass
-    return killed
+    return len(matched)

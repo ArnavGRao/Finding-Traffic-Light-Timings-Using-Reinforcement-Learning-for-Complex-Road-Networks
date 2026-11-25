@@ -222,12 +222,27 @@ class VanillaDQNAdapter:
         num_actions: int,
         checkpoint_path: str | Path | None = None,
         state_dim: int = OBS_DIM,
+        hidden_dim: int = 128,
         device: str | None = None,
     ):
         self.name = "VanillaDQN"
+        resolved_state_dim = int(state_dim)
+        resolved_num_actions = int(num_actions)
+        resolved_hidden_dim = int(hidden_dim)
+        if checkpoint_path is not None and Path(checkpoint_path).exists():
+            meta = inspect_checkpoint_architecture(
+                checkpoint_path,
+                default_state_dim=resolved_state_dim,
+                default_num_actions=resolved_num_actions,
+                default_hidden_dim=resolved_hidden_dim,
+            )
+            resolved_state_dim = int(meta["state_dim"])
+            resolved_num_actions = int(meta["num_actions"])
+            resolved_hidden_dim = int(meta["hidden_dim"])
         self.agent = VanillaDQNAgent(
-            state_dim=state_dim,
-            num_actions=num_actions,
+            state_dim=resolved_state_dim,
+            num_actions=resolved_num_actions,
+            hidden_dim=resolved_hidden_dim,
             device=device,
         )
         if checkpoint_path is not None:

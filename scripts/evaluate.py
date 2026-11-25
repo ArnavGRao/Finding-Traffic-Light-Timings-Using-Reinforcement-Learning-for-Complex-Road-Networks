@@ -14,10 +14,11 @@ import csv
 import multiprocessing
 import os
 import shutil
+import signal
 import sys
 import tempfile
 import time
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, wait
 from pathlib import Path
 from typing import Any
 
@@ -31,6 +32,13 @@ from src.utils.hardware import (
     configure_sumo_backend,
     configure_worker_threads,
     resolve_workers_arg,
+)
+from src.utils.safeguards import (
+    HardwareSafetyMonitor,
+    add_safety_cli_args,
+    build_safety_config_from_args,
+    format_health_snapshot,
+    lower_worker_priority,
 )
 
 MODEL_CHOICES: tuple[str, ...] = (
@@ -110,6 +118,7 @@ def parse_args() -> argparse.Namespace:
         help="Parallel seed evaluation workers ('auto' or integer N).",
     )
     parser.add_argument("--gui", action="store_true")
+    add_safety_cli_args(parser)
     return parser.parse_args()
 
 
@@ -125,6 +134,7 @@ def _evaluate_seed_worker(task: dict[str, Any]) -> dict[str, Any]:
     stagger_s = float(task.get("stagger_s", 0.0))
 
     # Bootstrap threads and SUMO backend BEFORE importing numpy, torch, sumo_rl, or traci.
+    lower_worker_priority()
     configure_worker_threads(1, apply_torch=False)
     configure_sumo_backend(str(task.get("backend", "auto")), use_gui=False)
 
@@ -259,6 +269,7 @@ def _evaluate_seed_worker(task: dict[str, Any]) -> dict[str, Any]:
 
 def main() -> None:
     args = parse_args()
+    safety_cfg = build_safety_config_from_args(args)
 
     # 1. Bootstrap SUMO backend BEFORE importing numpy, torch, or sumo_rl.
     resolved_backend = configure_sumo_backend(args.backend, use_gui=args.gui)
@@ -346,12 +357,33 @@ def main() -> None:
         eval_workers = 1
     configure_worker_threads(torch_threads, apply_torch=True)
 
+    safety_monitor = HardwareSafetyMonitor(safety_cfg, check_path=out_dir)
+    init_health = safety_monitor.check_and_guard(stage="eval-startup", force=True)
+
     print(
         f"Evaluating {model_tag} ({args.network}/{args.demand}) | "
         f"arch={'v2' if v2_mode else 'v1'} | backend={resolved_backend} | "
         f"workers={eval_workers} | pending_seeds={len(pending_jobs)}/{args.episodes}",
         flush=True,
     )
+    print(
+        f"[SAFETY] Monitor={'ON' if safety_cfg.enabled else 'OFF'} | {format_health_snapshot(init_health)}",
+        flush=True,
+    )
+
+    stop_state = {"requested": False}
+
+    def _handle_stop_signal(signum: int, _frame: Any) -> None:
+        if not stop_state["requested"]:
+            stop_state["requested"] = True
+            print(
+                f"\n[SAFETY] Eval received signal {signum}; draining active seeds and exiting cleanly...",
+                flush=True,
+            )
+
+    signal.signal(signal.SIGINT, _handle_stop_signal)
+    if hasattr(signal, "SIGTERM"):
+        signal.signal(signal.SIGTERM, _handle_stop_signal)
 
     all_rows = list(existing_rows)
     completed_count = len(existing_rows)
@@ -381,36 +413,99 @@ def main() -> None:
                 for pos, (idx, seed) in enumerate(pending_jobs)
             ]
 
+            # Use bounded sliding-window submission so thermal/RAM cooldown pauses genuinely idle workers.
             with ProcessPoolExecutor(max_workers=eval_workers, mp_context=mp_ctx) as pool:
-                future_map = {pool.submit(_evaluate_seed_worker, t): t["seed"] for t in tasks}
-                for fut in as_completed(future_map):
-                    res = fut.result()
-                    seed = int(res["seed"])
-                    demand_label = str(res["demand_label"])
-                    summary = res["metrics_summary"]
-                    wall_s = float(res["wall_s"])
+                task_iter = iter(tasks)
+                in_flight: dict[Any, int] = {}
 
-                    row = build_eval_row(
-                        summary,
-                        model_name=model_display_name,
-                        network=args.network,
-                        demand_regime=demand_label,
-                        seed=seed,
-                    )
-                    append_csv_row(per_seed_csv, EPISODE_SUMMARY_COLUMNS, row)
-                    all_rows.append(row)
-                    write_summary_aggregates_csv(all_rows, summary_csv)
+                def _refill_window() -> None:
+                    while len(in_flight) < eval_workers and not stop_state["requested"]:
+                        try:
+                            nxt = next(task_iter)
+                        except StopIteration:
+                            break
+                        fut = pool.submit(_evaluate_seed_worker, nxt)
+                        in_flight[fut] = int(nxt["seed"])
 
-                    completed_count += 1
-                    print(
-                        f"[{model_tag} | {args.network}/{demand_label}] Done {completed_count:02d}/{args.episodes:02d} "
-                        f"(seed={seed}) | Delay={summary['avg_vehicle_delay_s_per_veh']:.2f}s | "
-                        f"MaxWait={summary['max_lane_wait_s']:.1f}s | "
-                        f"Thru={summary['throughput_veh_per_hr']:.1f}/hr | "
-                        f"CO2={summary['total_co2_g_per_km']:.1f}g/km | "
-                        f"Overrides={res['starvation_overrides']} ({wall_s:.1f}s)",
-                        flush=True,
-                    )
+                _refill_window()
+                while in_flight:
+                    done_futs, _ = wait(in_flight.keys(), return_when=FIRST_COMPLETED)
+                    for fut in done_futs:
+                        in_flight.pop(fut, None)
+                        res = fut.result()
+                        seed = int(res["seed"])
+                        demand_label = str(res["demand_label"])
+                        summary = res["metrics_summary"]
+                        wall_s = float(res["wall_s"])
+
+                        row = build_eval_row(
+                            summary,
+                            model_name=model_display_name,
+                            network=args.network,
+                            demand_regime=demand_label,
+                            seed=seed,
+                        )
+                        append_csv_row(per_seed_csv, EPISODE_SUMMARY_COLUMNS, row)
+                        all_rows.append(row)
+                        write_summary_aggregates_csv(all_rows, summary_csv)
+
+                        completed_count += 1
+                        print(
+                            f"[{model_tag} | {args.network}/{demand_label}] Done {completed_count:02d}/{args.episodes:02d} "
+                            f"(seed={seed}) | Delay={summary['avg_vehicle_delay_s_per_veh']:.2f}s | "
+                            f"MaxWait={summary['max_lane_wait_s']:.1f}s | "
+                            f"Thru={summary['throughput_veh_per_hr']:.1f}/hr | "
+                            f"CO2={summary['total_co2_g_per_km']:.1f}g/km | "
+                            f"Overrides={res['starvation_overrides']} ({wall_s:.1f}s)",
+                            flush=True,
+                        )
+
+                    # Check thermals/RAM before dispatching new seeds; if hot, wait for in-flight to drain then cool.
+                    if not stop_state["requested"]:
+                        snap = safety_monitor.snapshot() if safety_cfg.enabled else {}
+                        crit_r, warn_r, _ = (
+                            safety_monitor._evaluate_reasons(snap) if safety_cfg.enabled else ([], [], False)
+                        )
+                        if crit_r or warn_r:
+                            # Drain active workers first so CPU genuinely cools down during guard pause.
+                            if in_flight:
+                                for dfut in wait(in_flight.keys())[0]:
+                                    in_flight.pop(dfut, None)
+                                    res = dfut.result()
+                                    seed = int(res["seed"])
+                                    demand_label = str(res["demand_label"])
+                                    summary = res["metrics_summary"]
+                                    wall_s = float(res["wall_s"])
+                                    row = build_eval_row(
+                                        summary,
+                                        model_name=model_display_name,
+                                        network=args.network,
+                                        demand_regime=demand_label,
+                                        seed=seed,
+                                    )
+                                    append_csv_row(per_seed_csv, EPISODE_SUMMARY_COLUMNS, row)
+                                    all_rows.append(row)
+                                    write_summary_aggregates_csv(all_rows, summary_csv)
+                                    completed_count += 1
+                                    print(
+                                        f"[{model_tag} | {args.network}/{demand_label}] Done {completed_count:02d}/{args.episodes:02d} "
+                                        f"(seed={seed}) | Delay={summary['avg_vehicle_delay_s_per_veh']:.2f}s | "
+                                        f"MaxWait={summary['max_lane_wait_s']:.1f}s | "
+                                        f"Thru={summary['throughput_veh_per_hr']:.1f}/hr | "
+                                        f"CO2={summary['total_co2_g_per_km']:.1f}g/km | "
+                                        f"Overrides={res['starvation_overrides']} ({wall_s:.1f}s)",
+                                        flush=True,
+                                    )
+                            safety_monitor.check_and_guard(
+                                stage=f"eval {completed_count}/{args.episodes}",
+                                force=True,
+                            )
+                        else:
+                            safety_monitor.check_and_guard(stage=f"eval {completed_count}/{args.episodes}")
+                        _refill_window()
+
+                if stop_state["requested"]:
+                    sys.exit(130)
         elif pending_jobs:
             tmp_dir: Path | None = (
                 Path(tempfile.mkdtemp(prefix=f"sumo_eval_stress_{os.getpid()}_"))
@@ -452,6 +547,12 @@ def main() -> None:
                     )
 
                 for idx, seed in pending_jobs:
+                    if stop_state["requested"]:
+                        sys.exit(130)
+                    safety_monitor.check_and_guard(
+                        stage=f"eval-seq {completed_count}/{args.episodes}",
+                        allow_breather=(completed_count > 0),
+                    )
                     np.random.seed(seed)
                     torch.manual_seed(seed)
 

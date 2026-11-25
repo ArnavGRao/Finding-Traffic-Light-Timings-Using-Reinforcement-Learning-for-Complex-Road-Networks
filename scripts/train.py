@@ -11,9 +11,11 @@ Supports:
 from __future__ import annotations
 
 import argparse
+import gc
 import multiprocessing
 import os
 import shutil
+import signal
 import sys
 import tempfile
 import time
@@ -32,6 +34,14 @@ from src.utils.hardware import (
     configure_sumo_backend,
     configure_worker_threads,
     resolve_workers_arg,
+)
+from src.utils.safeguards import (
+    HardwareSafetyMonitor,
+    add_safety_cli_args,
+    build_safety_config_from_args,
+    configure_cuda_safety,
+    format_health_snapshot,
+    lower_worker_priority,
 )
 
 MODEL_CHOICES: tuple[str, ...] = (
@@ -142,12 +152,14 @@ def parse_args() -> argparse.Namespace:
         help="Parallel SUMO rollout workers ('auto' or integer K, capped at 8).",
     )
     parser.add_argument("--gui", action="store_true")
+    add_safety_cli_args(parser)
     return parser.parse_args()
 
 
 def _validate_regime_worker(task: dict[str, Any]) -> tuple[str, dict[str, float]]:
     """Top-level picklable worker for parallel cross-regime validation under Windows 'spawn'."""
     stagger_s = float(task.get("stagger_s", 0.0))
+    lower_worker_priority()
     configure_worker_threads(1, apply_torch=False)
     configure_sumo_backend(str(task.get("backend", "auto")), use_gui=False)
 
@@ -476,6 +488,7 @@ def _save_checkpoints_and_validate(
 
 def main() -> None:
     args = parse_args()
+    safety_cfg = build_safety_config_from_args(args)
 
     # 1. Bootstrap SUMO backend and CPU threads BEFORE importing numpy, torch, or sumo_rl.
     resolved_backend = configure_sumo_backend(args.backend, use_gui=args.gui)
@@ -486,6 +499,7 @@ def main() -> None:
         req_workers = 1
         val_workers = 1
     configure_worker_threads(main_torch_threads, apply_torch=True)
+    configure_cuda_safety(safety_cfg.cuda_memory_fraction)
 
     # 2. Heavy imports strictly after backend/thread bootstrap.
     import numpy as np
@@ -501,6 +515,7 @@ def main() -> None:
         is_v2_config,
         load_agent_checkpoint,
         run_episode,
+        save_agent_checkpoint,
     )
 
     np.random.seed(args.seed)
@@ -593,6 +608,8 @@ def main() -> None:
     updates_per_step = min(16, 4 * active_pool_size) if (v2_mode or use_vec_env) else 1
 
     device_label = f"CUDA ({torch.cuda.get_device_name(0)})" if torch.cuda.is_available() else "CPU"
+    safety_monitor = HardwareSafetyMonitor(safety_cfg, check_path=run_dir)
+    init_health = safety_monitor.check_and_guard(stage="train-startup", force=True)
     print(
         f"Training {args.model} on {args.network}/{args.demand} | "
         f"arch={'v2' if v2_mode else 'v1'} | backend={resolved_backend} | "
@@ -601,6 +618,30 @@ def main() -> None:
         f"buffer={buffer_capacity} | lr={lr} | device={device_label}",
         flush=True,
     )
+    print(
+        f"[SAFETY] Monitor={'ON' if safety_cfg.enabled else 'OFF'} "
+        f"(CPU {safety_cfg.cpu_warn_c:.0f}/{safety_cfg.cpu_crit_c:.0f}C, "
+        f"GPU {safety_cfg.gpu_warn_c:.0f}/{safety_cfg.gpu_crit_c:.0f}C, "
+        f"RAM {safety_cfg.max_ram_percent:.0f}%, VRAM cap {safety_cfg.cuda_memory_fraction*100:.0f}%) | "
+        f"{format_health_snapshot(init_health)}",
+        flush=True,
+    )
+
+    stop_state = {"requested": False, "signal": None}
+
+    def _handle_stop_signal(signum: int, _frame: Any) -> None:
+        if not stop_state["requested"]:
+            stop_state["requested"] = True
+            stop_state["signal"] = signum
+            print(
+                f"\n[SAFETY] Received signal {signum}; finishing current step, saving latest checkpoint, "
+                "and shutting down cleanly...",
+                flush=True,
+            )
+
+    signal.signal(signal.SIGINT, _handle_stop_signal)
+    if hasattr(signal, "SIGTERM"):
+        signal.signal(signal.SIGTERM, _handle_stop_signal)
 
     if use_vec_env:
         vec_env = VecSumoEnv(
@@ -668,7 +709,29 @@ def main() -> None:
                 else args.episodes + 1
             )
 
+            def _emergency_save_vec() -> None:
+                if is_rl:
+                    save_agent_checkpoint(
+                        latest_ckpt,
+                        controller,
+                        model_cfg,
+                        args.network,
+                        args.demand,
+                        completed_episodes - 1,
+                        global_step,
+                        best_reward,
+                    )
+
             while active_wids:
+                if stop_state["requested"]:
+                    _emergency_save_vec()
+                    sys.exit(130)
+
+                safety_monitor.check_and_guard(
+                    stage=f"train ep={completed_episodes}/{args.episodes} step={global_step}",
+                    on_emergency_save=_emergency_save_vec,
+                )
+
                 decay_ratio = min(1.0, global_step / max(1, eps_decay_steps))
                 epsilon = eps_start - decay_ratio * (eps_start - eps_end)
 
@@ -678,7 +741,7 @@ def main() -> None:
                 if model_cfg.kind == "d3qn":
                     actions_flat = controller.act_batch(obs_batch, mask_batch, epsilon=epsilon)
                 else:
-                    actions_flat = controller.act_batch(obs_batch, deterministic=False)
+                    actions_flat = controller.act_batch(obs_batch, epsilon=epsilon, deterministic=False)
 
                 worker_actions: dict[int, np.ndarray] = {}
                 for i, wid in enumerate(active_wids):
@@ -761,11 +824,7 @@ def main() -> None:
                     finished_summaries.sort(key=lambda item: int(item[1]["ep_idx"]))
                     last_ep_idx = start_ep
                     last_ep_reward = -float("inf")
-                    ep_eps = (
-                        float(controller.current_epsilon())
-                        if model_cfg.kind == "vanilla_dqn"
-                        else float(epsilon)
-                    )
+                    ep_eps = float(epsilon)
                     for _wid, ep_summary, wall_s, mean_ep_loss in finished_summaries:
                         ep_idx = int(ep_summary["ep_idx"])
                         completed_episodes += 1
@@ -805,6 +864,15 @@ def main() -> None:
                         while next_ckpt_ep <= completed_episodes and args.checkpoint_every > 0:
                             next_ckpt_ep += args.checkpoint_every
 
+                    snap = safety_monitor.check_and_guard(
+                        stage=f"post-batch ep={completed_episodes}/{args.episodes}",
+                        on_emergency_save=_emergency_save_vec,
+                        force=True,
+                        allow_breather=True,
+                    )
+                    if should_validate:
+                        print(f"[HW Ep {completed_episodes:03d}] {format_health_snapshot(snap)}", flush=True)
+
                     best_reward = _save_checkpoints_and_validate(
                         completed_ep_num=completed_episodes,
                         last_ep_idx=max(0, completed_episodes - 1),
@@ -828,6 +896,16 @@ def main() -> None:
                         should_validate=should_validate,
                         save_periodic=save_periodic,
                     )
+                    if should_validate:
+                        gc.collect()
+                        if torch.cuda.is_available():
+                            torch.cuda.empty_cache()
+                        safety_monitor.check_and_guard(
+                            stage=f"post-val ep={completed_episodes}/{args.episodes}",
+                            on_emergency_save=_emergency_save_vec,
+                            force=True,
+                            allow_breather=True,
+                        )
 
                 if reset_jobs:
                     new_resets = vec_env.reset_workers(reset_jobs)
@@ -888,6 +966,39 @@ def main() -> None:
             )
 
         for ep in range(start_ep, args.episodes):
+            if stop_state["requested"]:
+                if is_rl:
+                    save_agent_checkpoint(
+                        latest_ckpt,
+                        controller,
+                        model_cfg,
+                        args.network,
+                        args.demand,
+                        ep - 1,
+                        global_step,
+                        best_reward,
+                    )
+                sys.exit(130)
+
+            def _emergency_save_single(cur_ep: int = ep) -> None:
+                if is_rl:
+                    save_agent_checkpoint(
+                        latest_ckpt,
+                        controller,
+                        model_cfg,
+                        args.network,
+                        args.demand,
+                        cur_ep - 1,
+                        global_step,
+                        best_reward,
+                    )
+
+            safety_monitor.check_and_guard(
+                stage=f"single-train ep={ep + 1}/{args.episodes}",
+                on_emergency_save=_emergency_save_single,
+                force=True,
+                allow_breather=(ep > start_ep),
+            )
             t0 = time.time()
             ep_seed = args.seed + ep
             tmp_route_path: Path | None = None

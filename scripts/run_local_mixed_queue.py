@@ -32,6 +32,12 @@ if str(REPO_ROOT) not in sys.path:
 
 from src.utils.contracts import EPISODE_SUMMARY_COLUMNS, load_default_config
 from src.utils.hardware import auto_configure_parallelism, cleanup_sumo_processes
+from src.utils.safeguards import (
+    HardwareSafetyMonitor,
+    add_safety_cli_args,
+    build_safety_config_from_args,
+    format_health_snapshot,
+)
 
 try:
     import psutil  # type: ignore[import-untyped]
@@ -327,6 +333,8 @@ def _run_subprocess_with_retries(
             ret = proc.wait()
             if ret == 0:
                 return
+            if ret in (130, -2, -15):
+                raise KeyboardInterrupt(f"Subprocess interrupted (code={ret}).")
             last_exc = subprocess.CalledProcessError(ret, cmd)
             _log(f"Subprocess exited with code {ret}.", prefix=model_prefix)
         except BaseException:
@@ -458,6 +466,24 @@ def _build_and_print_leaderboard(
     return leaderboard_csv
 
 
+def _safety_cli_flags(args: argparse.Namespace) -> list[str]:
+    flags: list[str] = []
+    if getattr(args, "disable_safety_monitor", False):
+        flags.append("--disable-safety-monitor")
+    for attr, flag in (
+        ("cpu_warn_c", "--cpu-warn-c"),
+        ("cpu_crit_c", "--cpu-crit-c"),
+        ("gpu_warn_c", "--gpu-warn-c"),
+        ("gpu_crit_c", "--gpu-crit-c"),
+        ("max_ram_pct", "--max-ram-pct"),
+        ("cuda_mem_fraction", "--cuda-mem-fraction"),
+    ):
+        val = getattr(args, attr, None)
+        if val is not None:
+            flags.extend([flag, str(val)])
+    return flags
+
+
 def _run_single_model(
     *,
     outputs_root: Path,
@@ -472,6 +498,9 @@ def _run_single_model(
     ordered_keys: list[tuple[str, str]],
     max_retries: int,
     stagger_s: float,
+    safety_monitor: HardwareSafetyMonitor,
+    safety_flags: list[str],
+    model_cooldown_s: float = 5.0,
 ) -> bool:
     """Train and 50-seed evaluate one model with per-stage resume & retry. Returns True on success."""
     paths = _model_paths(outputs_root, network, model_variant, v2_mode=v2_mode)
@@ -529,6 +558,7 @@ def _run_single_model(
         train_log_dir.mkdir(parents=True, exist_ok=True)
 
         # 1. Train (skip if all episodes already completed and best.pt exists; otherwise --resume)
+        safety_monitor.check_and_guard(stage=f"pre-train:{model_variant}", force=True)
         t_train = time.time()
         if _is_training_complete(run_dir, int(HPARAMS["episodes"])):
             _log("Training already at target episodes with best.pt present; resuming at evaluation.", prefix=model_variant)
@@ -553,6 +583,7 @@ def _run_single_model(
                 "--workers", env_workers,
                 "--output-dir", str(ckpt_dir),
                 "--resume",
+                *safety_flags,
             ]
             # For legacy v1 runs, preserve exact Colab HPARAMS overrides; v2 reads them from config.
             if not v2_mode:
@@ -594,6 +625,7 @@ def _run_single_model(
                 _log(f"Eval regime '{regime}' already has 50 seeds; skipping.", prefix=model_variant)
                 continue
 
+            safety_monitor.check_and_guard(stage=f"pre-eval:{model_variant}:{regime}", force=True)
             _update_status(f"running_eval:{regime}")
             slice_dir = regime_dir / slice_name
             slice_dir.mkdir(parents=True, exist_ok=True)
@@ -616,6 +648,7 @@ def _run_single_model(
                 "--output-dir", str(slice_dir),
                 "--resume",
                 "--save-telemetry",
+                *safety_flags,
             ]
             if v2_mode:
                 eval_cmd.extend(["--v2-log-dir", str(outputs_root / "logs" / "v2")])
@@ -640,6 +673,9 @@ def _run_single_model(
         gc.collect()
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
+        cleanup_sumo_processes(only_children=True)
+        if model_cooldown_s > 0.0:
+            time.sleep(model_cooldown_s)
 
 
 def parse_args() -> argparse.Namespace:
@@ -696,11 +732,20 @@ def parse_args() -> argparse.Namespace:
         default=2,
         help="Automatic --resume retries per failed train/eval subprocess before marking a model failed.",
     )
+    parser.add_argument(
+        "--model-cooldown-s",
+        type=float,
+        default=5.0,
+        help="Brief thermal recovery pause in seconds between consecutive models (default: 5.0).",
+    )
+    add_safety_cli_args(parser)
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
+    safety_cfg = build_safety_config_from_args(args)
+    safety_flags = _safety_cli_flags(args)
     network = args.network
     workers = max(1, int(args.workers))
     models = list(args.models)
@@ -720,6 +765,8 @@ def main() -> None:
     status_dir = outputs_root / "logs" / "v2" if v2_mode else outputs_root / "logs"
     status_csv = status_dir / f"{network}_mixed_queue_status.csv"
     status_map = _load_existing_status(status_csv)
+    safety_monitor = HardwareSafetyMonitor(safety_cfg, check_path=outputs_root, log_fn=_log)
+    init_health = safety_monitor.check_and_guard(stage="queue-startup", force=True)
 
     # Prevent worker oversubscription when running multiple models concurrently with --env-workers auto.
     effective_env_workers = str(args.env_workers)
@@ -733,6 +780,7 @@ def main() -> None:
         f"backend={args.backend}, max_retries={args.max_retries}) on "
         f"{'CUDA: ' + torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'}"
     )
+    _log(f"[SAFETY] Monitor={'ON' if safety_cfg.enabled else 'OFF'} | {format_health_snapshot(init_health)}")
 
     any_failed = False
     try:
@@ -751,6 +799,9 @@ def main() -> None:
                     ordered_keys=ordered_keys,
                     max_retries=args.max_retries,
                     stagger_s=0.0,
+                    safety_monitor=safety_monitor,
+                    safety_flags=safety_flags,
+                    model_cooldown_s=float(args.model_cooldown_s),
                 )
                 if not ok:
                     any_failed = True
@@ -771,6 +822,9 @@ def main() -> None:
                         ordered_keys=ordered_keys,
                         max_retries=args.max_retries,
                         stagger_s=idx * 3.0,
+                        safety_monitor=safety_monitor,
+                        safety_flags=safety_flags,
+                        model_cooldown_s=float(args.model_cooldown_s),
                     ): model_variant
                     for idx, model_variant in enumerate(models)
                 }

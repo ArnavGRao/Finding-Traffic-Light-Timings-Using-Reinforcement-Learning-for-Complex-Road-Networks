@@ -22,6 +22,7 @@ from src.utils.hardware import (
     configure_sumo_backend,
     configure_worker_threads,
 )
+from src.utils.safeguards import lower_worker_priority
 
 
 def _close_env_quietly(env: Any) -> None:
@@ -108,6 +109,7 @@ def _sumo_worker(conn: Any, worker_cfg: dict[str, Any]) -> None:
     stagger_s = float(worker_cfg.get("stagger_s", 0.0))
 
     # Bootstrap threads and SUMO backend BEFORE importing numpy, sumo_rl, or traci.
+    lower_worker_priority()
     configure_worker_threads(1, apply_torch=False)
     resolved_backend = configure_sumo_backend(
         str(worker_cfg.get("backend", "auto")),
@@ -357,9 +359,15 @@ class VecSumoEnv:
         route_file_override: str | None = None,
         backend: str = "auto",
         stagger_step_s: float = 0.15,
+        startup_timeout_s: float = 120.0,
+        reset_timeout_s: float = 120.0,
+        step_timeout_s: float = 60.0,
     ):
         self.num_workers = max(1, int(num_workers))
         self.backend = str(backend)
+        self.startup_timeout_s = float(startup_timeout_s)
+        self.reset_timeout_s = float(reset_timeout_s)
+        self.step_timeout_s = float(step_timeout_s)
         self._closed = False
         self.ts_ids: list[str] = []
         self.num_actions: int = 0
@@ -396,8 +404,8 @@ class VecSumoEnv:
                 self._conns.append(parent_conn)
                 self._procs.append(proc)
 
-            for wid, conn in enumerate(self._conns):
-                tag, payload = conn.recv()
+            for wid in range(self.num_workers):
+                tag, payload = self._recv_with_timeout(wid, self.startup_timeout_s, "startup")
                 if tag == "error":
                     raise RuntimeError(f"SUMO worker {wid} failed during startup:\n{payload}")
                 if tag != "ready":
@@ -406,6 +414,34 @@ class VecSumoEnv:
         except BaseException:
             self.close()
             raise
+
+    def _recv_with_timeout(self, wid: int, timeout_s: float, phase: str) -> tuple[str, Any]:
+        """Receive from worker pipe with liveness + deadline watchdog to prevent hangs."""
+        conn = self._conns[wid]
+        proc = self._procs[wid]
+        deadline = time.monotonic() + max(1.0, float(timeout_s))
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0.0:
+                raise TimeoutError(
+                    f"SUMO worker {wid} timed out after {timeout_s:.1f}s during {phase} "
+                    f"(alive={proc.is_alive()}, exitcode={proc.exitcode})."
+                )
+            if conn.poll(min(1.0, remaining)):
+                try:
+                    return conn.recv()
+                except EOFError as exc:
+                    raise RuntimeError(
+                        f"SUMO worker {wid} pipe closed unexpectedly during {phase} "
+                        f"(exitcode={proc.exitcode})."
+                    ) from exc
+            if not proc.is_alive():
+                if conn.poll(0.1):
+                    return conn.recv()
+                raise RuntimeError(
+                    f"SUMO worker {wid} exited unexpectedly during {phase} "
+                    f"(exitcode={proc.exitcode})."
+                )
 
     def __enter__(self) -> VecSumoEnv:
         return self
@@ -422,7 +458,7 @@ class VecSumoEnv:
 
         results: dict[int, dict[str, Any]] = {}
         for wid in worker_jobs:
-            tag, payload = self._conns[wid].recv()
+            tag, payload = self._recv_with_timeout(wid, self.reset_timeout_s, "reset")
             if tag == "error":
                 raise RuntimeError(f"SUMO worker {wid} failed during reset:\n{payload}")
             if tag != "obs":
@@ -443,7 +479,7 @@ class VecSumoEnv:
 
         results: dict[int, dict[str, Any]] = {}
         for wid in worker_actions:
-            tag, payload = self._conns[wid].recv()
+            tag, payload = self._recv_with_timeout(wid, self.step_timeout_s, "step")
             if tag == "error":
                 raise RuntimeError(f"SUMO worker {wid} failed during step:\n{payload}")
             if tag != "step_result":

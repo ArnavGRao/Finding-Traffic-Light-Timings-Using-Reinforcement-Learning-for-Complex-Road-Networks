@@ -65,6 +65,8 @@ class D3QNAgent:
             beta_frames=per_beta_frames,
         )
         self.train_steps = 0
+        self.non_finite_skips = 0
+        self.oom_recoveries = 0
 
     @torch.no_grad()
     def act(
@@ -122,9 +124,16 @@ class D3QNAgent:
         if explore_flags is not None and bool(np.all(explore_flags)):
             actions = np.empty((batch_size,), dtype=np.int64)
         else:
-            q_values = self.online_net(states_t)
-            masked_q = q_values + masks_t
-            actions = torch.argmax(masked_q, dim=-1).detach().cpu().numpy().astype(np.int64, copy=True)
+            try:
+                q_values = self.online_net(states_t)
+                masked_q = q_values + masks_t
+                actions = torch.argmax(masked_q, dim=-1).detach().cpu().numpy().astype(np.int64, copy=True)
+            except torch.cuda.OutOfMemoryError:
+                self.oom_recoveries += 1
+                torch.cuda.empty_cache()
+                q_values = self.online_net(states_t)
+                masked_q = q_values + masks_t
+                actions = torch.argmax(masked_q, dim=-1).detach().cpu().numpy().astype(np.int64, copy=True)
 
         if explore_flags is not None:
             for idx in np.flatnonzero(explore_flags):
@@ -198,38 +207,72 @@ class D3QNAgent:
             return None
 
         batch = self.replay_buffer.sample(self.batch_size)
-        states = torch.as_tensor(batch["states"], dtype=torch.float32, device=self.device)
-        actions = torch.as_tensor(batch["actions"], dtype=torch.int64, device=self.device)
-        rewards = torch.as_tensor(batch["rewards"], dtype=torch.float32, device=self.device)
-        next_states = torch.as_tensor(batch["next_states"], dtype=torch.float32, device=self.device)
-        dones = torch.as_tensor(batch["dones"], dtype=torch.float32, device=self.device)
-        next_masks = torch.as_tensor(batch["next_masks"], dtype=torch.float32, device=self.device)
-        is_weights = torch.as_tensor(batch["is_weights"], dtype=torch.float32, device=self.device)
+        for attempt in range(2):
+            try:
+                states = torch.as_tensor(batch["states"], dtype=torch.float32, device=self.device)
+                actions = torch.as_tensor(batch["actions"], dtype=torch.int64, device=self.device)
+                rewards = torch.as_tensor(batch["rewards"], dtype=torch.float32, device=self.device)
+                next_states = torch.as_tensor(batch["next_states"], dtype=torch.float32, device=self.device)
+                dones = torch.as_tensor(batch["dones"], dtype=torch.float32, device=self.device)
+                next_masks = torch.as_tensor(batch["next_masks"], dtype=torch.float32, device=self.device)
+                is_weights = torch.as_tensor(batch["is_weights"], dtype=torch.float32, device=self.device)
 
-        loss, td_errors, y_t = self.compute_target_and_loss(
-            states, actions, rewards, next_states, dones, next_masks, is_weights
-        )
+                loss, td_errors, y_t = self.compute_target_and_loss(
+                    states, actions, rewards, next_states, dones, next_masks, is_weights
+                )
+                if not (bool(torch.isfinite(loss).item()) and bool(torch.isfinite(td_errors).all().item())):
+                    self.optimizer.zero_grad(set_to_none=True)
+                    self.non_finite_skips += 1
+                    print(
+                        f"[SAFETY][NaN-GUARD] Skipping D3QN update due to non-finite loss/TD-error "
+                        f"(skips={self.non_finite_skips}).",
+                        flush=True,
+                    )
+                    return None
 
-        self.optimizer.zero_grad()
-        loss.backward()
-        grad_norm = torch.nn.utils.clip_grad_norm_(
-            self.online_net.parameters(), self.grad_clip_norm
-        )
-        self.optimizer.step()
+                self.optimizer.zero_grad(set_to_none=True)
+                loss.backward()
+                grad_norm = torch.nn.utils.clip_grad_norm_(
+                    self.online_net.parameters(), self.grad_clip_norm
+                )
+                if not bool(torch.isfinite(grad_norm).item()):
+                    self.optimizer.zero_grad(set_to_none=True)
+                    self.non_finite_skips += 1
+                    print(
+                        f"[SAFETY][NaN-GUARD] Skipping D3QN optimizer step due to non-finite grad_norm "
+                        f"(skips={self.non_finite_skips}).",
+                        flush=True,
+                    )
+                    return None
+                self.optimizer.step()
 
-        self.replay_buffer.update_priorities(
-            batch["tree_indices"], td_errors.cpu().numpy()
-        )
-        self.soft_update_target()
-        self.train_steps += 1
+                self.replay_buffer.update_priorities(
+                    batch["tree_indices"], td_errors.cpu().numpy()
+                )
+                self.soft_update_target()
+                self.train_steps += 1
 
-        return {
-            "loss": float(loss.item()),
-            "mean_td_error": float(td_errors.abs().mean().item()),
-            "mean_target_q": float(y_t.mean().item()),
-            "grad_norm": float(grad_norm.item()),
-            "per_beta": float(self.replay_buffer.current_beta()),
-        }
+                return {
+                    "loss": float(loss.item()),
+                    "mean_td_error": float(td_errors.abs().mean().item()),
+                    "mean_target_q": float(y_t.mean().item()),
+                    "grad_norm": float(grad_norm.item()),
+                    "per_beta": float(self.replay_buffer.current_beta()),
+                }
+            except torch.cuda.OutOfMemoryError:
+                self.optimizer.zero_grad(set_to_none=True)
+                self.oom_recoveries += 1
+                if torch.cuda.is_available():
+                    torch.cuda.empty_cache()
+                if attempt == 0:
+                    print(
+                        f"[SAFETY][CUDA-OOM] Cleared CUDA cache and retrying D3QN train_step "
+                        f"(recoveries={self.oom_recoveries}).",
+                        flush=True,
+                    )
+                    continue
+                raise
+        return None
 
     def save(self, filepath: str) -> None:
         torch.save(
