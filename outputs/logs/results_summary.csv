@@ -1,0 +1,31 @@
+network,model,model_name,demand_regime,n_seeds,is_complete_50_seeds,avg_vehicle_delay_s_per_veh_mean,avg_vehicle_delay_s_per_veh_std,max_lane_wait_s_mean,max_lane_wait_s_std,lane_wait_variance_s2_mean,lane_wait_variance_s2_std,max_queue_vehicles_mean,max_queue_vehicles_std,throughput_veh_per_hr_mean,throughput_veh_per_hr_std,total_co2_g_per_km_mean,total_co2_g_per_km_std,oscillation_switches_per_hr_mean,oscillation_switches_per_hr_std
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,50,1,121.4713,0.3425,165.9,28.4389,924.7749,4.6845,77.0,0.6,1817.88,3.2412,897.5324,1.7927,143.0,0.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,50,1,91.5332,0.2333,163.6,27.172,747.9668,4.2505,49.22,0.7011,1497.32,2.0439,707.4493,1.3146,143.0,0.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,50,1,118.6156,0.4095,167.66,29.2572,933.7525,5.4449,77.72,0.7756,1807.76,2.7969,879.7388,2.4855,143.0,0.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,50,1,114.3104,0.4231,207.6,0.9381,1074.1736,8.8825,81.5,0.728,1934.02,5.7114,846.6752,2.6376,102.0,0.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,50,1,91.4835,0.2779,206.74,0.9552,864.6036,6.6467,55.8,0.9798,1564.46,3.0542,701.7386,1.4535,102.0,0.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,50,1,109.4147,0.5233,207.12,0.9086,1059.3581,9.4302,82.84,0.7031,1881.1,3.4132,816.7319,3.2578,102.0,0.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,50,1,113.6838,0.4733,153.0,0.2828,1748.8886,6.8094,82.96,0.5987,1978.02,5.8189,837.625,2.6194,71.0,0.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,50,1,98.717,0.3427,152.92,0.4833,1313.7151,4.7114,60.86,0.7486,1571.18,4.3895,735.1723,1.9656,71.0,0.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,50,1,109.8806,0.5348,153.1,0.4123,1651.1177,9.4888,86.52,0.5741,1908.94,4.1105,813.6216,2.9206,71.0,0.0
+single_intersection,max_pressure,Max-Pressure,balanced,50,1,40.1492,1.0649,180.06,2.7012,505.5086,18.8342,33.3,1.6031,2363.6,1.7664,414.5325,6.1923,179.0,0.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,50,1,52.9717,0.4437,331.2,11.6533,1269.5896,79.0595,41.24,0.8845,2253.68,3.1651,511.2979,2.9454,166.86,0.4903
+single_intersection,max_pressure,Max-Pressure,tidal,50,1,48.7184,0.666,316.86,23.3187,857.4194,75.7164,43.04,2.6074,2301.46,3.2076,478.4554,4.394,171.56,0.4964
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,50,1,47.7358,3.7825,144.04,4.2472,376.565,12.0816,41.16,4.1442,2354.72,5.593,459.7792,22.1942,179.0,0.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,50,1,57.0805,0.4603,141.58,2.3672,380.8031,12.6802,45.08,1.6833,2220.06,6.0379,540.6323,2.7123,168.64,0.48
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,50,1,53.0812,1.1244,144.14,3.3764,379.7877,11.7029,56.1,5.2278,2278.6,6.7853,506.5759,6.6315,171.32,0.5075
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,50,1,184.2843,0.4921,151.22,0.8553,433.8962,2.5584,15.64,0.5919,1354.68,1.1034,383.9445,0.5908,2864.0,0.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,50,1,181.3381,0.3813,151.26,0.9552,413.6062,2.5225,15.96,0.196,1400.86,0.7214,382.763,0.5116,2864.0,0.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,50,1,187.0227,0.4349,150.82,0.8412,417.4737,3.2093,14.72,0.449,1336.1,1.1874,384.2611,0.5523,2864.0,0.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,50,1,165.7105,1.6003,212.52,0.5741,620.8573,11.271,16.26,1.2932,1361.36,2.8897,355.0178,1.7799,2048.0,0.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,50,1,162.8958,1.7356,212.2,0.6928,574.3358,13.4388,16.02,1.1574,1416.68,3.6356,353.8965,1.9513,2048.0,0.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,50,1,173.4029,1.3647,212.3,0.6083,592.5561,13.2677,17.68,1.4344,1344.92,2.697,361.2361,1.5261,2048.0,0.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,50,1,204.1513,1.0007,300.9,1.063,1113.5423,21.4066,17.58,0.8738,1338.26,1.82,396.2925,1.1084,1424.0,0.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,50,1,203.1364,0.8436,300.98,0.8364,1184.803,19.9153,21.88,1.3948,1386.86,1.7665,398.3139,1.0151,1424.0,0.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,50,1,212.2431,0.8695,300.9,1.0247,1148.6777,17.7867,20.48,0.64,1314.0,2.0881,402.0386,1.0269,1424.0,0.0
+resco_4x4,max_pressure,Max-Pressure,balanced,50,1,68.3446,0.8606,141.96,32.4598,23.5745,2.5521,9.2,0.9592,1412.24,3.0302,258.0412,1.0691,2750.58,22.8308
+resco_4x4,max_pressure,Max-Pressure,asymmetric,50,1,65.8331,0.6947,136.4,31.4713,23.5102,2.567,9.92,1.2624,1458.64,2.4881,255.8554,0.9564,2756.16,17.6231
+resco_4x4,max_pressure,Max-Pressure,tidal,50,1,68.7155,0.783,131.5,19.2927,22.7525,1.6961,9.2,1.0392,1384.26,2.6062,257.6512,0.9924,2748.42,16.6122
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,50,1,68.2781,0.8256,128.2,12.2556,22.9633,1.7658,9.18,1.0137,1412.32,3.0818,257.9373,1.0361,2751.98,20.708
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,50,1,65.8792,0.7453,123.5,13.3854,23.0846,1.833,9.76,1.2093,1458.5,2.3259,255.941,1.0213,2756.72,18.783
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,50,1,68.7352,0.7753,126.48,13.1457,22.3707,1.2995,9.1,0.922,1384.44,2.6394,257.6883,0.9765,2748.3,18.0169

@@ -1,0 +1,1501 @@
+network,model,model_name,demand_regime,seed,avg_vehicle_delay_s_per_veh,max_lane_wait_s,lane_wait_variance_s2,max_queue_vehicles,throughput_veh_per_hr,total_co2_g_per_km,oscillation_switches_per_hr
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1000,181.7444,151.0,413.3995,16.0,1401.0,383.1581,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1001,180.7313,151.0,408.6223,16.0,1401.0,381.9187,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1002,181.2011,152.0,411.586,16.0,1401.0,382.3764,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1003,181.634,150.0,414.9534,16.0,1400.0,383.1154,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1004,181.4821,153.0,414.1866,16.0,1400.0,383.064,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1005,181.4906,150.0,416.1758,16.0,1402.0,383.0136,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1006,182.1283,151.0,418.7952,16.0,1400.0,383.7117,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1007,180.9465,150.0,415.1428,16.0,1400.0,382.0692,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1008,181.1998,150.0,414.0089,16.0,1400.0,382.6229,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1009,181.1079,150.0,408.5705,16.0,1401.0,382.6554,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1010,181.7609,150.0,412.066,16.0,1401.0,383.5005,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1011,181.2784,151.0,412.2991,15.0,1401.0,382.4989,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1012,182.1211,151.0,416.1699,16.0,1400.0,383.8615,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1013,181.4716,152.0,414.9906,16.0,1401.0,382.4931,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1014,181.0092,151.0,407.6149,16.0,1401.0,382.4978,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1015,182.0123,151.0,412.3232,16.0,1401.0,383.7789,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1016,180.8343,150.0,413.5763,16.0,1403.0,381.9947,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1017,181.5926,153.0,411.6197,16.0,1401.0,383.0145,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1018,181.2138,151.0,412.1062,16.0,1401.0,382.6041,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1019,181.2371,151.0,408.9125,16.0,1402.0,382.9012,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1020,181.4978,151.0,414.1076,16.0,1401.0,383.1001,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1021,181.8567,151.0,414.3673,16.0,1401.0,383.5755,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1022,181.0944,153.0,412.095,16.0,1400.0,382.7049,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1023,181.0278,152.0,413.6697,16.0,1400.0,382.1443,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1024,181.0972,151.0,417.787,16.0,1400.0,382.6124,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1025,180.8605,153.0,412.3317,16.0,1401.0,382.6164,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1026,181.5589,151.0,410.8251,16.0,1401.0,382.9024,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1027,181.4846,153.0,412.6826,16.0,1400.0,382.9686,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1028,181.1027,151.0,411.8747,16.0,1401.0,382.4364,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1029,181.4377,151.0,416.084,16.0,1401.0,383.1106,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1030,181.0321,150.0,413.7046,16.0,1401.0,382.5333,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1031,180.7366,151.0,410.5236,16.0,1401.0,381.7234,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1032,181.3875,151.0,412.8393,16.0,1403.0,382.7724,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1033,181.5797,153.0,415.3676,16.0,1401.0,383.396,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1034,181.3898,151.0,415.942,16.0,1400.0,382.7773,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1035,181.6004,151.0,415.0508,16.0,1402.0,382.9297,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1036,181.8142,150.0,413.8836,16.0,1401.0,383.5424,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1037,181.2373,152.0,415.1498,16.0,1400.0,382.5888,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1038,181.3188,153.0,412.6479,16.0,1400.0,382.9309,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1039,180.9135,151.0,415.7162,15.0,1400.0,382.3699,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1040,181.9971,152.0,414.8657,16.0,1401.0,383.2712,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1041,181.0222,152.0,412.2198,16.0,1401.0,382.3374,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1042,181.4463,152.0,416.8852,16.0,1401.0,382.5352,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1043,180.4168,152.0,411.2105,16.0,1401.0,381.8204,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1044,181.1953,151.0,413.2538,16.0,1402.0,382.398,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1045,180.9611,152.0,412.6519,16.0,1401.0,382.299,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1046,181.5179,150.0,418.3115,16.0,1401.0,382.9163,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1047,180.7803,150.0,412.3312,16.0,1401.0,381.835,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1048,181.7621,151.0,415.8065,16.0,1401.0,383.079,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),asymmetric,1049,181.5785,152.0,419.0026,16.0,1400.0,383.0703,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1000,185.1188,150.0,440.6685,15.0,1353.0,384.716,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1001,184.1283,151.0,431.4944,17.0,1353.0,383.8682,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1002,184.5088,150.0,433.2873,15.0,1353.0,384.3236,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1003,184.2576,150.0,435.3788,15.0,1353.0,384.0808,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1004,185.0176,150.0,436.1923,15.0,1354.0,384.6684,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1005,184.0045,151.0,433.0279,15.0,1356.0,383.4774,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1006,183.7918,151.0,435.532,15.0,1356.0,383.4257,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1007,184.5144,150.0,433.4751,15.0,1354.0,384.1275,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1008,184.1751,151.0,434.5494,15.0,1354.0,383.9627,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1009,184.3614,153.0,431.8302,17.0,1356.0,384.0068,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1010,183.8831,151.0,430.3094,15.0,1354.0,383.3727,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1011,184.235,151.0,430.3016,16.0,1356.0,384.042,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1012,184.9782,152.0,437.525,15.0,1354.0,384.8716,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1013,183.8751,150.0,432.1341,15.0,1354.0,383.4386,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1014,185.1669,150.0,436.6467,16.0,1357.0,384.9069,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1015,184.3352,153.0,432.8708,16.0,1355.0,384.1091,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1016,183.8942,151.0,433.9602,16.0,1353.0,383.5877,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1017,184.5993,152.0,436.2677,16.0,1353.0,384.4103,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1018,183.4594,150.0,433.5861,15.0,1356.0,382.9563,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1019,183.5316,151.0,430.6407,16.0,1355.0,383.3018,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1020,184.8974,152.0,440.1733,16.0,1357.0,384.5709,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1021,183.1631,151.0,429.0319,16.0,1356.0,382.6904,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1022,185.0702,151.0,436.7859,16.0,1354.0,384.7596,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1023,183.6375,151.0,431.1988,16.0,1355.0,383.262,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1024,183.9037,152.0,432.85,15.0,1355.0,383.2781,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1025,184.1872,152.0,437.0172,15.0,1355.0,383.6677,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1026,184.8442,151.0,433.9143,17.0,1355.0,384.6289,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1027,184.8828,151.0,436.3646,15.0,1355.0,384.3403,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1028,183.9728,152.0,428.5532,15.0,1353.0,383.5899,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1029,183.8435,153.0,430.1621,16.0,1354.0,383.523,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1030,184.2202,151.0,431.5238,15.0,1355.0,383.8215,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1031,184.6986,152.0,434.848,16.0,1356.0,384.538,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1032,184.2739,151.0,432.8043,16.0,1355.0,383.6463,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1033,184.6335,151.0,434.8653,16.0,1355.0,384.4582,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1034,183.7359,150.0,436.189,16.0,1355.0,383.3208,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1035,184.1104,151.0,433.4096,16.0,1356.0,383.9151,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1036,184.01,151.0,434.2215,16.0,1356.0,383.7863,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1037,183.9001,152.0,434.5823,16.0,1355.0,383.4106,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1038,184.4763,151.0,434.783,16.0,1353.0,384.4845,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1039,184.2416,151.0,430.9781,15.0,1355.0,383.6591,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1040,183.9286,151.0,436.4518,16.0,1354.0,383.4955,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1041,184.3999,153.0,435.2834,16.0,1355.0,384.1825,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1042,184.1324,151.0,431.2257,15.0,1354.0,383.6068,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1043,184.14,151.0,432.4812,16.0,1355.0,384.0946,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1044,184.7598,151.0,433.9509,16.0,1354.0,384.4024,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1045,185.0482,151.0,433.6362,15.0,1356.0,384.9627,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1046,184.0998,152.0,434.0136,16.0,1354.0,383.4542,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1047,183.4071,153.0,432.4161,16.0,1353.0,382.5411,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1048,185.1356,152.0,437.1081,16.0,1355.0,384.8912,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),balanced,1049,184.6232,151.0,434.3109,15.0,1355.0,384.5904,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1000,187.0574,150.0,415.8527,15.0,1336.0,384.2278,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1001,187.1439,151.0,422.3928,14.0,1337.0,384.1151,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1002,187.2984,150.0,419.1425,15.0,1335.0,384.5081,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1003,187.333,151.0,418.789,14.0,1337.0,384.6524,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1004,187.5688,150.0,419.0664,15.0,1336.0,384.8351,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1005,187.6428,150.0,418.2244,15.0,1335.0,384.9037,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1006,187.3341,152.0,416.2583,15.0,1335.0,384.7105,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1007,187.2925,151.0,423.2112,15.0,1337.0,384.6212,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1008,186.5966,152.0,412.1843,15.0,1337.0,383.5182,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1009,186.6688,150.0,415.7392,15.0,1336.0,383.8764,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1010,187.2113,151.0,421.205,15.0,1336.0,384.4642,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1011,186.7147,152.0,416.6001,15.0,1335.0,383.7421,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1012,187.2545,151.0,418.4205,15.0,1336.0,384.4714,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1013,186.5993,151.0,415.6425,14.0,1336.0,383.8345,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1014,186.1605,151.0,412.8214,14.0,1335.0,383.0832,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1015,187.3834,152.0,417.431,15.0,1336.0,385.0253,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1016,186.5733,153.0,411.3719,15.0,1336.0,383.3981,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1017,187.5504,151.0,422.4292,15.0,1336.0,384.4829,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1018,187.1614,151.0,416.1968,15.0,1335.0,384.45,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1019,185.6546,151.0,407.0148,14.0,1335.0,382.8764,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1020,186.7279,150.0,414.3807,15.0,1335.0,384.0584,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1021,187.471,151.0,418.279,14.0,1335.0,384.9333,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1022,187.3782,150.0,419.1547,15.0,1337.0,384.5956,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1023,187.1507,149.0,417.5549,15.0,1336.0,384.2305,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1024,186.7591,151.0,417.6162,15.0,1335.0,384.3405,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1025,186.9708,152.0,415.1799,14.0,1336.0,384.2261,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1026,187.3429,150.0,419.7467,15.0,1338.0,384.528,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1027,187.3709,151.0,419.6354,14.0,1336.0,384.794,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1028,187.1593,152.0,417.3817,15.0,1335.0,384.5926,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1029,187.5451,151.0,421.4532,15.0,1336.0,385.1178,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1030,186.8842,152.0,422.244,15.0,1338.0,384.2588,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1031,187.1934,150.0,420.0747,15.0,1336.0,384.519,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1032,187.1065,152.0,418.23,15.0,1338.0,384.3973,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1033,186.4807,151.0,414.6089,15.0,1336.0,383.4643,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1034,186.4965,151.0,417.7922,14.0,1336.0,383.5994,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1035,186.7765,151.0,421.0987,15.0,1339.0,383.8602,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1036,186.7449,151.0,416.0225,15.0,1337.0,384.1087,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1037,186.71,150.0,416.472,15.0,1338.0,384.0331,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1038,187.5965,150.0,421.3425,14.0,1333.0,385.2489,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1039,186.9477,152.0,417.817,15.0,1337.0,384.0348,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1040,187.5656,150.0,419.8698,15.0,1336.0,384.8934,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1041,187.1723,150.0,416.5011,15.0,1338.0,384.1862,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1042,186.6197,150.0,413.6878,15.0,1338.0,383.837,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1043,187.0564,150.0,418.6441,14.0,1335.0,384.4717,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1044,186.7923,150.0,415.1288,14.0,1338.0,383.9243,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1045,187.6012,151.0,420.6408,14.0,1334.0,385.0,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1046,187.3759,151.0,419.3865,15.0,1335.0,384.6113,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1047,186.0899,149.0,413.411,15.0,1336.0,382.821,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1048,187.3721,151.0,418.2758,15.0,1335.0,384.653,2864.0
+resco_4x4,fixed_time_20s,Fixed-Time (20s),tidal,1049,186.4755,151.0,412.0623,14.0,1336.0,383.9193,2864.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1000,163.2933,212.0,566.15,17.0,1419.0,354.424,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1001,161.466,212.0,579.8228,16.0,1417.0,351.9808,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1002,163.6,212.0,570.6338,15.0,1420.0,354.4301,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1003,159.0586,213.0,569.63,15.0,1417.0,349.9739,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1004,163.6458,213.0,565.5863,15.0,1408.0,354.8611,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1005,164.0312,212.0,569.7488,16.0,1415.0,355.2892,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1006,161.9286,212.0,560.7663,17.0,1415.0,353.038,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1007,162.7865,211.0,581.1714,17.0,1412.0,353.7825,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1008,163.1258,213.0,572.595,15.0,1419.0,353.8594,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1009,165.9549,212.0,597.8829,16.0,1419.0,357.1629,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1010,163.0007,211.0,592.0993,17.0,1417.0,353.8682,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1011,162.3031,213.0,562.1228,16.0,1419.0,353.1277,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1012,162.5022,212.0,562.4392,15.0,1413.0,353.5582,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1013,161.6589,212.0,575.8933,16.0,1423.0,352.3001,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1014,165.9779,213.0,594.2259,16.0,1421.0,357.3484,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1015,160.1666,213.0,565.1435,14.0,1416.0,350.8966,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1016,159.6888,212.0,559.8327,17.0,1415.0,350.4414,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1017,161.8565,213.0,554.8796,16.0,1414.0,352.9986,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1018,162.556,213.0,568.2888,17.0,1412.0,353.8691,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1019,163.7271,212.0,565.0215,17.0,1408.0,355.2613,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1020,161.6218,211.0,559.0346,16.0,1422.0,352.2044,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1021,161.5711,213.0,582.4463,14.0,1417.0,352.4535,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1022,162.257,212.0,577.213,15.0,1424.0,352.7452,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1023,162.0413,212.0,593.5958,16.0,1417.0,353.219,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1024,163.2407,213.0,568.5471,16.0,1414.0,354.4535,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1025,162.8291,212.0,576.1688,15.0,1418.0,353.781,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1026,162.9598,211.0,569.6837,19.0,1418.0,353.8083,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1027,160.427,212.0,556.5768,16.0,1418.0,351.0166,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1028,164.4488,212.0,579.5443,16.0,1419.0,355.4039,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1029,161.711,212.0,579.7567,16.0,1422.0,352.6285,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1030,164.4016,212.0,571.4736,16.0,1419.0,355.4341,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1031,165.7324,212.0,595.0229,15.0,1417.0,356.7278,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1032,163.213,212.0,569.7001,17.0,1418.0,354.1636,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1033,163.0802,213.0,563.7683,17.0,1418.0,354.3455,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1034,162.6753,212.0,573.6169,19.0,1412.0,353.5739,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1035,164.777,214.0,582.946,16.0,1415.0,355.6844,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1036,160.1098,212.0,559.853,16.0,1417.0,351.0253,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1037,162.8075,213.0,560.6162,14.0,1415.0,353.8304,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1038,167.0776,212.0,617.4669,15.0,1416.0,359.1506,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1039,165.4211,213.0,574.415,19.0,1409.0,357.0128,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1040,161.1248,213.0,570.3711,17.0,1415.0,351.9955,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1041,164.4669,211.0,578.5665,17.0,1419.0,355.3866,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1042,163.7555,212.0,572.1926,17.0,1421.0,354.7369,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1043,164.4713,211.0,603.6246,15.0,1414.0,356.1911,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1044,162.9053,211.0,562.4149,14.0,1423.0,353.9215,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1045,165.1542,212.0,594.9214,15.0,1418.0,356.4385,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1046,160.2517,213.0,562.0962,15.0,1417.0,350.7751,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1047,164.4714,212.0,595.3631,16.0,1410.0,355.2431,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1048,160.4121,212.0,564.6751,16.0,1417.0,350.8852,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),asymmetric,1049,163.0466,212.0,567.1827,16.0,1416.0,354.12,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1000,164.0809,212.0,616.0702,15.0,1359.0,353.2291,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1001,166.9937,213.0,623.9952,17.0,1366.0,356.4429,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1002,167.0061,212.0,630.1092,16.0,1362.0,356.6299,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1003,164.3175,213.0,609.5051,16.0,1361.0,353.4416,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1004,164.1015,213.0,616.8506,16.0,1360.0,352.8301,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1005,165.9071,212.0,628.3226,15.0,1357.0,355.3351,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1006,164.3086,213.0,623.3661,16.0,1362.0,353.3566,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1007,164.9442,212.0,626.2742,18.0,1363.0,354.221,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1008,165.9698,213.0,612.6509,17.0,1356.0,355.3483,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1009,168.1779,213.0,644.69,17.0,1360.0,357.9621,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1010,163.6175,213.0,614.5621,15.0,1361.0,352.4379,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1011,166.598,212.0,626.3493,14.0,1365.0,355.8783,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1012,163.8879,212.0,596.2996,18.0,1363.0,353.1606,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1013,170.0385,214.0,647.4041,20.0,1363.0,359.8615,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1014,167.4048,213.0,603.5198,15.0,1363.0,356.856,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1015,163.8231,212.0,627.1485,15.0,1355.0,353.4656,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1016,165.6747,213.0,605.6175,15.0,1358.0,355.2597,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1017,166.5577,213.0,624.6442,15.0,1358.0,356.297,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1018,163.7071,213.0,610.5859,15.0,1360.0,353.161,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1019,164.1696,213.0,627.064,18.0,1365.0,353.3747,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1020,164.3207,212.0,613.6727,15.0,1359.0,353.3666,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1021,164.442,212.0,618.1429,14.0,1361.0,353.9092,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1022,165.4315,213.0,623.9015,16.0,1363.0,354.8842,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1023,165.0601,213.0,627.6448,16.0,1364.0,354.5961,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1024,166.0292,213.0,629.8379,16.0,1362.0,354.9538,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1025,164.894,212.0,620.0542,18.0,1363.0,354.3007,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1026,165.9221,212.0,623.255,17.0,1365.0,354.9595,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1027,165.9863,213.0,610.4926,16.0,1357.0,355.1088,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1028,167.7626,212.0,627.0251,17.0,1358.0,357.5095,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1029,163.9589,212.0,607.3359,16.0,1358.0,353.2495,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1030,167.9432,213.0,627.393,16.0,1359.0,357.5121,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1031,167.7899,212.0,640.4794,17.0,1364.0,357.1281,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1032,166.9232,212.0,628.7887,16.0,1359.0,356.2369,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1033,163.0636,213.0,611.3868,15.0,1363.0,352.0363,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1034,167.8918,212.0,646.8563,17.0,1365.0,357.0311,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1035,165.3984,212.0,616.9889,17.0,1362.0,354.2857,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1036,164.8348,212.0,611.6962,15.0,1365.0,353.9594,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1037,165.7382,213.0,631.9348,15.0,1368.0,355.0398,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1038,165.6123,212.0,618.4006,17.0,1361.0,355.0518,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1039,166.5912,213.0,620.2374,19.0,1365.0,355.8122,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1040,167.3112,213.0,621.0364,16.0,1362.0,356.5493,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1041,166.3468,212.0,609.9421,16.0,1361.0,355.5907,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1042,166.6205,211.0,615.345,15.0,1359.0,356.0802,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1043,165.5123,213.0,614.6911,17.0,1359.0,354.6696,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1044,167.8688,212.0,614.9173,18.0,1360.0,357.6502,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1045,164.3078,212.0,620.9846,14.0,1362.0,353.3772,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1046,165.8231,213.0,626.4342,17.0,1359.0,354.9625,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1047,168.142,213.0,634.1216,17.0,1359.0,357.9247,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1048,164.7972,213.0,622.3939,18.0,1362.0,353.8732,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),balanced,1049,161.9146,212.0,592.447,17.0,1367.0,350.7308,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1000,173.1799,213.0,591.4297,15.0,1341.0,361.2102,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1001,174.6887,212.0,604.2697,20.0,1345.0,362.686,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1002,171.7836,212.0,586.3871,18.0,1346.0,359.6167,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1003,174.1683,213.0,598.167,20.0,1343.0,362.3161,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1004,174.58,212.0,593.6165,18.0,1343.0,362.663,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1005,173.9522,213.0,590.4512,17.0,1349.0,361.5441,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1006,173.2514,212.0,587.1219,17.0,1341.0,361.0232,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1007,172.8601,211.0,565.5381,18.0,1344.0,360.7898,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1008,174.778,212.0,584.7424,16.0,1349.0,362.675,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1009,171.544,213.0,593.394,17.0,1349.0,359.1798,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1010,170.2549,213.0,571.559,17.0,1346.0,357.6791,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1011,174.5193,212.0,595.2682,21.0,1343.0,362.2285,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1012,173.4934,213.0,600.8946,17.0,1348.0,361.1771,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1013,174.5966,212.0,604.2389,16.0,1347.0,362.2234,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1014,174.7561,212.0,575.1635,16.0,1342.0,362.4064,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1015,173.1724,212.0,588.6793,17.0,1345.0,361.3157,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1016,171.7793,212.0,596.734,18.0,1345.0,359.2676,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1017,174.5418,212.0,597.8154,17.0,1341.0,362.5101,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1018,177.5637,212.0,628.1048,20.0,1345.0,365.9227,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1019,174.2165,212.0,608.2107,18.0,1342.0,362.1981,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1020,173.4584,212.0,569.9621,17.0,1343.0,361.4177,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1021,172.9989,213.0,584.1827,19.0,1345.0,360.8918,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1022,172.3655,211.0,592.3504,18.0,1346.0,359.9731,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1023,174.463,213.0,605.1055,21.0,1346.0,362.6144,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1024,172.9219,212.0,578.4758,19.0,1340.0,360.8922,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1025,173.7008,212.0,573.5341,21.0,1348.0,361.5429,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1026,171.8897,213.0,593.8922,16.0,1346.0,359.5536,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1027,172.337,212.0,582.3755,17.0,1345.0,360.4002,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1028,173.9178,212.0,596.3345,16.0,1345.0,362.0123,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1029,172.3406,213.0,603.0907,16.0,1346.0,359.8795,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1030,173.7349,212.0,593.8591,17.0,1349.0,361.6001,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1031,172.2902,213.0,593.8781,19.0,1348.0,359.6085,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1032,174.7179,213.0,604.7022,17.0,1346.0,362.623,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1033,171.3503,213.0,592.5507,17.0,1345.0,359.2413,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1034,172.1576,213.0,588.6983,19.0,1343.0,359.6376,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1035,172.0968,212.0,565.6524,16.0,1341.0,359.6356,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1036,173.0876,213.0,590.7157,18.0,1348.0,361.0948,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1037,172.3331,212.0,580.0286,17.0,1351.0,359.9852,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1038,174.8898,211.0,581.4792,18.0,1339.0,363.2189,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1039,173.6648,212.0,608.9995,17.0,1341.0,361.5222,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1040,173.0746,212.0,597.7047,17.0,1345.0,360.676,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1041,171.7709,211.0,565.6649,17.0,1344.0,359.5394,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1042,173.739,212.0,593.6045,18.0,1346.0,361.5472,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1043,175.1854,213.0,606.554,16.0,1347.0,363.0913,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1044,175.5813,213.0,625.0952,18.0,1349.0,363.3817,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1045,171.952,212.0,598.1682,19.0,1343.0,359.3928,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1046,174.5841,212.0,596.8777,17.0,1342.0,362.7901,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1047,175.4451,212.0,601.3119,20.0,1345.0,363.6391,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1048,173.0918,213.0,598.6026,17.0,1346.0,360.8037,2048.0
+resco_4x4,fixed_time_30s,Fixed-Time (30s),tidal,1049,171.3233,213.0,602.5664,17.0,1344.0,358.9639,2048.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1000,203.1919,301.0,1180.8717,23.0,1384.0,398.5531,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1001,204.4587,301.0,1230.8344,20.0,1385.0,399.8353,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1002,201.5875,301.0,1145.0402,21.0,1389.0,396.4833,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1003,203.3377,302.0,1183.1007,23.0,1384.0,398.787,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1004,204.3047,300.0,1178.414,22.0,1387.0,399.909,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1005,203.1109,302.0,1198.6916,19.0,1386.0,398.3386,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1006,203.3036,300.0,1212.2509,22.0,1386.0,398.8101,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1007,203.653,301.0,1213.6083,22.0,1387.0,398.8579,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1008,202.474,301.0,1177.7479,23.0,1386.0,397.3857,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1009,201.8744,301.0,1192.772,21.0,1388.0,396.6118,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1010,202.4378,302.0,1196.1846,22.0,1386.0,397.8292,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1011,203.0732,301.0,1190.267,22.0,1386.0,397.9459,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1012,202.4845,300.0,1149.2773,21.0,1389.0,397.1155,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1013,202.6866,299.0,1177.0958,22.0,1389.0,397.7486,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1014,204.7479,300.0,1201.2132,23.0,1386.0,399.8773,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1015,201.417,302.0,1162.8857,19.0,1388.0,396.2547,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1016,202.344,301.0,1178.1132,20.0,1388.0,397.5372,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1017,202.3399,301.0,1188.5321,23.0,1387.0,397.5911,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1018,202.4082,300.0,1152.0758,24.0,1388.0,397.6377,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1019,203.1912,301.0,1167.8193,22.0,1387.0,398.3214,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1020,202.5238,300.0,1162.724,20.0,1388.0,397.5589,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1021,203.7228,301.0,1165.2821,23.0,1384.0,399.0596,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1022,203.1413,302.0,1194.5917,22.0,1391.0,397.9257,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1023,202.0187,301.0,1190.3162,22.0,1383.0,397.5125,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1024,203.8643,302.0,1202.5487,21.0,1387.0,399.1375,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1025,203.6865,300.0,1209.3416,22.0,1388.0,399.2331,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1026,203.7056,301.0,1199.0886,25.0,1387.0,399.2512,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1027,205.1822,301.0,1194.1526,21.0,1387.0,400.7455,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1028,202.0253,302.0,1179.4104,23.0,1386.0,397.152,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1029,202.9088,300.0,1183.5865,23.0,1388.0,397.9477,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1030,203.0756,302.0,1189.9235,22.0,1387.0,398.2483,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1031,203.815,301.0,1171.9717,21.0,1390.0,399.1304,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1032,203.2186,302.0,1182.6364,20.0,1389.0,398.1804,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1033,203.7939,302.0,1218.1001,22.0,1384.0,399.2795,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1034,202.4019,300.0,1175.0854,23.0,1387.0,397.3496,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1035,203.365,301.0,1206.8386,22.0,1388.0,398.0808,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1036,203.3629,302.0,1209.984,21.0,1385.0,398.8087,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1037,203.0802,299.0,1170.0676,23.0,1389.0,398.2371,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1038,203.0957,302.0,1164.373,21.0,1384.0,398.6286,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1039,204.0824,302.0,1215.678,20.0,1386.0,399.3946,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1040,202.595,302.0,1153.6602,21.0,1386.0,397.5993,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1041,204.6411,301.0,1202.8877,21.0,1387.0,400.028,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1042,203.403,300.0,1198.1804,24.0,1387.0,398.3976,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1043,203.7417,300.0,1182.4338,23.0,1387.0,399.2163,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1044,201.2582,301.0,1187.4421,22.0,1391.0,395.8088,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1045,202.8619,301.0,1185.3865,19.0,1384.0,398.0749,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1046,202.9242,301.0,1147.4877,22.0,1387.0,397.8933,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1047,203.5906,300.0,1173.8209,22.0,1387.0,398.5759,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1048,204.2873,302.0,1194.6424,25.0,1387.0,399.5936,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),asymmetric,1049,203.0182,301.0,1151.7101,24.0,1386.0,398.2138,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1000,204.8166,300.0,1122.3735,18.0,1335.0,396.9123,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1001,204.0148,301.0,1123.8163,18.0,1337.0,396.3314,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1002,204.1882,302.0,1118.8415,19.0,1339.0,396.3729,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1003,203.5463,301.0,1107.4837,18.0,1334.0,395.8427,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1004,204.1477,302.0,1127.8939,19.0,1341.0,396.1016,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1005,205.1736,301.0,1104.1968,19.0,1337.0,397.4125,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1006,203.5515,302.0,1122.8278,17.0,1339.0,395.6688,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1007,206.508,302.0,1153.0823,16.0,1338.0,398.8552,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1008,205.6105,301.0,1103.8182,18.0,1335.0,397.9298,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1009,204.2363,300.0,1095.8004,18.0,1338.0,396.772,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1010,202.3192,300.0,1114.8019,18.0,1339.0,394.3341,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1011,205.7861,303.0,1138.4026,18.0,1338.0,398.2543,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1012,203.348,301.0,1074.7281,19.0,1337.0,395.6202,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1013,204.1573,301.0,1121.2905,19.0,1336.0,396.4298,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1014,202.6669,302.0,1088.6531,18.0,1340.0,394.6514,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1015,202.17,299.0,1073.1744,18.0,1341.0,394.2363,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1016,204.0902,300.0,1105.6967,17.0,1339.0,395.9428,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1017,204.0766,300.0,1120.5201,17.0,1335.0,396.3671,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1018,203.562,302.0,1149.5341,18.0,1339.0,395.5378,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1019,204.2819,301.0,1161.1339,18.0,1340.0,396.4371,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1020,204.9827,302.0,1121.9932,17.0,1336.0,397.449,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1021,202.2316,300.0,1095.9422,16.0,1338.0,394.0156,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1022,206.1189,301.0,1155.6285,17.0,1338.0,398.4023,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1023,205.0694,301.0,1088.4587,17.0,1340.0,397.1374,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1024,204.7416,302.0,1131.4622,18.0,1339.0,396.6268,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1025,203.1534,302.0,1096.3428,17.0,1338.0,395.1789,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1026,203.9816,300.0,1108.2358,19.0,1339.0,396.2427,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1027,205.3155,302.0,1140.3984,17.0,1335.0,397.8024,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1028,204.7831,300.0,1110.9682,17.0,1339.0,396.9959,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1029,205.2545,302.0,1148.7745,16.0,1336.0,397.7365,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1030,203.4622,300.0,1111.4721,16.0,1339.0,395.7761,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1031,204.6757,301.0,1107.8306,17.0,1339.0,396.9477,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1032,203.7129,301.0,1110.4932,17.0,1336.0,396.1306,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1033,204.3537,302.0,1078.7305,17.0,1342.0,396.4514,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1034,203.6919,301.0,1113.4889,16.0,1339.0,395.6257,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1035,203.8318,297.0,1111.2102,17.0,1338.0,395.9599,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1036,202.9634,300.0,1103.0678,19.0,1338.0,395.3092,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1037,204.5554,301.0,1120.7099,18.0,1338.0,396.4411,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1038,203.4689,301.0,1078.7792,17.0,1342.0,395.3832,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1039,203.9818,300.0,1109.154,18.0,1339.0,395.8609,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1040,202.7832,300.0,1092.303,17.0,1339.0,394.4601,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1041,204.4198,302.0,1106.1254,18.0,1340.0,396.5563,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1042,202.8441,300.0,1084.7226,17.0,1340.0,394.8218,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1043,204.4271,301.0,1129.7804,18.0,1337.0,396.6276,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1044,202.8165,299.0,1083.0289,17.0,1339.0,394.6146,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1045,205.1087,300.0,1102.7604,18.0,1339.0,396.9003,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1046,205.0567,302.0,1115.3836,17.0,1338.0,397.0973,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1047,204.6079,302.0,1144.9149,17.0,1336.0,396.7255,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1048,205.5815,301.0,1136.2131,18.0,1340.0,397.8242,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),balanced,1049,203.3361,301.0,1110.6737,19.0,1340.0,395.5159,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1000,212.863,302.0,1146.0982,21.0,1314.0,402.605,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1001,212.2951,301.0,1162.9327,20.0,1320.0,402.0616,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1002,212.9636,301.0,1165.9253,20.0,1315.0,402.6513,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1003,212.5651,298.0,1139.5243,21.0,1312.0,402.5441,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1004,210.7229,300.0,1142.5667,20.0,1316.0,400.2742,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1005,211.3283,301.0,1134.8702,21.0,1315.0,400.9112,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1006,211.5208,301.0,1132.2857,21.0,1312.0,401.2596,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1007,212.5761,301.0,1176.2427,20.0,1318.0,402.2012,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1008,212.6272,301.0,1136.8964,20.0,1314.0,402.3039,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1009,211.0134,301.0,1142.7209,20.0,1313.0,400.7225,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1010,212.7548,303.0,1175.6691,21.0,1312.0,402.9346,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1011,212.204,299.0,1147.0474,21.0,1316.0,402.0368,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1012,211.136,300.0,1136.5824,20.0,1316.0,400.5029,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1013,213.4555,300.0,1170.3004,21.0,1312.0,403.5686,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1014,212.3327,302.0,1148.9292,21.0,1311.0,402.4205,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1015,211.9132,300.0,1131.8677,21.0,1312.0,402.1379,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1016,213.1641,301.0,1152.7988,20.0,1312.0,403.0744,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1017,212.6457,302.0,1167.6236,21.0,1313.0,402.4704,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1018,213.553,300.0,1182.9904,20.0,1314.0,403.524,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1019,212.8679,300.0,1170.8296,20.0,1312.0,402.9562,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1020,212.8288,300.0,1152.1113,21.0,1316.0,402.8373,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1021,212.7887,302.0,1163.4806,21.0,1311.0,402.9028,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1022,212.429,301.0,1154.4907,21.0,1316.0,402.1086,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1023,213.1702,302.0,1176.8019,21.0,1316.0,403.4249,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1024,212.6092,302.0,1148.2287,21.0,1310.0,402.4877,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1025,211.4222,302.0,1125.4756,20.0,1315.0,400.7906,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1026,211.6333,301.0,1163.1367,20.0,1313.0,401.0547,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1027,213.5392,302.0,1148.686,21.0,1313.0,403.5131,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1028,212.0694,301.0,1144.4642,20.0,1317.0,401.7213,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1029,211.7685,299.0,1145.7612,21.0,1315.0,401.3627,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1030,211.1581,303.0,1125.2199,20.0,1313.0,400.8189,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1031,212.2157,299.0,1156.1143,21.0,1316.0,401.9605,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1032,212.2866,300.0,1143.4204,20.0,1312.0,401.9726,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1033,210.9458,301.0,1126.7526,20.0,1315.0,400.6358,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1034,211.627,302.0,1113.5959,21.0,1313.0,401.4447,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1035,212.5185,301.0,1154.3901,19.0,1314.0,402.1341,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1036,211.8067,300.0,1167.8831,19.0,1317.0,401.1177,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1037,210.4306,301.0,1118.7973,19.0,1312.0,400.089,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1038,211.3581,301.0,1123.0378,20.0,1315.0,401.3191,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1039,213.1341,301.0,1162.5459,21.0,1314.0,402.9434,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1040,212.3132,301.0,1139.5002,21.0,1314.0,401.8944,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1041,210.848,301.0,1121.9536,20.0,1315.0,400.4288,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1042,211.7423,300.0,1143.0231,21.0,1315.0,401.5034,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1043,214.0146,301.0,1164.9622,21.0,1310.0,404.1912,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1044,210.7154,300.0,1109.006,21.0,1314.0,400.1103,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1045,212.0525,302.0,1138.7637,21.0,1313.0,402.1277,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1046,213.0788,302.0,1173.2878,20.0,1311.0,403.4309,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1047,212.6389,301.0,1147.9467,20.0,1315.0,402.2574,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1048,214.1294,302.0,1146.939,20.0,1317.0,403.7786,1424.0
+resco_4x4,fixed_time_45s,Fixed-Time (45s),tidal,1049,212.3795,300.0,1169.4048,22.0,1314.0,402.4043,1424.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1000,65.7207,121.0,22.7222,9.0,1456.0,255.0708,2739.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1001,65.8086,96.0,21.0998,9.0,1463.0,255.7114,2768.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1002,66.3647,215.0,31.0743,9.0,1461.0,256.7415,2771.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1003,65.7936,118.0,20.6575,12.0,1455.0,256.2963,2765.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1004,65.3992,157.0,24.4305,10.0,1463.0,255.804,2759.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1005,67.7457,195.0,29.8214,11.0,1456.0,258.4287,2771.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1006,65.732,156.0,22.3121,10.0,1462.0,255.8859,2758.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1007,65.7821,160.0,24.6685,11.0,1456.0,255.4683,2737.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1008,64.8137,102.0,21.7124,9.0,1457.0,254.3441,2767.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1009,66.5734,144.0,25.9202,12.0,1455.0,256.8838,2752.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1010,65.8382,133.0,23.2044,10.0,1460.0,255.7691,2753.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1011,65.1485,110.0,20.143,9.0,1455.0,254.8066,2741.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1012,64.7377,113.0,23.2155,9.0,1463.0,254.7476,2741.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1013,66.3708,109.0,22.9385,11.0,1455.0,256.5077,2757.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1014,66.6552,160.0,24.0068,10.0,1460.0,256.6644,2747.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1015,65.2747,149.0,23.917,11.0,1458.0,255.0077,2741.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1016,64.3127,127.0,20.4877,10.0,1462.0,253.7349,2715.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1017,64.2543,164.0,22.2197,10.0,1462.0,253.6413,2744.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1018,64.8437,113.0,22.1992,9.0,1456.0,254.7156,2741.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1019,66.375,104.0,22.3676,9.0,1459.0,256.7294,2789.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1020,67.039,189.0,29.6585,12.0,1458.0,257.262,2756.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1021,66.24,183.0,25.6105,12.0,1457.0,256.675,2764.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1022,65.9358,121.0,23.7116,8.0,1458.0,256.1969,2756.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1023,65.7117,171.0,24.6376,13.0,1460.0,255.4134,2748.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1024,65.1492,104.0,21.6961,8.0,1459.0,254.8896,2786.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1025,65.7061,113.0,21.6624,10.0,1459.0,256.045,2785.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1026,65.8837,120.0,24.6573,11.0,1459.0,256.009,2736.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1027,65.9369,116.0,22.6196,11.0,1456.0,255.7376,2765.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1028,66.0207,130.0,21.9072,10.0,1458.0,255.828,2745.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1029,66.3979,117.0,23.7586,10.0,1456.0,256.4956,2741.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1030,65.3817,122.0,23.385,9.0,1458.0,255.6142,2779.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1031,65.9793,117.0,21.2974,9.0,1456.0,256.0138,2778.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1032,64.9631,109.0,20.9407,10.0,1456.0,255.295,2732.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1033,66.7061,191.0,25.1491,10.0,1460.0,257.2358,2742.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1034,66.3716,233.0,29.718,11.0,1460.0,256.2045,2798.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1035,65.908,141.0,24.0594,10.0,1459.0,255.7245,2745.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1036,65.7603,127.0,22.1792,9.0,1457.0,255.8491,2737.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1037,65.4274,110.0,19.756,9.0,1460.0,255.4632,2768.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1038,66.3877,122.0,22.0666,8.0,1464.0,256.8138,2770.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1039,65.5713,109.0,21.2068,11.0,1457.0,255.3414,2773.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1040,65.3678,161.0,24.9747,11.0,1463.0,255.0365,2731.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1041,65.2647,119.0,21.3978,9.0,1455.0,255.1488,2769.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1042,66.1259,148.0,25.3081,9.0,1458.0,255.7444,2740.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1043,65.6723,131.0,26.3983,13.0,1462.0,255.0347,2763.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1044,66.1692,145.0,20.9922,9.0,1458.0,256.5147,2740.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1045,65.2344,159.0,26.5658,9.0,1458.0,255.0992,2761.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1046,65.9568,104.0,21.1628,10.0,1461.0,256.1573,2781.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1047,66.8645,105.0,22.0705,8.0,1459.0,257.3565,2758.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1048,65.7069,100.0,22.1806,8.0,1459.0,255.5339,2733.0
+resco_4x4,max_pressure,Max-Pressure,asymmetric,1049,67.2712,157.0,25.6631,9.0,1458.0,258.078,2772.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1000,68.3418,120.0,22.0414,8.0,1418.0,258.1003,2782.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1001,67.9283,115.0,22.3131,8.0,1414.0,257.1351,2735.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1002,68.5168,116.0,23.5676,10.0,1417.0,258.2881,2736.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1003,69.3343,145.0,22.6255,8.0,1408.0,259.4481,2775.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1004,69.323,135.0,24.5451,10.0,1414.0,259.2895,2788.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1005,69.0356,119.0,21.2191,10.0,1407.0,258.986,2746.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1006,67.1461,221.0,25.9096,10.0,1408.0,256.5941,2749.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1007,68.8398,158.0,25.3615,9.0,1407.0,258.8456,2766.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1008,68.0391,104.0,22.0661,9.0,1416.0,257.6255,2739.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1009,70.0309,129.0,25.7399,13.0,1412.0,259.9431,2718.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1010,68.2611,116.0,23.1999,8.0,1413.0,257.8114,2789.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1011,67.6035,164.0,22.6394,10.0,1415.0,257.1568,2742.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1012,69.4899,125.0,23.1295,8.0,1413.0,259.4088,2774.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1013,68.3486,164.0,25.8433,10.0,1411.0,257.9749,2720.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1014,67.1571,185.0,23.6172,9.0,1411.0,256.8579,2727.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1015,69.5134,145.0,24.1202,8.0,1411.0,259.3759,2761.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1016,68.6975,140.0,24.9178,8.0,1413.0,258.5698,2788.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1017,68.149,121.0,21.6209,9.0,1410.0,257.7876,2726.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1018,69.0693,182.0,28.0432,10.0,1410.0,258.8681,2732.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1019,69.599,120.0,23.6702,8.0,1411.0,259.7662,2766.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1020,70.0009,135.0,24.3349,10.0,1411.0,260.2428,2785.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1021,68.4053,116.0,21.662,10.0,1412.0,257.8381,2749.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1022,68.4913,102.0,19.7899,8.0,1411.0,258.2489,2753.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1023,68.5888,128.0,21.0739,9.0,1411.0,258.5395,2726.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1024,67.2852,181.0,26.1053,10.0,1407.0,256.3973,2708.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1025,67.9266,135.0,22.0992,9.0,1409.0,257.341,2739.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1026,67.6823,155.0,21.8536,10.0,1415.0,257.2807,2759.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1027,68.2426,184.0,24.4496,9.0,1416.0,257.9218,2768.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1028,68.3219,112.0,20.6782,10.0,1411.0,257.7423,2724.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1029,69.0149,127.0,23.3776,9.0,1413.0,258.9962,2757.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1030,66.2071,127.0,22.1013,8.0,1410.0,255.6578,2743.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1031,68.6048,225.0,29.8944,9.0,1413.0,258.2205,2746.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1032,68.5715,141.0,26.2338,9.0,1416.0,258.2581,2741.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1033,69.6175,124.0,23.5087,10.0,1414.0,259.8349,2761.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1034,67.6257,146.0,20.4462,9.0,1407.0,256.852,2759.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1035,67.9445,168.0,25.9016,8.0,1416.0,257.564,2785.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1036,68.1555,124.0,21.6298,9.0,1416.0,258.1492,2722.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1037,68.1356,140.0,22.5649,10.0,1411.0,257.7898,2756.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1038,67.3637,112.0,19.0624,9.0,1408.0,256.8977,2765.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1039,66.2151,111.0,19.8493,8.0,1417.0,255.4359,2730.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1040,67.266,149.0,23.1931,9.0,1414.0,257.0401,2690.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1041,67.6313,90.0,19.6822,9.0,1416.0,256.8377,2743.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1042,69.5408,162.0,26.0395,11.0,1409.0,259.2836,2758.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1043,67.8561,137.0,24.8265,9.0,1413.0,257.6668,2786.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1044,68.8353,122.0,23.4585,10.0,1414.0,258.6247,2764.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1045,68.2982,130.0,22.8775,10.0,1410.0,258.156,2777.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1046,67.9057,144.0,24.6573,9.0,1414.0,257.1748,2766.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1047,68.297,262.0,33.1833,9.0,1415.0,257.7304,2729.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1048,69.2582,133.0,23.6913,9.0,1416.0,259.0363,2731.0
+resco_4x4,max_pressure,Max-Pressure,balanced,1049,67.5147,152.0,24.307,9.0,1408.0,257.467,2750.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1000,69.8444,122.0,24.93,10.0,1385.0,258.7302,2758.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1001,69.4438,168.0,26.5009,11.0,1383.0,258.6606,2748.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1002,68.6953,139.0,23.1162,10.0,1384.0,257.7919,2774.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1003,68.9792,138.0,23.1375,8.0,1382.0,258.3291,2753.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1004,68.0636,126.0,22.4785,9.0,1381.0,256.6466,2740.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1005,68.5518,96.0,19.7846,9.0,1386.0,257.6955,2772.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1006,69.1066,152.0,27.5625,12.0,1382.0,257.8747,2761.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1007,68.4974,124.0,21.5807,10.0,1386.0,257.6469,2739.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1008,69.9052,110.0,22.1274,10.0,1389.0,259.2656,2756.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1009,67.2586,130.0,20.7564,9.0,1387.0,255.9772,2743.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1010,69.9504,115.0,21.6518,9.0,1383.0,259.4642,2768.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1011,67.6744,132.0,22.1831,7.0,1385.0,256.4091,2721.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1012,69.452,162.0,25.5026,11.0,1382.0,258.6347,2733.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1013,68.1503,98.0,20.7936,9.0,1387.0,257.02,2741.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1014,67.3699,133.0,20.1257,10.0,1380.0,256.4293,2735.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1015,68.4166,103.0,22.3249,11.0,1383.0,257.1768,2749.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1016,68.2682,110.0,22.0688,8.0,1388.0,256.9362,2746.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1017,68.0009,194.0,25.0125,10.0,1385.0,256.7398,2737.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1018,67.207,128.0,21.1956,9.0,1385.0,255.8226,2742.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1019,69.083,132.0,23.4762,8.0,1388.0,258.0039,2730.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1020,67.9696,144.0,22.9403,9.0,1385.0,256.8157,2751.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1021,68.2545,139.0,23.955,8.0,1383.0,256.9374,2737.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1022,68.6416,109.0,22.4528,9.0,1379.0,257.8379,2737.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1023,67.3861,136.0,19.751,9.0,1384.0,255.7733,2745.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1024,68.6516,152.0,26.7678,8.0,1388.0,257.1894,2772.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1025,69.2978,140.0,23.6837,8.0,1383.0,258.2436,2726.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1026,68.1013,142.0,24.0692,8.0,1382.0,256.9657,2712.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1027,67.419,100.0,19.7818,9.0,1385.0,256.1133,2751.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1028,67.9453,135.0,22.0662,10.0,1384.0,256.9573,2768.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1029,68.6305,131.0,20.0951,9.0,1385.0,257.4019,2735.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1030,69.3117,125.0,23.8188,9.0,1385.0,258.3166,2773.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1031,68.7367,132.0,22.6309,8.0,1387.0,257.2708,2756.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1032,68.4567,123.0,21.7402,8.0,1388.0,256.8672,2750.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1033,69.6456,105.0,22.7034,11.0,1386.0,259.2785,2756.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1034,68.9021,139.0,22.0696,8.0,1388.0,257.7468,2747.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1035,69.3118,124.0,24.0925,11.0,1382.0,258.3037,2761.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1036,68.9268,137.0,22.7094,10.0,1383.0,257.8701,2772.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1037,68.7816,145.0,22.489,10.0,1385.0,257.839,2730.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1038,70.322,139.0,22.8529,9.0,1379.0,259.6237,2770.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1039,68.8366,107.0,21.4078,9.0,1377.0,257.7974,2785.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1040,68.8989,123.0,23.846,9.0,1384.0,257.6875,2721.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1041,68.6271,118.0,22.5613,9.0,1386.0,257.1855,2751.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1042,68.8943,153.0,22.2326,9.0,1383.0,257.8274,2766.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1043,68.6223,145.0,21.3731,8.0,1382.0,257.9542,2721.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1044,70.5609,105.0,23.2688,10.0,1384.0,259.9617,2776.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1045,68.7719,120.0,22.3391,10.0,1387.0,257.8667,2749.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1046,68.1313,149.0,22.698,9.0,1384.0,256.7261,2741.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1047,68.4197,162.0,24.0244,9.0,1386.0,257.3146,2743.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1048,69.2704,141.0,23.5618,9.0,1387.0,258.1144,2746.0
+resco_4x4,max_pressure,Max-Pressure,tidal,1049,70.13,143.0,23.3347,8.0,1381.0,259.5179,2727.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1000,65.7207,121.0,22.7222,9.0,1456.0,255.0708,2739.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1001,65.8086,96.0,21.0998,9.0,1463.0,255.7114,2768.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1002,65.4383,135.0,24.6133,10.0,1462.0,255.76,2782.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1003,65.7936,118.0,20.6575,12.0,1455.0,256.2963,2765.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1004,66.3367,137.0,25.2856,10.0,1458.0,256.9398,2787.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1005,67.7188,135.0,28.37,11.0,1457.0,258.4664,2779.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1006,66.6547,136.0,23.153,9.0,1458.0,256.837,2769.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1007,65.4878,140.0,25.284,10.0,1459.0,255.1478,2736.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1008,64.8137,102.0,21.7124,9.0,1457.0,254.3441,2767.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1009,66.5734,144.0,25.9202,12.0,1455.0,256.8838,2752.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1010,65.8382,133.0,23.2044,10.0,1460.0,255.7691,2753.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1011,65.1485,110.0,20.143,9.0,1455.0,254.8066,2741.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1012,64.7377,113.0,23.2155,9.0,1463.0,254.7476,2741.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1013,66.3708,109.0,22.9385,11.0,1455.0,256.5077,2757.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1014,67.4974,140.0,25.0103,10.0,1459.0,258.2022,2775.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1015,65.2302,138.0,23.1136,11.0,1461.0,255.1954,2760.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1016,64.3127,127.0,20.4877,10.0,1462.0,253.7349,2715.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1017,64.4764,144.0,21.7602,10.0,1456.0,254.0319,2748.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1018,64.8437,113.0,22.1992,9.0,1456.0,254.7156,2741.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1019,66.375,104.0,22.3676,9.0,1459.0,256.7294,2789.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1020,66.8253,138.0,26.8332,12.0,1459.0,256.9722,2749.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1021,65.5346,143.0,24.8379,9.0,1459.0,255.6048,2739.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1022,65.9358,121.0,23.7116,8.0,1458.0,256.1969,2756.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1023,65.1352,131.0,24.5053,13.0,1460.0,254.9816,2761.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1024,65.1492,104.0,21.6961,8.0,1459.0,254.8896,2786.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1025,65.7061,113.0,21.6624,10.0,1459.0,256.045,2785.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1026,65.8837,120.0,24.6573,11.0,1459.0,256.009,2736.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1027,65.9369,116.0,22.6196,11.0,1456.0,255.7376,2765.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1028,66.0207,130.0,21.9072,10.0,1458.0,255.828,2745.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1029,66.3979,117.0,23.7586,10.0,1456.0,256.4956,2741.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1030,65.3817,122.0,23.385,9.0,1458.0,255.6142,2779.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1031,65.9793,117.0,21.2974,9.0,1456.0,256.0138,2778.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1032,64.9631,109.0,20.9407,10.0,1456.0,255.295,2732.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1033,67.8814,131.0,22.4739,10.0,1457.0,258.7897,2746.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1034,66.1805,133.0,24.9568,9.0,1457.0,256.1027,2739.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1035,65.908,141.0,24.0594,10.0,1459.0,255.7245,2745.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1036,65.7603,127.0,22.1792,9.0,1457.0,255.8491,2737.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1037,65.4274,110.0,19.756,9.0,1460.0,255.4632,2768.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1038,66.3877,122.0,22.0666,8.0,1464.0,256.8138,2770.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1039,65.5713,109.0,21.2068,11.0,1457.0,255.3414,2773.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1040,66.1727,141.0,24.1649,9.0,1458.0,256.4479,2753.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1041,65.2647,119.0,21.3978,9.0,1455.0,255.1488,2769.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1042,66.2075,128.0,25.0476,9.0,1458.0,255.9087,2741.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1043,65.6723,131.0,26.3983,13.0,1462.0,255.0347,2763.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1044,66.6574,126.0,22.3989,9.0,1460.0,257.1137,2764.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1045,66.4227,135.0,25.0077,9.0,1462.0,256.6808,2773.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1046,65.9568,104.0,21.1628,10.0,1461.0,256.1573,2781.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1047,66.8645,105.0,22.0705,8.0,1459.0,257.3565,2758.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1048,65.7069,100.0,22.1806,8.0,1459.0,255.5339,2733.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,asymmetric,1049,65.8908,137.0,22.6321,9.0,1461.0,256.001,2707.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1000,68.3418,120.0,22.0414,8.0,1418.0,258.1003,2782.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1001,67.9283,115.0,22.3131,8.0,1414.0,257.1351,2735.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1002,68.5168,116.0,23.5676,10.0,1417.0,258.2881,2736.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1003,68.1064,131.0,22.3304,8.0,1409.0,257.5891,2756.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1004,69.323,135.0,24.5451,10.0,1414.0,259.2895,2788.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1005,69.0356,119.0,21.2191,10.0,1407.0,258.986,2746.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1006,67.8426,141.0,24.1329,10.0,1408.0,257.1845,2782.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1007,67.5225,138.0,23.1528,9.0,1413.0,257.03,2743.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1008,68.0391,104.0,22.0661,9.0,1416.0,257.6255,2739.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1009,70.0309,129.0,25.7399,13.0,1412.0,259.9431,2718.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1010,68.2611,116.0,23.1999,8.0,1413.0,257.8114,2789.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1011,66.9035,144.0,20.992,10.0,1412.0,256.233,2734.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1012,69.4899,125.0,23.1295,8.0,1413.0,259.4088,2774.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1013,68.2623,144.0,25.2743,10.0,1409.0,257.7499,2716.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1014,67.3205,142.0,21.9999,9.0,1416.0,257.1674,2740.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1015,67.4969,125.0,23.6783,8.0,1415.0,257.3827,2780.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1016,68.6975,140.0,24.9178,8.0,1413.0,258.5698,2788.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1017,68.149,121.0,21.6209,9.0,1410.0,257.7876,2726.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1018,68.5098,142.0,23.1308,10.0,1415.0,258.3272,2752.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1019,69.599,120.0,23.6702,8.0,1411.0,259.7662,2766.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1020,70.0009,135.0,24.3349,10.0,1411.0,260.2428,2785.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1021,68.4053,116.0,21.662,10.0,1412.0,257.8381,2749.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1022,68.4913,102.0,19.7899,8.0,1411.0,258.2489,2753.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1023,68.5888,128.0,21.0739,9.0,1411.0,258.5395,2726.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1024,68.656,141.0,26.4509,10.0,1408.0,257.9449,2741.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1025,67.9266,135.0,22.0992,9.0,1409.0,257.341,2739.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1026,68.5174,143.0,25.949,8.0,1411.0,258.1387,2761.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1027,67.3351,144.0,22.7521,11.0,1412.0,256.7719,2745.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1028,68.3219,112.0,20.6782,10.0,1411.0,257.7423,2724.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1029,69.0149,127.0,23.3776,9.0,1413.0,258.9962,2757.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1030,66.2071,127.0,22.1013,8.0,1410.0,255.6578,2743.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1031,67.3049,132.0,21.2511,10.0,1415.0,256.6114,2722.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1032,68.5715,141.0,26.2338,9.0,1416.0,258.2581,2741.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1033,69.6175,124.0,23.5087,10.0,1414.0,259.8349,2761.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1034,68.7256,126.0,24.1708,8.0,1410.0,258.4376,2765.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1035,67.8591,130.0,25.0306,8.0,1412.0,257.2776,2773.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1036,68.1555,124.0,21.6298,9.0,1416.0,258.1492,2722.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1037,68.1356,140.0,22.5649,10.0,1411.0,257.7898,2756.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1038,67.3637,112.0,19.0624,9.0,1408.0,256.8977,2765.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1039,66.2151,111.0,19.8493,8.0,1417.0,255.4359,2730.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1040,67.2124,133.0,21.6875,9.0,1414.0,256.469,2727.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1041,67.6313,90.0,19.6822,9.0,1416.0,256.8377,2743.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1042,69.1006,142.0,25.9973,10.0,1415.0,258.7613,2759.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1043,67.8561,137.0,24.8265,9.0,1413.0,257.6668,2786.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1044,68.8353,122.0,23.4585,10.0,1414.0,258.6247,2764.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1045,68.2982,130.0,22.8775,10.0,1410.0,258.156,2777.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1046,67.9057,144.0,24.6573,9.0,1414.0,257.1748,2766.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1047,68.4333,130.0,21.9427,10.0,1402.0,257.9576,2755.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1048,69.2582,133.0,23.6913,9.0,1416.0,259.0363,2731.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,balanced,1049,68.5809,132.0,23.0522,8.0,1409.0,258.6521,2743.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1000,69.8444,122.0,24.93,10.0,1385.0,258.7302,2758.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1001,69.0623,132.0,23.999,11.0,1385.0,258.1165,2754.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1002,68.6953,139.0,23.1162,10.0,1384.0,257.7919,2774.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1003,68.9792,138.0,23.1375,8.0,1382.0,258.3291,2753.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1004,68.0636,126.0,22.4785,9.0,1381.0,256.6466,2740.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1005,68.5518,96.0,19.7846,9.0,1386.0,257.6955,2772.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1006,69.2598,134.0,22.0088,9.0,1385.0,258.1442,2738.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1007,68.4974,124.0,21.5807,10.0,1386.0,257.6469,2739.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1008,69.9052,110.0,22.1274,10.0,1389.0,259.2656,2756.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1009,67.2586,130.0,20.7564,9.0,1387.0,255.9772,2743.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1010,69.9504,115.0,21.6518,9.0,1383.0,259.4642,2768.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1011,67.6744,132.0,22.1831,7.0,1385.0,256.4091,2721.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1012,68.9834,136.0,22.6801,8.0,1388.0,258.0398,2738.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1013,68.1503,98.0,20.7936,9.0,1387.0,257.02,2741.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1014,67.3699,133.0,20.1257,10.0,1380.0,256.4293,2735.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1015,68.4166,103.0,22.3249,11.0,1383.0,257.1768,2749.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1016,68.2682,110.0,22.0688,8.0,1388.0,256.9362,2746.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1017,68.5873,143.0,23.3463,9.0,1389.0,257.4231,2766.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1018,67.207,128.0,21.1956,9.0,1385.0,255.8226,2742.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1019,69.083,132.0,23.4762,8.0,1388.0,258.0039,2730.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1020,67.9696,144.0,22.9403,9.0,1385.0,256.8157,2751.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1021,68.2545,139.0,23.955,8.0,1383.0,256.9374,2737.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1022,68.6416,109.0,22.4528,9.0,1379.0,257.8379,2737.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1023,67.3861,136.0,19.751,9.0,1384.0,255.7733,2745.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1024,69.2543,132.0,24.2517,8.0,1382.0,258.2888,2776.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1025,69.2978,140.0,23.6837,8.0,1383.0,258.2436,2726.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1026,68.1013,142.0,24.0692,8.0,1382.0,256.9657,2712.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1027,67.419,100.0,19.7818,9.0,1385.0,256.1133,2751.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1028,67.9453,135.0,22.0662,10.0,1384.0,256.9573,2768.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1029,68.6305,131.0,20.0951,9.0,1385.0,257.4019,2735.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1030,69.3117,125.0,23.8188,9.0,1385.0,258.3166,2773.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1031,68.7367,132.0,22.6309,8.0,1387.0,257.2708,2756.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1032,68.4567,123.0,21.7402,8.0,1388.0,256.8672,2750.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1033,69.6456,105.0,22.7034,11.0,1386.0,259.2785,2756.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1034,68.9021,139.0,22.0696,8.0,1388.0,257.7468,2747.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1035,69.3118,124.0,24.0925,11.0,1382.0,258.3037,2761.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1036,68.9268,137.0,22.7094,10.0,1383.0,257.8701,2772.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1037,68.1999,125.0,20.4314,10.0,1385.0,257.1904,2722.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1038,70.322,139.0,22.8529,9.0,1379.0,259.6237,2770.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1039,68.8366,107.0,21.4078,9.0,1377.0,257.7974,2785.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1040,68.8989,123.0,23.846,9.0,1384.0,257.6875,2721.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1041,68.6271,118.0,22.5613,9.0,1386.0,257.1855,2751.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1042,68.8901,133.0,21.625,9.0,1383.0,257.8551,2768.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1043,69.2929,125.0,20.4775,9.0,1384.0,258.7579,2713.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1044,70.5609,105.0,23.2688,10.0,1384.0,259.9617,2776.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1045,68.7719,120.0,22.3391,10.0,1387.0,257.8667,2749.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1046,68.2528,129.0,22.4512,10.0,1383.0,257.2668,2713.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1047,68.7046,142.0,23.799,9.0,1385.0,257.5344,2758.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1048,69.2704,141.0,23.5618,9.0,1387.0,258.1144,2746.0
+resco_4x4,max_pressure_shield,Max-Pressure + Shield,tidal,1049,70.13,143.0,23.3347,8.0,1381.0,259.5179,2727.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1000,91.1672,149.0,742.6821,48.0,1500.0,706.2377,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1001,91.41,215.0,749.6772,49.0,1497.0,706.8359,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1002,91.2842,150.0,746.538,49.0,1499.0,704.8229,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1003,91.738,149.0,747.4212,50.0,1496.0,709.732,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1004,91.3936,149.0,745.1244,50.0,1499.0,706.8563,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1005,91.3999,149.0,748.6738,48.0,1499.0,706.5138,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1006,91.8531,212.0,751.2135,49.0,1494.0,708.4204,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1007,91.5246,150.0,742.7079,49.0,1498.0,708.2054,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1008,91.145,148.0,748.0803,48.0,1497.0,706.0085,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1009,91.6687,217.0,754.5791,49.0,1495.0,707.6401,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1010,91.5541,151.0,741.4707,49.0,1500.0,707.9318,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1011,91.4269,148.0,750.3938,48.0,1497.0,707.1743,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1012,91.524,149.0,748.7468,49.0,1497.0,707.4122,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1013,91.762,149.0,751.1684,49.0,1495.0,706.8475,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1014,91.979,215.0,751.942,49.0,1495.0,710.2445,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1015,91.2397,148.0,746.314,50.0,1500.0,706.8985,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1016,91.7211,149.0,756.6403,49.0,1495.0,708.2851,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1017,91.5192,150.0,753.9928,49.0,1496.0,707.3759,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1018,91.84,216.0,758.9663,50.0,1494.0,708.6659,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1019,91.9457,148.0,751.4461,50.0,1496.0,709.6594,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1020,91.5651,149.0,753.1167,49.0,1496.0,707.197,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1021,91.3802,148.0,740.8115,50.0,1501.0,705.953,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1022,91.5029,150.0,749.8145,49.0,1497.0,706.5745,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1023,91.6028,149.0,750.2256,50.0,1497.0,709.3258,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1024,91.4999,151.0,742.6145,50.0,1498.0,708.1503,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1025,91.6785,148.0,742.7427,50.0,1498.0,708.1159,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1026,91.2909,148.0,743.679,49.0,1499.0,706.9481,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1027,91.9544,215.0,752.1323,50.0,1494.0,709.7938,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1028,91.4674,149.0,742.478,48.0,1501.0,706.467,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1029,91.8621,150.0,748.9876,49.0,1498.0,709.3921,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1030,91.2247,152.0,745.9094,49.0,1499.0,704.8348,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1031,91.5094,150.0,742.925,50.0,1501.0,707.5162,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1032,91.6847,150.0,741.1194,49.0,1499.0,708.577,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1033,91.6383,214.0,750.7938,50.0,1496.0,707.1552,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1034,91.5753,215.0,748.3663,49.0,1496.0,707.8804,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1035,91.6706,148.0,744.3571,49.0,1498.0,708.1436,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1036,91.2003,148.0,745.1062,48.0,1499.0,705.9065,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1037,91.5983,214.0,749.983,50.0,1497.0,707.5168,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1038,91.7855,149.0,743.7546,50.0,1498.0,708.1624,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1039,91.4244,150.0,752.435,48.0,1495.0,706.2842,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1040,91.7076,150.0,752.7864,49.0,1493.0,708.4584,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1041,91.943,149.0,752.3798,50.0,1493.0,708.2592,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1042,91.2413,150.0,742.065,50.0,1500.0,705.3703,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1043,91.7957,149.0,748.3713,50.0,1497.0,709.453,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1044,91.2019,149.0,745.6937,50.0,1498.0,706.1441,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1045,91.4063,215.0,745.9613,49.0,1498.0,707.0801,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1046,91.2852,148.0,745.8144,50.0,1500.0,707.2234,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1047,91.3625,214.0,747.2973,49.0,1497.0,705.9991,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1048,91.3965,149.0,747.9056,49.0,1497.0,707.8981,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),asymmetric,1049,91.1089,149.0,750.9323,48.0,1497.0,704.9175,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1000,121.5839,216.0,921.5312,78.0,1818.0,897.7831,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1001,121.9193,217.0,935.4172,77.0,1813.0,899.7054,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1002,121.6576,177.0,920.1829,77.0,1817.0,899.3573,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1003,121.575,149.0,927.9337,77.0,1818.0,898.2913,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1004,121.0606,149.0,920.7989,76.0,1824.0,895.6863,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1005,121.5876,149.0,920.7705,76.0,1817.0,898.7303,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1006,121.6474,150.0,925.0491,77.0,1817.0,898.0436,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1007,121.4555,150.0,930.3004,77.0,1815.0,896.2031,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1008,121.6967,152.0,924.7928,78.0,1817.0,897.8244,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1009,121.5846,216.0,928.5674,76.0,1815.0,898.6879,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1010,121.9782,150.0,924.1024,77.0,1814.0,901.3884,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1011,121.2394,150.0,920.5226,78.0,1819.0,896.3798,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1012,121.0552,149.0,917.8271,78.0,1822.0,895.8382,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1013,122.329,215.0,922.0557,77.0,1812.0,900.7732,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1014,121.576,214.0,921.4096,78.0,1819.0,897.3435,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1015,121.6768,213.0,928.6278,77.0,1814.0,898.8619,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1016,121.1333,148.0,922.6927,77.0,1821.0,896.8238,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1017,120.9583,150.0,925.3844,77.0,1821.0,894.9351,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1018,121.2502,148.0,928.3567,77.0,1819.0,896.5193,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1019,121.6269,215.0,928.6669,76.0,1816.0,898.2084,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1020,121.4316,218.0,923.4367,77.0,1817.0,896.6608,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1021,121.3191,149.0,922.6496,77.0,1819.0,895.6466,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1022,121.6615,149.0,930.5209,78.0,1815.0,899.2589,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1023,121.6801,149.0,925.1702,78.0,1817.0,898.4978,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1024,121.3608,150.0,921.1431,76.0,1820.0,897.6071,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1025,121.3648,149.0,925.0243,77.0,1820.0,897.2169,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1026,121.9748,217.0,935.3682,77.0,1812.0,899.9645,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1027,121.5722,149.0,927.5579,77.0,1815.0,898.7967,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1028,121.7535,150.0,925.3873,77.0,1814.0,897.8186,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1029,121.181,149.0,918.3233,77.0,1821.0,894.4995,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1030,120.9926,150.0,915.7225,77.0,1822.0,895.9918,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1031,120.3335,149.0,917.8167,76.0,1829.0,891.5197,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1032,122.0024,149.0,928.196,77.0,1814.0,900.5801,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1033,121.5515,149.0,921.2092,77.0,1818.0,898.2017,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1034,121.7779,220.0,932.0117,77.0,1814.0,899.3263,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1035,121.6334,214.0,922.0313,77.0,1818.0,897.7037,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1036,121.2494,149.0,924.5047,77.0,1819.0,896.3784,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1037,121.4997,148.0,924.3806,77.0,1819.0,897.501,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1038,121.8806,149.0,921.4693,77.0,1815.0,900.1842,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1039,121.1462,150.0,923.2782,77.0,1820.0,896.086,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1040,121.32,149.0,921.7734,77.0,1819.0,896.2586,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1041,121.2462,150.0,921.2456,78.0,1821.0,896.1348,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1042,121.3889,149.0,930.7394,76.0,1818.0,897.3913,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1043,121.2611,149.0,924.9478,76.0,1819.0,896.8725,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1044,121.112,149.0,919.5715,77.0,1822.0,896.2706,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1045,121.9897,217.0,938.232,77.0,1813.0,899.7392,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1046,121.5291,150.0,925.5011,78.0,1818.0,897.6363,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1047,121.0285,150.0,927.7839,77.0,1820.0,895.2566,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1048,121.5261,150.0,927.0786,77.0,1818.0,897.6046,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),balanced,1049,121.2052,149.0,921.6778,76.0,1820.0,896.6291,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1000,118.1886,216.0,929.9446,77.0,1806.0,876.2866,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1001,119.2785,217.0,947.4018,77.0,1806.0,884.2959,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1002,119.5434,215.0,936.8625,77.0,1802.0,884.4494,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1003,118.4475,150.0,929.7306,78.0,1810.0,879.9903,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1004,118.5452,149.0,936.7803,77.0,1809.0,878.7238,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1005,118.6514,194.0,935.9511,77.0,1808.0,880.7958,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1006,118.5854,150.0,930.8787,78.0,1805.0,879.2899,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1007,118.5318,150.0,932.7816,79.0,1809.0,878.1688,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1008,118.1076,149.0,926.5609,79.0,1812.0,876.5123,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1009,118.716,215.0,934.0226,79.0,1807.0,880.4201,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1010,119.0496,149.0,934.0347,79.0,1812.0,883.5847,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1011,118.2332,150.0,930.5575,78.0,1809.0,878.2859,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1012,118.4336,150.0,935.6219,78.0,1805.0,879.7309,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1013,119.4968,215.0,942.4996,78.0,1802.0,883.9021,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1014,118.7883,150.0,927.5667,79.0,1811.0,881.494,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1015,118.7324,213.0,941.5545,78.0,1808.0,881.0352,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1016,118.6955,150.0,933.3535,78.0,1809.0,880.2682,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1017,118.0331,148.0,933.8381,78.0,1812.0,875.675,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1018,118.8572,220.0,944.9506,77.0,1806.0,881.4724,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1019,119.3788,150.0,942.2291,79.0,1803.0,884.0259,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1020,118.2892,150.0,931.5113,79.0,1806.0,878.1992,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1021,117.9249,149.0,930.5046,77.0,1810.0,875.0238,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1022,118.3054,149.0,931.1387,78.0,1807.0,878.3935,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1023,118.8208,149.0,930.1221,79.0,1805.0,880.708,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1024,118.3397,149.0,931.126,78.0,1808.0,878.1802,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1025,118.5128,150.0,938.5289,78.0,1808.0,880.0096,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1026,118.9389,217.0,941.971,79.0,1808.0,881.4898,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1027,118.1546,150.0,926.8889,77.0,1809.0,877.0107,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1028,118.6341,150.0,942.4505,77.0,1809.0,878.7925,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1029,118.4953,149.0,935.0914,77.0,1808.0,878.659,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1030,117.9163,149.0,925.1923,76.0,1812.0,875.9597,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1031,117.8622,150.0,925.9589,78.0,1813.0,874.7514,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1032,119.4736,149.0,939.3178,77.0,1804.0,885.233,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1033,118.8393,150.0,938.9703,77.0,1806.0,882.6111,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1034,118.4081,220.0,931.1388,78.0,1810.0,878.9372,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1035,118.2733,150.0,933.8372,78.0,1812.0,877.7965,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1036,118.8304,213.0,933.7459,77.0,1807.0,880.1288,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1037,118.7472,149.0,929.8034,77.0,1810.0,880.6008,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1038,118.4169,216.0,926.9844,77.0,1808.0,879.416,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1039,118.4049,150.0,928.5017,78.0,1808.0,878.1357,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1040,118.6292,149.0,924.8642,78.0,1808.0,879.513,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1041,118.978,149.0,930.9322,78.0,1806.0,880.3715,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1042,118.8157,151.0,935.0022,77.0,1807.0,881.514,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1043,118.8581,212.0,940.0008,77.0,1807.0,880.2775,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1044,118.3561,149.0,930.2516,77.0,1811.0,878.0649,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1045,119.2094,217.0,938.5546,78.0,1802.0,883.1235,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1046,119.0371,150.0,936.9661,77.0,1803.0,881.4453,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1047,118.2008,150.0,929.3041,77.0,1809.0,876.6334,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1048,118.5506,149.0,935.3597,77.0,1805.0,879.2835,143.0
+single_intersection,fixed_time_20s,Fixed-Time (20s),tidal,1049,118.2638,149.0,926.4838,78.0,1811.0,878.269,143.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1000,91.2016,209.0,859.7793,54.0,1567.0,702.2751,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1001,91.6529,209.0,879.8995,55.0,1559.0,701.9502,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1002,91.8725,206.0,861.4094,57.0,1565.0,703.499,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1003,91.1375,207.0,862.3771,54.0,1565.0,700.5318,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1004,90.9599,207.0,858.1817,57.0,1570.0,699.6898,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1005,91.6502,206.0,863.9332,56.0,1564.0,703.0814,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1006,91.3817,206.0,867.96,55.0,1564.0,700.8098,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1007,91.3857,207.0,868.8486,54.0,1562.0,700.941,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1008,91.3679,208.0,865.196,55.0,1563.0,700.1991,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1009,92.0339,207.0,878.2732,56.0,1557.0,703.992,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1010,91.4841,206.0,862.0408,54.0,1564.0,702.2515,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1011,91.377,207.0,865.0042,57.0,1565.0,701.1858,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1012,91.6903,206.0,869.444,56.0,1563.0,703.8685,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1013,91.7174,209.0,864.4403,55.0,1563.0,701.7339,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1014,91.8503,206.0,872.7253,57.0,1560.0,704.5988,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1015,91.5348,206.0,865.9066,55.0,1565.0,701.5122,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1016,91.8868,207.0,873.0732,56.0,1561.0,702.7346,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1017,91.5454,206.0,868.3074,56.0,1563.0,702.3596,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1018,91.6024,206.0,857.0389,56.0,1565.0,701.4753,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1019,91.5509,206.0,864.7199,56.0,1567.0,700.8049,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1020,91.3152,207.0,861.8254,56.0,1565.0,702.2801,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1021,91.1533,206.0,859.5038,56.0,1567.0,701.6199,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1022,91.5934,208.0,875.7693,55.0,1563.0,701.2403,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1023,91.7823,206.0,861.7169,57.0,1565.0,703.3313,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1024,91.5469,206.0,859.3682,57.0,1564.0,702.026,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1025,91.1239,206.0,865.0093,56.0,1566.0,700.1672,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1026,91.3768,207.0,862.1589,57.0,1566.0,702.1369,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1027,91.4418,207.0,865.3317,56.0,1566.0,701.4007,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1028,91.4696,206.0,865.4143,56.0,1564.0,701.3516,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1029,91.5114,206.0,862.5453,55.0,1566.0,700.5218,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1030,91.7063,206.0,870.8894,55.0,1561.0,702.0784,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1031,91.9323,207.0,874.2504,58.0,1559.0,704.5931,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1032,91.3435,205.0,854.117,58.0,1568.0,700.5561,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1033,91.03,206.0,851.3138,57.0,1570.0,699.272,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1034,91.5227,207.0,858.3628,55.0,1566.0,702.6747,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1035,91.4134,208.0,869.1921,55.0,1563.0,700.551,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1036,91.4415,207.0,867.378,55.0,1564.0,702.0919,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1037,90.9604,206.0,851.5837,56.0,1571.0,699.1151,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1038,91.48,206.0,857.6978,55.0,1566.0,701.9955,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1039,91.7908,207.0,871.2548,55.0,1559.0,703.8425,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1040,92.0932,207.0,872.6578,56.0,1560.0,704.7547,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1041,91.8234,207.0,866.4175,56.0,1563.0,703.5195,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1042,91.1513,208.0,856.5171,55.0,1568.0,700.6906,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1043,91.4045,208.0,861.8034,55.0,1568.0,702.2694,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1044,91.8368,207.0,873.8103,56.0,1561.0,703.3726,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1045,91.1508,206.0,862.3738,57.0,1568.0,699.392,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1046,91.2445,208.0,861.9077,56.0,1568.0,700.8137,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1047,91.0654,205.0,850.4908,57.0,1568.0,699.823,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1048,91.4168,206.0,870.2074,55.0,1562.0,700.4839,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),asymmetric,1049,91.169,208.0,860.7547,56.0,1566.0,699.4719,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1000,115.1732,209.0,1086.0319,82.0,1923.0,851.7358,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1001,114.2561,207.0,1078.5808,82.0,1932.0,846.5838,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1002,115.1128,207.0,1093.8956,81.0,1923.0,851.3196,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1003,114.6882,208.0,1082.6476,82.0,1930.0,849.3872,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1004,114.4035,208.0,1068.9817,81.0,1936.0,846.4601,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1005,114.5846,206.0,1071.8689,82.0,1932.0,849.1257,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1006,114.5323,207.0,1075.2032,82.0,1931.0,847.6929,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1007,114.2305,208.0,1076.1022,82.0,1933.0,846.1147,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1008,114.9446,208.0,1088.9298,81.0,1924.0,851.2863,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1009,114.4079,207.0,1085.4068,81.0,1926.0,845.9751,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1010,113.7765,207.0,1061.9253,81.0,1941.0,844.3506,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1011,114.5257,207.0,1083.9002,81.0,1929.0,847.96,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1012,113.8784,211.0,1067.2307,81.0,1939.0,844.7062,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1013,114.6821,208.0,1084.7352,81.0,1928.0,847.6856,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1014,114.7495,208.0,1071.0954,82.0,1934.0,848.6136,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1015,114.4654,208.0,1073.327,82.0,1931.0,846.6935,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1016,113.965,207.0,1066.3342,80.0,1938.0,844.3201,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1017,114.1676,209.0,1069.362,82.0,1938.0,846.0663,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1018,114.0297,208.0,1069.5329,81.0,1935.0,846.7082,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1019,114.2793,206.0,1074.0612,82.0,1935.0,846.5691,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1020,114.4945,208.0,1080.1306,82.0,1932.0,847.9527,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1021,114.2276,207.0,1073.0657,83.0,1935.0,846.0669,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1022,114.1169,207.0,1071.3163,82.0,1936.0,844.6934,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1023,113.4569,206.0,1050.248,83.0,1949.0,841.3186,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1024,114.91,207.0,1076.4416,81.0,1926.0,850.5595,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1025,114.8161,208.0,1081.553,81.0,1931.0,848.8927,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1026,114.4584,207.0,1078.001,82.0,1931.0,846.8948,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1027,114.2754,207.0,1081.9586,81.0,1931.0,845.7063,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1028,114.0714,207.0,1066.9833,82.0,1938.0,844.7364,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1029,114.3461,207.0,1071.2514,82.0,1935.0,847.0968,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1030,115.2054,208.0,1082.013,81.0,1928.0,853.3101,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1031,114.3331,209.0,1076.767,81.0,1932.0,848.7287,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1032,114.248,208.0,1084.8567,80.0,1935.0,845.0489,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1033,113.7779,208.0,1062.3298,81.0,1947.0,844.0873,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1034,113.7345,208.0,1066.333,81.0,1943.0,843.6229,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1035,114.6075,207.0,1076.5661,81.0,1932.0,848.2036,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1036,113.7341,207.0,1062.595,82.0,1943.0,841.7574,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1037,114.8555,208.0,1076.1626,82.0,1930.0,851.0317,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1038,113.3082,207.0,1058.4301,82.0,1945.0,842.1161,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1039,114.4861,208.0,1074.5352,82.0,1933.0,846.0113,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1040,114.1986,209.0,1085.1189,80.0,1930.0,845.3235,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1041,114.0461,209.0,1071.026,83.0,1933.0,844.772,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1042,114.7081,207.0,1087.0707,81.0,1929.0,849.5784,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1043,113.7769,207.0,1063.7273,82.0,1940.0,843.4108,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1044,114.426,209.0,1072.9998,82.0,1933.0,849.0589,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1045,114.004,207.0,1067.7864,81.0,1936.0,844.9197,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1046,113.7767,207.0,1063.3936,80.0,1938.0,843.719,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1047,114.1126,208.0,1083.459,82.0,1935.0,844.4792,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1048,113.9506,208.0,1060.6679,82.0,1941.0,845.2188,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),balanced,1049,114.2033,206.0,1072.7403,81.0,1936.0,846.0892,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1000,109.6532,208.0,1055.892,82.0,1889.0,816.7686,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1001,109.5476,207.0,1072.9429,83.0,1877.0,816.7971,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1002,110.1974,206.0,1070.2904,84.0,1878.0,820.941,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1003,110.0544,207.0,1063.9492,84.0,1879.0,821.1588,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1004,109.9699,206.0,1069.3977,83.0,1879.0,819.2422,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1005,110.1309,206.0,1059.6173,84.0,1878.0,821.9324,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1006,108.9163,207.0,1047.4212,82.0,1885.0,814.0148,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1007,109.4865,206.0,1055.9833,84.0,1882.0,817.2283,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1008,110.2406,208.0,1073.5077,82.0,1879.0,821.0089,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1009,109.1772,208.0,1051.4812,82.0,1881.0,816.0252,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1010,109.2365,208.0,1057.5948,82.0,1875.0,816.5353,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1011,109.4437,207.0,1056.4695,83.0,1882.0,817.2329,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1012,108.7764,207.0,1046.0136,83.0,1882.0,813.0028,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1013,109.7182,207.0,1067.8662,82.0,1877.0,818.9588,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1014,109.9139,208.0,1057.9781,84.0,1885.0,819.9296,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1015,109.0364,208.0,1053.653,83.0,1884.0,815.6295,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1016,108.8208,209.0,1048.6721,82.0,1883.0,813.4473,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1017,109.1782,206.0,1057.1305,82.0,1880.0,815.8388,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1018,109.5236,208.0,1069.1118,82.0,1875.0,818.6568,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1019,109.4615,207.0,1057.849,83.0,1881.0,817.8091,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1020,108.8041,206.0,1045.6963,84.0,1885.0,812.4833,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1021,109.6582,207.0,1068.8371,83.0,1875.0,817.2729,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1022,108.9076,206.0,1055.0839,82.0,1880.0,812.5395,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1023,109.2119,206.0,1064.6195,83.0,1880.0,815.184,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1024,109.9753,207.0,1063.581,84.0,1882.0,819.647,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1025,109.4812,208.0,1063.3986,83.0,1879.0,816.503,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1026,109.2061,207.0,1059.5957,83.0,1884.0,814.5453,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1027,109.1832,208.0,1060.3822,84.0,1882.0,814.8922,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1028,108.9527,207.0,1056.9791,82.0,1882.0,811.9466,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1029,109.3255,207.0,1064.6441,82.0,1879.0,816.8942,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1030,111.0067,207.0,1079.3066,83.0,1875.0,827.4177,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1031,109.4049,209.0,1057.7373,83.0,1884.0,817.5582,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1032,108.2381,208.0,1038.5948,83.0,1886.0,810.0524,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1033,109.6527,206.0,1062.0202,83.0,1884.0,818.1822,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1034,109.0465,206.0,1053.0451,83.0,1881.0,814.5773,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1035,109.7098,207.0,1068.2253,83.0,1883.0,818.3744,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1036,109.5325,208.0,1067.8582,83.0,1886.0,817.0209,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1037,110.4804,208.0,1069.1509,83.0,1877.0,823.6784,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1038,108.707,207.0,1038.9913,83.0,1887.0,812.6353,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1039,109.1286,207.0,1050.6875,84.0,1881.0,815.1954,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1040,109.8573,206.0,1075.7648,83.0,1882.0,819.036,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1041,108.7587,206.0,1047.5936,82.0,1878.0,812.4533,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1042,109.6459,208.0,1066.758,82.0,1880.0,818.2416,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1043,109.1181,206.0,1060.2551,82.0,1876.0,814.067,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1044,109.9366,207.0,1065.2023,83.0,1879.0,819.7578,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1045,109.2128,206.0,1055.1991,82.0,1885.0,815.6664,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1046,109.3122,209.0,1059.5472,82.0,1880.0,816.0513,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1047,109.4122,206.0,1068.3929,83.0,1881.0,816.4648,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1048,108.7173,208.0,1045.1136,83.0,1884.0,812.2634,102.0
+single_intersection,fixed_time_30s,Fixed-Time (30s),tidal,1049,108.6671,208.0,1042.8219,83.0,1887.0,813.836,102.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1000,98.8307,152.0,1310.8497,61.0,1568.0,736.3643,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1001,98.0951,153.0,1308.4563,61.0,1578.0,732.9718,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1002,98.8805,153.0,1311.8209,61.0,1568.0,736.4371,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1003,98.6151,155.0,1307.4659,62.0,1572.0,734.9387,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1004,98.1253,153.0,1306.0637,61.0,1575.0,732.6673,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1005,98.5472,153.0,1312.3268,62.0,1574.0,734.3858,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1006,99.2915,153.0,1311.2894,62.0,1565.0,738.9231,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1007,98.9474,152.0,1321.9083,60.0,1567.0,735.7391,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1008,98.6011,153.0,1319.0735,61.0,1576.0,733.7896,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1009,99.2782,153.0,1316.7996,61.0,1565.0,737.7008,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1010,98.4118,153.0,1315.5178,62.0,1578.0,734.5346,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1011,99.0153,153.0,1314.3918,61.0,1572.0,736.1213,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1012,98.8153,152.0,1314.5748,61.0,1568.0,735.9245,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1013,99.152,153.0,1321.6315,60.0,1564.0,736.8536,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1014,99.1842,153.0,1318.4102,60.0,1568.0,737.3754,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1015,98.2454,153.0,1312.7239,60.0,1575.0,732.2467,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1016,97.8983,152.0,1303.6264,60.0,1579.0,731.5898,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1017,98.9902,153.0,1315.3086,61.0,1567.0,736.5475,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1018,98.3204,152.0,1306.8681,61.0,1577.0,732.8877,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1019,99.0324,153.0,1312.7466,60.0,1563.0,737.1689,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1020,98.4533,153.0,1312.3854,60.0,1574.0,733.4741,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1021,99.0121,153.0,1317.0972,62.0,1571.0,737.2847,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1022,98.2794,153.0,1306.4915,61.0,1578.0,732.3787,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1023,98.9286,153.0,1321.3427,60.0,1568.0,736.6374,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1024,99.1126,153.0,1312.2387,61.0,1566.0,738.0243,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1025,99.1529,153.0,1312.3234,60.0,1566.0,738.1905,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1026,99.0039,153.0,1319.4304,62.0,1574.0,737.5066,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1027,98.6112,153.0,1315.0054,61.0,1573.0,734.2882,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1028,98.6105,153.0,1316.2998,61.0,1576.0,733.8134,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1029,98.8108,153.0,1312.0794,62.0,1568.0,736.955,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1030,98.4387,153.0,1312.1803,60.0,1573.0,733.5339,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1031,99.1455,153.0,1322.2936,60.0,1567.0,737.6638,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1032,99.0075,153.0,1314.5475,61.0,1565.0,737.0185,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1033,98.4663,154.0,1310.0465,60.0,1573.0,733.9453,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1034,98.7584,153.0,1311.1122,61.0,1570.0,735.913,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1035,98.7001,153.0,1312.4918,60.0,1569.0,734.6955,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1036,98.849,153.0,1311.3088,61.0,1571.0,736.7476,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1037,98.8397,152.0,1314.1341,61.0,1571.0,737.2122,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1038,98.5141,153.0,1319.0123,61.0,1575.0,733.6616,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1039,98.2545,152.0,1310.663,61.0,1575.0,732.352,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1040,98.7225,153.0,1321.3728,60.0,1574.0,733.1154,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1041,98.719,153.0,1314.576,60.0,1573.0,734.5723,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1042,98.5349,153.0,1301.3286,62.0,1571.0,734.8491,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1043,98.3072,153.0,1310.811,61.0,1578.0,732.8996,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1044,99.4932,153.0,1319.2284,62.0,1561.0,738.7311,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1045,98.4545,153.0,1309.3997,62.0,1574.0,732.9628,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1046,98.4709,153.0,1314.3025,61.0,1572.0,733.9556,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1047,98.7327,153.0,1318.2605,61.0,1571.0,733.6399,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1048,98.6575,153.0,1317.0556,59.0,1569.0,733.0537,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),asymmetric,1049,98.531,153.0,1315.0842,61.0,1574.0,734.371,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1000,112.8213,153.0,1749.7728,82.0,1990.0,832.058,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1001,113.7149,153.0,1758.0766,82.0,1977.0,837.4735,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1002,113.548,153.0,1740.3403,83.0,1981.0,838.0898,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1003,113.816,153.0,1749.4621,82.0,1980.0,837.2014,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1004,113.7828,153.0,1752.3506,83.0,1977.0,839.7795,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1005,114.1748,153.0,1746.6965,84.0,1973.0,840.492,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1006,113.119,153.0,1740.0448,83.0,1982.0,835.5675,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1007,113.7735,154.0,1746.9009,84.0,1978.0,837.837,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1008,113.4181,153.0,1742.6331,83.0,1981.0,835.1571,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1009,113.923,153.0,1754.0232,83.0,1979.0,837.7169,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1010,113.6467,153.0,1741.6168,83.0,1980.0,837.67,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1011,115.087,153.0,1758.3498,84.0,1963.0,845.2055,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1012,113.4565,153.0,1740.9166,83.0,1982.0,835.6593,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1013,114.0811,153.0,1753.7913,83.0,1974.0,839.1825,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1014,113.2409,153.0,1743.429,83.0,1986.0,833.1776,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1015,113.8107,153.0,1751.092,83.0,1976.0,838.0348,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1016,113.7701,153.0,1750.4906,83.0,1975.0,838.8787,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1017,114.1721,153.0,1749.9171,83.0,1972.0,841.0399,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1018,113.7972,153.0,1758.2872,83.0,1974.0,838.8424,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1019,114.2409,153.0,1759.396,83.0,1971.0,841.6524,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1020,113.444,153.0,1752.0164,83.0,1983.0,834.9345,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1021,112.4938,153.0,1737.7475,82.0,1988.0,832.4318,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1022,113.7283,153.0,1761.6869,83.0,1981.0,838.1261,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1023,113.2877,153.0,1750.8161,82.0,1980.0,834.9247,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1024,113.6629,154.0,1747.9804,83.0,1975.0,836.3083,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1025,113.4323,153.0,1742.8922,83.0,1977.0,836.3556,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1026,114.1901,153.0,1763.5216,82.0,1973.0,839.9925,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1027,114.2311,153.0,1752.7372,84.0,1973.0,840.0255,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1028,114.8461,153.0,1762.3148,83.0,1965.0,843.272,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1029,113.3885,153.0,1744.7513,84.0,1983.0,835.3909,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1030,113.1602,152.0,1741.5026,83.0,1985.0,834.9237,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1031,113.4903,153.0,1742.4807,83.0,1979.0,837.7219,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1032,113.9613,153.0,1750.1891,83.0,1976.0,839.2977,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1033,113.6184,153.0,1744.0979,83.0,1978.0,840.075,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1034,113.486,153.0,1745.7053,83.0,1981.0,837.8291,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1035,113.4812,153.0,1742.7268,84.0,1982.0,837.0488,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1036,113.3618,153.0,1750.0441,83.0,1983.0,836.4939,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1037,113.4891,153.0,1745.9989,84.0,1982.0,836.559,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1038,112.98,153.0,1738.1676,83.0,1990.0,834.9755,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1039,114.4607,153.0,1752.2701,83.0,1968.0,840.1108,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1040,113.585,153.0,1744.452,82.0,1979.0,837.32,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1041,113.3159,152.0,1736.5927,83.0,1984.0,835.4451,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1042,114.3622,153.0,1756.0683,83.0,1970.0,841.3285,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1043,113.6711,153.0,1739.7344,84.0,1974.0,838.6834,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1044,113.674,153.0,1749.4994,83.0,1972.0,838.1556,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1045,113.7688,153.0,1755.7594,82.0,1974.0,835.9265,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1046,113.5901,153.0,1754.4412,83.0,1980.0,836.4803,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1047,113.7358,153.0,1747.9568,83.0,1975.0,837.7462,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1048,112.8939,153.0,1745.786,82.0,1987.0,833.1017,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),balanced,1049,114.004,153.0,1756.9038,82.0,1973.0,839.5495,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1000,109.2678,153.0,1645.463,87.0,1913.0,810.7815,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1001,109.7934,153.0,1656.0945,86.0,1909.0,813.0659,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1002,110.1571,153.0,1659.5962,86.0,1912.0,816.002,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1003,110.3713,153.0,1651.3913,87.0,1907.0,815.6733,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1004,110.1741,153.0,1656.8762,87.0,1910.0,814.8634,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1005,109.8212,153.0,1640.5088,86.0,1906.0,814.2184,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1006,109.409,153.0,1658.2561,86.0,1912.0,811.2395,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1007,110.2659,153.0,1663.3527,86.0,1907.0,816.6648,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1008,109.3535,153.0,1637.1184,87.0,1911.0,810.5671,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1009,110.7455,153.0,1664.3818,86.0,1900.0,817.6365,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1010,109.8811,153.0,1658.1307,86.0,1911.0,813.5005,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1011,109.7421,153.0,1646.3289,87.0,1908.0,813.2634,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1012,110.1876,153.0,1657.9169,86.0,1911.0,814.5124,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1013,111.0114,153.0,1660.9746,86.0,1900.0,819.7238,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1014,109.0484,153.0,1627.6036,86.0,1913.0,809.3022,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1015,109.4991,153.0,1644.8694,87.0,1909.0,812.409,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1016,109.454,153.0,1648.3259,86.0,1909.0,811.1103,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1017,110.5334,153.0,1661.9211,87.0,1903.0,815.3535,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1018,109.9531,153.0,1658.3271,87.0,1904.0,814.3391,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1019,110.8965,153.0,1661.4529,88.0,1901.0,821.2105,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1020,109.5077,153.0,1647.6434,87.0,1917.0,810.8393,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1021,108.8128,153.0,1635.92,86.0,1913.0,808.2177,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1022,109.543,153.0,1658.6655,86.0,1912.0,812.1797,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1023,109.8548,153.0,1654.2286,86.0,1905.0,812.3234,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1024,110.0153,153.0,1652.4052,87.0,1910.0,813.8145,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1025,109.1949,153.0,1637.2228,86.0,1910.0,810.9604,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1026,109.8053,153.0,1650.1038,86.0,1907.0,814.4585,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1027,110.0996,153.0,1660.7621,86.0,1909.0,814.2523,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1028,111.3324,153.0,1679.3203,87.0,1904.0,820.427,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1029,109.98,153.0,1652.4143,86.0,1910.0,813.7483,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1030,109.4939,153.0,1647.9594,87.0,1913.0,810.8786,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1031,109.7388,153.0,1646.2592,87.0,1911.0,813.342,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1032,109.9319,155.0,1656.9273,86.0,1913.0,813.466,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1033,109.4171,153.0,1647.0249,86.0,1913.0,811.8753,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1034,110.0994,153.0,1646.9137,88.0,1908.0,815.6636,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1035,109.1852,153.0,1640.6765,87.0,1915.0,809.8692,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1036,109.4843,152.0,1652.2798,86.0,1919.0,811.9561,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1037,110.0868,153.0,1646.6431,86.0,1909.0,813.2583,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1038,109.1274,154.0,1639.4478,86.0,1912.0,809.4179,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1039,110.4774,153.0,1657.6135,86.0,1905.0,816.5757,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1040,110.7817,154.0,1658.7443,87.0,1905.0,819.0729,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1041,109.7237,153.0,1633.4767,87.0,1908.0,813.3949,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1042,110.0192,153.0,1641.5398,87.0,1908.0,815.408,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1043,110.1198,153.0,1653.719,86.0,1910.0,814.3876,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1044,110.2332,154.0,1662.0323,87.0,1906.0,814.9999,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1045,109.4882,154.0,1644.2944,87.0,1907.0,809.6095,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1046,109.6942,153.0,1647.1413,87.0,1911.0,812.9977,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1047,110.3912,153.0,1656.1874,87.0,1902.0,816.5444,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1048,109.0824,153.0,1644.016,86.0,1914.0,808.5111,71.0
+single_intersection,fixed_time_45s,Fixed-Time (45s),tidal,1049,109.7408,153.0,1645.4112,87.0,1905.0,813.1936,71.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1000,53.1423,309.0,1187.6394,41.0,2252.0,513.1611,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1001,52.9035,335.0,1302.239,42.0,2253.0,510.4544,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1002,53.195,338.0,1334.8836,40.0,2256.0,512.0109,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1003,53.052,324.0,1299.8665,41.0,2254.0,512.3988,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1004,52.4491,336.0,1200.8046,41.0,2248.0,507.2957,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1005,53.3749,330.0,1419.4129,41.0,2254.0,513.8033,166.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1006,53.3308,323.0,1276.7336,41.0,2256.0,514.7457,166.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1007,52.7048,337.0,1283.0525,40.0,2254.0,508.6818,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1008,53.4915,310.0,1168.9319,41.0,2252.0,514.2641,166.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1009,53.0588,337.0,1322.3448,41.0,2255.0,511.716,166.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1010,52.4435,332.0,1225.6936,41.0,2254.0,508.2475,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1011,52.1561,349.0,1194.2454,40.0,2257.0,506.5152,168.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1012,53.0557,348.0,1410.8273,44.0,2249.0,511.524,168.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1013,52.2253,326.0,1192.8858,40.0,2257.0,505.2675,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1014,52.4169,343.0,1320.7784,43.0,2254.0,507.3099,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1015,53.0966,337.0,1298.4193,40.0,2254.0,513.7631,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1016,53.1258,337.0,1328.7937,42.0,2255.0,512.0065,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1017,53.2895,338.0,1211.1716,42.0,2255.0,513.2312,166.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1018,53.2266,330.0,1338.0762,41.0,2255.0,514.1856,166.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1019,53.049,332.0,1258.9133,41.0,2258.0,510.6078,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1020,52.712,313.0,1156.4098,40.0,2260.0,510.0329,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1021,53.071,330.0,1155.9572,42.0,2258.0,511.8273,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1022,53.198,317.0,1327.6458,42.0,2252.0,512.3383,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1023,53.0782,333.0,1320.9821,42.0,2252.0,511.7077,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1024,53.9224,344.0,1493.2754,42.0,2253.0,516.9738,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1025,52.3037,308.0,1143.8077,42.0,2258.0,505.7208,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1026,53.5664,346.0,1411.2119,41.0,2251.0,514.5623,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1027,53.5972,339.0,1250.9366,43.0,2248.0,515.2739,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1028,53.5145,340.0,1267.0227,42.0,2249.0,515.3072,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1029,52.784,332.0,1244.9314,41.0,2255.0,510.3273,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1030,52.5777,330.0,1209.6367,41.0,2246.0,509.5681,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1031,52.5737,339.0,1267.8146,41.0,2250.0,508.4921,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1032,52.5384,343.0,1240.3158,40.0,2254.0,509.511,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1033,51.849,338.0,1163.3664,42.0,2251.0,503.938,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1034,53.7437,341.0,1342.1617,42.0,2256.0,516.1269,166.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1035,53.4098,318.0,1178.5926,42.0,2254.0,514.1366,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1036,53.0341,338.0,1197.3237,41.0,2258.0,510.8736,166.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1037,53.0058,305.0,1203.2244,41.0,2250.0,513.3682,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1038,52.2386,345.0,1205.4874,40.0,2256.0,507.0701,168.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1039,52.9541,328.0,1310.0557,41.0,2256.0,511.2723,166.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1040,53.7229,341.0,1404.313,42.0,2256.0,514.5897,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1041,53.077,315.0,1299.6435,41.0,2253.0,511.7754,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1042,53.1426,344.0,1335.6225,41.0,2251.0,512.0304,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1043,53.064,332.0,1323.4083,41.0,2249.0,511.2408,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1044,53.1132,336.0,1285.1501,42.0,2252.0,513.0051,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1045,52.3528,338.0,1317.1599,40.0,2254.0,506.7722,166.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1046,53.1873,336.0,1225.8958,40.0,2259.0,513.7246,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1047,52.9553,319.0,1265.5215,41.0,2254.0,511.1796,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1048,52.7629,307.0,1177.9298,41.0,2258.0,510.2474,167.0
+single_intersection,max_pressure,Max-Pressure,asymmetric,1049,52.7469,314.0,1178.9608,42.0,2249.0,510.7105,167.0
+single_intersection,max_pressure,Max-Pressure,balanced,1000,38.8763,180.0,509.8551,31.0,2364.0,406.7162,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1001,40.2318,178.0,504.8776,33.0,2367.0,414.8327,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1002,42.2588,181.0,517.9821,35.0,2366.0,426.9238,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1003,42.1924,181.0,489.1511,36.0,2366.0,426.3792,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1004,38.6415,178.0,503.8237,31.0,2362.0,405.9764,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1005,40.6248,180.0,490.4442,34.0,2359.0,417.3637,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1006,40.0163,181.0,527.3736,32.0,2362.0,413.3982,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1007,40.2469,178.0,495.3309,34.0,2362.0,415.2669,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1008,41.0949,181.0,563.898,33.0,2364.0,419.2956,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1009,40.7021,178.0,507.8893,31.0,2363.0,417.4139,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1010,39.893,179.0,519.8489,34.0,2364.0,412.8303,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1011,38.6767,177.0,487.1705,31.0,2364.0,405.7154,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1012,43.0614,182.0,501.1677,35.0,2366.0,431.1916,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1013,41.7367,182.0,523.7676,36.0,2365.0,423.5106,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1014,38.7567,176.0,484.3763,31.0,2364.0,406.0005,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1015,41.2275,182.0,522.4735,34.0,2364.0,420.9126,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1016,41.3945,175.0,482.2054,33.0,2364.0,421.7669,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1017,39.547,183.0,511.2442,33.0,2365.0,411.1418,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1018,41.3709,182.0,510.9701,37.0,2363.0,421.3488,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1019,38.293,180.0,465.1518,33.0,2364.0,403.9708,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1020,38.8073,180.0,491.137,33.0,2367.0,406.1927,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1021,40.1192,179.0,514.2341,33.0,2364.0,414.5205,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1022,40.3812,181.0,519.3403,33.0,2361.0,415.8079,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1023,39.9495,180.0,544.4288,31.0,2364.0,414.1116,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1024,39.8683,182.0,509.0649,34.0,2364.0,412.8938,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1025,40.3889,179.0,511.5374,34.0,2365.0,415.7686,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1026,38.8539,175.0,478.7153,31.0,2364.0,407.2706,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1027,39.4918,181.0,480.7163,35.0,2364.0,411.1934,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1028,42.9029,182.0,493.2937,36.0,2361.0,430.5786,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1029,39.7534,172.0,530.4375,30.0,2364.0,411.7512,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1030,40.5666,188.0,535.56,32.0,2362.0,417.0577,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1031,40.8573,180.0,513.0794,34.0,2361.0,418.9289,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1032,40.3213,181.0,482.7768,35.0,2361.0,415.8231,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1033,39.736,179.0,511.5893,34.0,2365.0,412.1317,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1034,39.2437,180.0,506.659,33.0,2365.0,409.3576,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1035,40.3274,181.0,499.1201,33.0,2363.0,415.8415,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1036,39.6389,175.0,514.2215,31.0,2360.0,411.8358,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1037,39.4015,175.0,493.2447,34.0,2363.0,410.4082,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1038,39.4595,183.0,467.2504,34.0,2366.0,410.6911,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1039,39.4673,182.0,523.1256,33.0,2364.0,410.3779,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1040,40.0552,183.0,502.4663,35.0,2364.0,414.378,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1041,40.3342,182.0,495.6145,33.0,2361.0,416.0952,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1042,40.6997,183.0,500.2019,35.0,2361.0,418.2906,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1043,40.7625,181.0,515.3644,36.0,2364.0,417.7741,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1044,38.9851,179.0,497.4494,32.0,2364.0,407.408,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1045,40.1288,179.0,483.8787,32.0,2363.0,414.7342,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1046,39.8212,182.0,497.6129,33.0,2366.0,412.6337,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1047,39.737,182.0,509.3986,34.0,2365.0,411.9782,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1048,39.6671,182.0,531.2172,32.0,2362.0,411.7671,179.0
+single_intersection,max_pressure,Max-Pressure,balanced,1049,38.8919,181.0,503.6937,33.0,2364.0,407.0685,179.0
+single_intersection,max_pressure,Max-Pressure,tidal,1000,48.7351,318.0,855.7533,45.0,2305.0,478.4139,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1001,48.7445,296.0,888.8085,44.0,2305.0,477.706,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1002,48.2788,274.0,831.4185,42.0,2295.0,473.3684,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1003,51.5069,350.0,932.4541,41.0,2298.0,495.4404,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1004,48.125,318.0,769.9298,42.0,2301.0,475.3924,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1005,48.984,338.0,900.8592,42.0,2299.0,480.4099,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1006,48.2298,321.0,867.3131,43.0,2306.0,474.6047,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1007,48.2807,321.0,942.3112,42.0,2303.0,475.3108,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1008,48.7129,333.0,948.5814,42.0,2306.0,477.0821,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1009,48.5332,273.0,695.6999,44.0,2302.0,477.0442,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1010,48.4241,338.0,870.4447,41.0,2304.0,475.3622,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1011,48.0642,340.0,1060.1594,40.0,2304.0,473.1309,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1012,49.8762,343.0,931.8409,42.0,2301.0,486.0474,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1013,49.1519,326.0,990.5777,42.0,2296.0,480.2947,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1014,47.8419,322.0,781.7508,41.0,2309.0,471.5871,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1015,48.4164,285.0,718.0586,42.0,2302.0,476.0519,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1016,48.7846,344.0,875.6707,41.0,2305.0,478.2713,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1017,47.8125,303.0,784.0091,50.0,2302.0,472.1903,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1018,49.4423,317.0,831.9049,40.0,2299.0,482.2624,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1019,48.7242,344.0,899.7079,45.0,2302.0,478.7828,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1020,49.1486,306.0,886.0782,42.0,2302.0,480.7103,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1021,48.2709,272.0,754.433,41.0,2302.0,476.4011,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1022,49.1739,325.0,893.3996,42.0,2297.0,482.1568,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1023,48.2494,323.0,810.0794,41.0,2304.0,476.6353,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1024,48.4754,339.0,880.0352,42.0,2303.0,477.4178,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1025,49.1929,343.0,935.6583,49.0,2300.0,482.2655,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1026,47.8063,316.0,813.8726,40.0,2302.0,472.0181,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1027,49.2893,271.0,798.2979,43.0,2298.0,482.3864,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1028,49.4297,263.0,677.6018,41.0,2297.0,483.2725,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1029,48.7567,322.0,834.8527,43.0,2294.0,479.1361,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1030,49.1977,327.0,812.562,45.0,2304.0,481.4547,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1031,49.3519,284.0,791.7047,45.0,2307.0,483.5056,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1032,48.5568,307.0,870.4743,45.0,2301.0,478.3004,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1033,49.0449,304.0,871.111,50.0,2300.0,481.7521,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1034,49.2499,319.0,967.5782,41.0,2306.0,481.1332,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1035,49.4226,289.0,799.3837,42.0,2304.0,483.0196,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1036,47.5653,340.0,814.8635,43.0,2301.0,470.7228,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1037,48.8664,283.0,799.4526,41.0,2300.0,478.7495,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1038,48.6199,343.0,902.4922,42.0,2303.0,478.4477,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1039,48.7088,321.0,797.7171,41.0,2304.0,479.1806,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1040,48.8801,323.0,783.6511,41.0,2300.0,479.956,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1041,48.4433,347.0,903.1195,48.0,2302.0,477.7334,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1042,48.6834,340.0,936.3485,43.0,2299.0,478.4544,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1043,48.3005,331.0,861.4546,45.0,2301.0,476.8174,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1044,48.1245,338.0,948.907,42.0,2298.0,474.3831,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1045,48.1474,290.0,782.7873,43.0,2304.0,475.0254,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1046,47.7098,325.0,926.8877,39.0,2300.0,472.2968,172.0
+single_intersection,max_pressure,Max-Pressure,tidal,1047,49.3154,304.0,877.7996,48.0,2302.0,483.0892,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1048,49.3622,306.0,839.4764,48.0,2297.0,483.9532,171.0
+single_intersection,max_pressure,Max-Pressure,tidal,1049,47.907,338.0,921.6367,45.0,2297.0,473.6417,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1000,56.2919,143.0,377.238,47.0,2232.0,536.6755,168.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1001,57.4567,144.0,401.9267,44.0,2216.0,542.1043,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1002,56.8447,144.0,389.3019,46.0,2224.0,538.6365,168.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1003,57.3622,141.0,361.1352,47.0,2212.0,542.2735,168.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1004,56.682,144.0,383.2148,48.0,2223.0,539.298,168.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1005,58.0143,144.0,386.9685,44.0,2214.0,546.6198,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1006,57.8168,139.0,376.8356,44.0,2215.0,544.79,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1007,57.4702,139.0,374.3776,44.0,2210.0,541.1823,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1008,56.9514,143.0,376.3403,48.0,2222.0,538.9238,168.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1009,56.3777,144.0,403.2593,46.0,2229.0,535.7896,168.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1010,56.8738,144.0,389.6962,44.0,2223.0,539.0578,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1011,57.8957,139.0,375.077,44.0,2208.0,544.7252,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1012,56.5009,139.0,363.1117,46.0,2226.0,538.3443,168.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1013,57.0216,138.0,372.2264,43.0,2224.0,540.3317,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1014,57.7446,139.0,372.7533,44.0,2217.0,544.5425,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1015,57.8553,140.0,375.947,44.0,2210.0,545.032,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1016,57.0767,144.0,402.0518,44.0,2219.0,539.6567,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1017,56.6962,139.0,358.2407,46.0,2222.0,538.5216,168.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1018,56.9519,139.0,375.9163,43.0,2221.0,540.5011,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1019,56.6373,144.0,380.7583,48.0,2226.0,536.8743,168.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1020,56.2518,144.0,381.9252,48.0,2224.0,536.1435,168.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1021,56.8663,144.0,409.0706,43.0,2225.0,539.7622,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1022,56.355,143.0,362.543,44.0,2225.0,535.7731,168.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1023,56.8753,144.0,368.4928,48.0,2219.0,539.3874,168.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1024,57.3597,143.0,388.9616,43.0,2220.0,543.4463,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1025,57.6108,139.0,372.9084,44.0,2209.0,543.1914,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1026,57.0137,144.0,393.0483,48.0,2211.0,539.4557,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1027,57.6069,138.0,373.1992,44.0,2208.0,544.0372,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1028,57.2956,144.0,387.6747,44.0,2220.0,541.2538,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1029,57.078,144.0,400.7029,44.0,2226.0,539.8866,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1030,57.3362,142.0,374.2177,43.0,2223.0,542.0676,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1031,57.0718,138.0,372.8201,43.0,2223.0,540.7309,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1032,56.4949,144.0,388.1637,46.0,2218.0,537.8984,168.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1033,56.7066,143.0,370.6351,47.0,2227.0,538.6288,168.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1034,57.392,142.0,398.8576,45.0,2222.0,543.0875,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1035,57.2255,139.0,372.016,45.0,2224.0,542.2612,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1036,57.5189,143.0,400.2614,45.0,2218.0,544.1626,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1037,56.7544,142.0,375.4587,48.0,2228.0,540.2325,168.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1038,56.2341,139.0,378.9138,43.0,2231.0,535.7729,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1039,57.1989,137.0,378.4274,45.0,2217.0,540.6225,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1040,56.4994,144.0,407.5709,48.0,2228.0,537.231,168.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1041,56.9023,144.0,382.7379,45.0,2221.0,537.953,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1042,56.7508,140.0,360.0331,46.0,2221.0,539.1872,168.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1043,56.9085,139.0,361.5222,46.0,2221.0,540.4082,168.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1044,57.3214,144.0,389.299,44.0,2215.0,541.9298,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1045,57.1067,139.0,373.1892,44.0,2219.0,541.4414,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1046,57.2396,143.0,385.734,43.0,2216.0,541.9485,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1047,57.3745,140.0,375.5246,44.0,2220.0,542.0936,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1048,57.8579,142.0,385.788,46.0,2209.0,544.8703,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,asymmetric,1049,57.2956,138.0,374.0837,44.0,2222.0,542.8679,169.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1000,45.3245,144.0,381.8451,38.0,2359.0,446.2084,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1001,46.953,140.0,369.8839,40.0,2357.0,454.6196,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1002,49.0658,144.0,371.7959,41.0,2355.0,468.0099,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1003,49.2684,143.0,360.7429,42.0,2355.0,468.3595,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1004,48.549,144.0,375.4103,42.0,2355.0,464.4101,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1005,53.056,159.0,425.4122,46.0,2345.0,490.8614,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1006,51.8813,144.0,384.3802,44.0,2349.0,483.9467,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1007,46.4703,144.0,375.4729,38.0,2357.0,452.2997,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1008,58.2167,142.0,349.2183,53.0,2342.0,522.35,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1009,46.2573,144.0,379.9586,38.0,2356.0,451.1436,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1010,43.8774,140.0,376.6159,38.0,2361.0,436.7544,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1011,57.8675,143.0,349.9782,50.0,2343.0,518.9085,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1012,41.1118,140.0,383.7176,33.0,2366.0,421.3265,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1013,45.3469,144.0,387.3165,37.0,2355.0,446.0535,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1014,45.6493,144.0,381.5075,38.0,2358.0,447.9181,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1015,56.4123,144.0,373.3613,50.0,2342.0,510.9958,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1016,44.4966,158.0,377.6383,37.0,2359.0,440.9985,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1017,50.0846,144.0,371.677,41.0,2351.0,473.8554,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1018,48.2659,144.0,370.122,41.0,2357.0,462.2243,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1019,43.1296,140.0,380.5236,38.0,2362.0,432.3898,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1020,43.3941,140.0,372.423,36.0,2362.0,434.1428,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1021,45.0197,140.0,373.1125,39.0,2361.0,443.3546,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1022,44.2798,144.0,380.3788,40.0,2353.0,440.2711,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1023,49.5308,144.0,371.8734,43.0,2349.0,470.4229,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1024,45.8038,144.0,381.2521,38.0,2360.0,449.1134,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1025,48.1032,144.0,388.8501,41.0,2350.0,462.2354,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1026,43.0377,144.0,386.7811,38.0,2360.0,431.9399,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1027,47.2497,143.0,359.548,41.0,2355.0,456.7779,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1028,48.1271,144.0,371.073,40.0,2352.0,461.9974,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1029,44.1096,144.0,388.63,40.0,2357.0,437.6493,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1030,46.0978,144.0,375.6508,41.0,2351.0,450.7277,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1031,49.6573,162.0,399.7306,44.0,2350.0,470.9916,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1032,43.786,140.0,374.3366,38.0,2364.0,436.5751,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1033,45.2093,140.0,371.158,40.0,2355.0,445.2387,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1034,44.206,144.0,387.7755,40.0,2359.0,438.9217,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1035,51.1936,144.0,362.8731,47.0,2349.0,480.3683,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1036,41.7139,140.0,380.6043,35.0,2365.0,424.5942,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1037,51.3135,144.0,367.1998,48.0,2354.0,480.4832,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1038,48.7144,144.0,373.5202,41.0,2359.0,465.1016,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1039,44.0899,144.0,392.7213,36.0,2358.0,438.566,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1040,49.6122,144.0,373.2947,40.0,2356.0,471.3022,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1041,52.2701,144.0,365.7923,50.0,2352.0,485.6586,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1042,48.6252,144.0,385.2484,42.0,2350.0,465.2429,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1043,51.8309,143.0,365.2866,47.0,2351.0,483.6154,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1044,45.2403,143.0,380.1579,40.0,2355.0,445.3268,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1045,47.7298,144.0,380.2738,38.0,2359.0,459.8318,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1046,48.3965,142.0,367.4861,41.0,2356.0,463.1991,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1047,51.6726,144.0,363.0365,44.0,2347.0,481.9943,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1048,47.7492,144.0,377.0335,44.0,2353.0,459.6278,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,balanced,1049,47.7437,144.0,384.5691,41.0,2350.0,460.0538,179.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1000,52.6435,144.0,371.3548,48.0,2278.0,504.8754,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1001,52.8159,144.0,408.9278,62.0,2278.0,504.5817,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1002,52.9742,143.0,363.749,51.0,2284.0,504.8799,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1003,55.2957,144.0,398.8224,63.0,2277.0,520.0854,172.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1004,52.9145,143.0,370.7704,54.0,2278.0,505.6156,172.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1005,54.4112,144.0,395.0067,53.0,2273.0,514.5584,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1006,53.4431,143.0,368.3512,54.0,2290.0,509.3877,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1007,53.1973,144.0,356.754,57.0,2281.0,507.5187,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1008,54.0622,143.0,385.6206,55.0,2275.0,511.9876,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1009,52.6901,143.0,385.2163,52.0,2274.0,502.5628,172.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1010,52.3997,144.0,398.1099,65.0,2275.0,502.0456,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1011,56.1561,142.0,366.7164,70.0,2262.0,523.8091,172.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1012,51.5247,143.0,376.7523,50.0,2283.0,497.4169,172.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1013,53.2103,144.0,375.512,51.0,2278.0,506.8794,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1014,52.155,144.0,368.4289,50.0,2289.0,502.3497,172.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1015,54.8821,144.0,378.9714,59.0,2270.0,517.8154,172.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1016,54.7871,158.0,395.5926,54.0,2263.0,516.5361,172.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1017,53.5073,144.0,388.0524,55.0,2285.0,509.2915,170.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1018,52.6944,144.0,369.8114,61.0,2277.0,504.1977,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1019,52.0091,144.0,392.7653,68.0,2275.0,500.2666,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1020,51.8482,143.0,379.9704,54.0,2285.0,499.6291,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1021,52.2362,143.0,377.6955,53.0,2290.0,502.0462,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1022,51.9102,140.0,383.6448,51.0,2282.0,499.813,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1023,52.8103,144.0,368.1562,56.0,2279.0,505.6387,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1024,52.7583,143.0,366.9992,59.0,2284.0,505.6975,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1025,53.5575,144.0,398.6122,64.0,2279.0,509.498,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1026,53.758,144.0,376.7645,58.0,2268.0,509.8501,172.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1027,53.5862,143.0,381.9859,53.0,2279.0,508.0334,172.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1028,54.6495,144.0,383.7672,55.0,2278.0,514.6752,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1029,51.9524,144.0,382.0853,60.0,2274.0,499.2754,172.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1030,51.9486,144.0,374.5436,56.0,2277.0,499.6831,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1031,54.841,162.0,388.7662,59.0,2277.0,517.108,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1032,53.0926,143.0,376.6559,54.0,2282.0,507.1397,172.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1033,51.7938,144.0,392.4089,66.0,2263.0,497.477,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1034,51.5989,144.0,380.3724,52.0,2277.0,498.4758,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1035,52.8551,144.0,370.136,56.0,2292.0,506.5987,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1036,52.9534,144.0,376.1544,52.0,2282.0,506.6999,172.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1037,52.7431,144.0,357.8608,57.0,2291.0,505.4317,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1038,52.6766,144.0,394.014,60.0,2277.0,504.1843,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1039,52.6872,144.0,372.614,57.0,2275.0,504.0558,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1040,52.5691,144.0,369.1839,51.0,2283.0,503.734,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1041,52.1053,143.0,370.6762,44.0,2287.0,502.5111,172.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1042,53.6611,144.0,402.5883,54.0,2273.0,510.4933,172.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1043,52.0683,144.0,373.8653,55.0,2284.0,499.4436,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1044,50.8992,140.0,381.3082,52.0,2285.0,492.9617,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1045,54.4362,144.0,369.5805,60.0,2273.0,515.4609,172.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1046,55.5398,143.0,379.708,55.0,2280.0,520.3548,172.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1047,53.338,143.0,369.8397,55.0,2274.0,507.551,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1048,51.8787,144.0,378.9333,51.0,2283.0,498.9762,171.0
+single_intersection,max_pressure_shield,Max-Pressure + Shield,tidal,1049,53.5319,143.0,395.2075,64.0,2272.0,509.6357,171.0

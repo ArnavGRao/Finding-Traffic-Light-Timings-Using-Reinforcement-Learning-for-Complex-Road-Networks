@@ -1,0 +1,7 @@
+network,model,status,train_wall_s,eval_wall_s,total_wall_s,best_checkpoint,updated_at_utc,error
+resco_4x4,vanilla_dqn,completed,707.59,461.4,1169.04,/workspaces/AIML Project/outputs/checkpoints/resco_4x4/mixed/vanilla_dqn/vanilla_dqn_resco_4x4_mixed/best.pt,2026-11-26T12:23:50Z,
+resco_4x4,vanilla_dqn_shield,completed,697.12,469.33,1166.49,/workspaces/AIML Project/outputs/checkpoints/resco_4x4/mixed/vanilla_dqn_shield/vanilla_dqn_shield_resco_4x4_mixed/best.pt,2026-11-26T12:04:15Z,
+resco_4x4,d3qn_base,completed,1424.53,408.96,1833.54,/workspaces/AIML Project/outputs/checkpoints/resco_4x4/mixed/d3qn_base/d3qn_base_resco_4x4_mixed/best.pt,2026-11-26T20:25:37Z,
+resco_4x4,d3qn_shield,completed,1437.02,434.76,1871.83,/workspaces/AIML Project/outputs/checkpoints/resco_4x4/mixed/d3qn_shield/d3qn_shield_resco_4x4_mixed/best.pt,2026-11-26T19:54:58Z,
+resco_4x4,d3qn_starvation,completed,1834.31,437.93,2272.3,/workspaces/AIML Project/outputs/checkpoints/resco_4x4/mixed/d3qn_starvation/d3qn_starvation_resco_4x4_mixed/best.pt,2026-11-26T19:23:41Z,
+resco_4x4,d3qn_proposed,completed,556.53,535.72,1092.3,/workspaces/AIML Project/outputs/checkpoints/resco_4x4/mixed/d3qn_proposed/d3qn_proposed_resco_4x4_mixed/best.pt,2026-11-26T18:45:44Z,

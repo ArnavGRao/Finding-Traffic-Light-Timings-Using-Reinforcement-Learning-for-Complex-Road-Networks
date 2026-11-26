@@ -1,0 +1,7 @@
+network,model,status,train_wall_s,eval_wall_s,total_wall_s,best_checkpoint,updated_at_utc,error
+single_intersection,vanilla_dqn,completed,224.79,202.85,427.69,/workspaces/AIML Project/outputs/checkpoints/single_intersection/mixed/vanilla_dqn/vanilla_dqn_single_intersection_mixed/best.pt,2026-11-26T09:27:43Z,
+single_intersection,vanilla_dqn_shield,completed,223.11,181.0,404.16,/workspaces/AIML Project/outputs/checkpoints/single_intersection/mixed/vanilla_dqn_shield/vanilla_dqn_shield_single_intersection_mixed/best.pt,2026-11-26T09:20:31Z,
+single_intersection,d3qn_base,completed,446.24,196.1,642.39,/workspaces/AIML Project/outputs/checkpoints/single_intersection/mixed/d3qn_base/d3qn_base_single_intersection_mixed/best.pt,2026-11-26T13:38:14Z,
+single_intersection,d3qn_shield,completed,423.83,197.77,621.65,/workspaces/AIML Project/outputs/checkpoints/single_intersection/mixed/d3qn_shield/d3qn_shield_single_intersection_mixed/best.pt,2026-11-26T13:27:27Z,
+single_intersection,d3qn_starvation,completed,446.6,204.27,650.92,/workspaces/AIML Project/outputs/checkpoints/single_intersection/mixed/d3qn_starvation/d3qn_starvation_single_intersection_mixed/best.pt,2026-11-26T13:17:00Z,
+single_intersection,d3qn_proposed,completed,444.66,219.64,664.35,/workspaces/AIML Project/outputs/checkpoints/single_intersection/mixed/d3qn_proposed/d3qn_proposed_single_intersection_mixed/best.pt,2026-11-26T13:06:04Z,

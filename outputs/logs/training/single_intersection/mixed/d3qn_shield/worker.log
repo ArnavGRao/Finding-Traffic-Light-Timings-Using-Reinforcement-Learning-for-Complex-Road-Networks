@@ -1,0 +1,327 @@
+
+=== [2026-11-26T13:17:05Z] attempt 1: /opt/conda/bin/python3 -u -m scripts.train --config /workspaces/AIML Project/configs/default.json --model d3qn_shield --network single_intersection --demand mixed --episodes 60 --num-seconds 3600 --seed 42 --checkpoint-every 5 --eval-every 5 --val-seed 999 --backend auto --workers auto --output-dir /workspaces/AIML Project/outputs/checkpoints/single_intersection/mixed/d3qn_shield --resume ===
+Training d3qn_shield on single_intersection/mixed | backend=libsumo | workers=6 (val_workers=3) | batch=256 | updates/step=4 | buffer=350000 | lr=0.0003 | device=CUDA (NVIDIA GeForce RTX 3050 Laptop GPU)
+[SAFETY] Monitor=ON (CPU 85/94C, GPU 80/88C, RAM 88%, VRAM cap 80%) | CPU=64.0C | GPU=49.2C (VRAM 177/4096MiB) | RAM=52.4% (7.26GiB free) | Disk=13.44GiB free
+[SAFETY][COOLDOWN] (train ep=0/60 step=3546) CPU temp 88.0C >= warn 85.0C | CPU=88.0C | GPU=53.4C (VRAM 233/4096MiB) | RAM=64.5% (5.42GiB free) | Disk=13.44GiB free
+[SAFETY][RESUMED] (train ep=0/60 step=3546) Recovered after 15.0s cooldown | CPU=55.0C | GPU=52.1C (VRAM 231/4096MiB) | RAM=64.5% (5.42GiB free) | Disk=13.44GiB free
+[Ep 001/060] d3qn_shield (single_intersection/mixed:tidal) | R= -158.86 | Loss=0.0019 | Delay=95.95s | MaxWait=152.0s | Thru=1904.0/hr | Overrides=69 | (32.8s)
+[Ep 002/060] d3qn_shield (single_intersection/mixed:tidal) | R= -144.73 | Loss=0.0019 | Delay=92.99s | MaxWait=152.0s | Thru=1782.0/hr | Overrides=65 | (32.8s)
+[Ep 003/060] d3qn_shield (single_intersection/mixed:tidal) | R=  -75.82 | Loss=0.0019 | Delay=74.35s | MaxWait=144.0s | Thru=1377.0/hr | Overrides=32 | (32.8s)
+[Ep 004/060] d3qn_shield (single_intersection/mixed:balanced) | R= -201.15 | Loss=0.0019 | Delay=105.88s | MaxWait=157.0s | Thru=2106.0/hr | Overrides=86 | (32.8s)
+[Ep 005/060] d3qn_shield (single_intersection/mixed:balanced) | R= -207.07 | Loss=0.0019 | Delay=106.19s | MaxWait=150.0s | Thru=2116.0/hr | Overrides=86 | (32.8s)
+[Ep 006/060] d3qn_shield (single_intersection/mixed:hybrid_intermediate) | R=  -73.95 | Loss=0.0019 | Delay=68.34s | MaxWait=156.0s | Thru=1473.0/hr | Overrides=42 | (32.8s)
+[HW Ep 006] CPU=72.0C | GPU=52.5C (VRAM 233/4096MiB) | RAM=64.5% (5.42GiB free) | Disk=13.44GiB free
+[Val Ep 006] d3qn_shield (single_intersection) | val_score= -141.33 | bal=85.3s | asym=78.2s | tidal=84.1s | best=True
+[SAFETY][COOLDOWN] (train ep=6/60 step=6174) CPU temp 88.0C >= warn 85.0C | CPU=88.0C | GPU=54.0C (VRAM 233/4096MiB) | RAM=65.6% (5.25GiB free) | Disk=13.44GiB free
+[SAFETY][RESUMED] (train ep=6/60 step=6174) Recovered after 15.0s cooldown | CPU=54.0C | GPU=52.7C (VRAM 231/4096MiB) | RAM=64.2% (5.47GiB free) | Disk=13.44GiB free
+[Ep 007/060] d3qn_shield (single_intersection/mixed:tidal) | R= -122.05 | Loss=0.0005 | Delay=83.66s | MaxWait=146.0s | Thru=1903.0/hr | Overrides=49 | (34.4s)
+[Ep 008/060] d3qn_shield (single_intersection/mixed:balanced) | R=  -31.85 | Loss=0.0005 | Delay=43.25s | MaxWait=141.0s | Thru=1498.0/hr | Overrides=7 | (34.4s)
+[Ep 009/060] d3qn_shield (single_intersection/mixed:balanced) | R= -198.54 | Loss=0.0005 | Delay=106.98s | MaxWait=155.0s | Thru=2126.0/hr | Overrides=68 | (34.4s)
+[Ep 010/060] d3qn_shield (single_intersection/mixed:balanced) | R= -158.98 | Loss=0.0005 | Delay=94.57s | MaxWait=153.0s | Thru=2054.0/hr | Overrides=48 | (34.4s)
+[Ep 011/060] d3qn_shield (single_intersection/mixed:asymmetric) | R=  -42.83 | Loss=0.0005 | Delay=54.40s | MaxWait=142.0s | Thru=1370.0/hr | Overrides=11 | (34.4s)
+[Ep 012/060] d3qn_shield (single_intersection/mixed:hybrid_intermediate) | R= -187.22 | Loss=0.0005 | Delay=97.80s | MaxWait=159.0s | Thru=2334.0/hr | Overrides=54 | (34.4s)
+[HW Ep 012] CPU=66.0C | GPU=54.6C (VRAM 233/4096MiB) | RAM=64.0% (5.49GiB free) | Disk=13.44GiB free
+[Val Ep 012] d3qn_shield (single_intersection) | val_score=  -46.21 | bal=47.8s | asym=47.3s | tidal=45.3s | best=True
+[SAFETY][COOLDOWN] (train ep=12/60 step=9594) CPU temp 92.0C >= warn 85.0C | CPU=92.0C | GPU=56.1C (VRAM 233/4096MiB) | RAM=65.3% (5.30GiB free) | Disk=13.44GiB free
+[SAFETY][RESUMED] (train ep=12/60 step=9594) Recovered after 15.0s cooldown | CPU=57.0C | GPU=53.6C (VRAM 231/4096MiB) | RAM=64.3% (5.45GiB free) | Disk=13.43GiB free
+[Ep 013/060] d3qn_shield (single_intersection/mixed:tidal) | R=  -27.10 | Loss=0.0006 | Delay=37.74s | MaxWait=141.0s | Thru=1670.0/hr | Overrides=9 | (33.5s)
+[Ep 014/060] d3qn_shield (single_intersection/mixed:hybrid_intermediate) | R=  -54.14 | Loss=0.0006 | Delay=50.86s | MaxWait=154.0s | Thru=1828.0/hr | Overrides=32 | (33.5s)
+[Ep 015/060] d3qn_shield (single_intersection/mixed:tidal) | R=  -24.24 | Loss=0.0006 | Delay=35.69s | MaxWait=143.0s | Thru=1559.0/hr | Overrides=11 | (33.5s)
+[Ep 016/060] d3qn_shield (single_intersection/mixed:asymmetric) | R=  -37.42 | Loss=0.0006 | Delay=45.35s | MaxWait=142.0s | Thru=1664.0/hr | Overrides=15 | (33.5s)
+[Ep 017/060] d3qn_shield (single_intersection/mixed:tidal) | R= -103.42 | Loss=0.0006 | Delay=70.59s | MaxWait=141.0s | Thru=2308.0/hr | Overrides=32 | (33.5s)
+[Ep 018/060] d3qn_shield (single_intersection/mixed:balanced) | R=  -17.78 | Loss=0.0006 | Delay=32.01s | MaxWait=143.0s | Thru=1354.0/hr | Overrides=7 | (33.5s)
+[SAFETY][COOLDOWN] (post-batch ep=18/60) CPU temp 85.0C >= warn 85.0C | CPU=85.0C | GPU=54.9C (VRAM 233/4096MiB) | RAM=64.0% (5.49GiB free) | Disk=13.43GiB free
+[SAFETY][COOLDOWN] (post-batch ep=18/60) Waiting (15s/300s) | CPU=85.0C | GPU=53.6C (VRAM 231/4096MiB) | RAM=64.0% (5.50GiB free) | Disk=13.43GiB free
+[SAFETY][RESUMED] (post-batch ep=18/60) Recovered after 20.0s cooldown | CPU=57.0C | GPU=51.1C (VRAM 231/4096MiB) | RAM=63.9% (5.51GiB free) | Disk=13.43GiB free
+[HW Ep 018] CPU=57.0C | GPU=51.1C (VRAM 231/4096MiB) | RAM=63.9% (5.51GiB free) | Disk=13.43GiB free
+[Val Ep 018] d3qn_shield (single_intersection) | val_score=  -38.50 | bal=43.1s | asym=36.9s | tidal=41.8s | best=True
+[Ep 019/060] d3qn_shield (single_intersection/mixed:balanced) | R= -143.90 | Loss=0.0008 | Delay=80.57s | MaxWait=148.0s | Thru=2594.0/hr | Overrides=33 | (18.8s)
+[Ep 020/060] d3qn_shield (single_intersection/mixed:tidal) | R=  -10.83 | Loss=0.0008 | Delay=27.18s | MaxWait=108.0s | Thru=1216.0/hr | Overrides=0 | (18.8s)
+[Ep 021/060] d3qn_shield (single_intersection/mixed:asymmetric) | R=  -28.38 | Loss=0.0008 | Delay=35.68s | MaxWait=144.0s | Thru=2097.0/hr | Overrides=5 | (18.8s)
+[Ep 022/060] d3qn_shield (single_intersection/mixed:hybrid_intermediate) | R= -175.49 | Loss=0.0008 | Delay=87.79s | MaxWait=149.0s | Thru=2581.0/hr | Overrides=57 | (18.8s)
+[Ep 023/060] d3qn_shield (single_intersection/mixed:hybrid_intermediate) | R=  -73.04 | Loss=0.0008 | Delay=57.36s | MaxWait=145.0s | Thru=2261.0/hr | Overrides=20 | (18.8s)
+[Ep 024/060] d3qn_shield (single_intersection/mixed:hybrid_intermediate) | R=  -47.51 | Loss=0.0008 | Delay=46.56s | MaxWait=144.0s | Thru=2057.0/hr | Overrides=17 | (18.8s)
+[HW Ep 024] CPU=81.0C | GPU=56.3C (VRAM 233/4096MiB) | RAM=64.4% (5.44GiB free) | Disk=13.43GiB free
+[Val Ep 024] d3qn_shield (single_intersection) | val_score=  -43.34 | bal=42.3s | asym=48.4s | tidal=46.4s | best=False
+[SAFETY][COOLDOWN] (train ep=24/60 step=18114) CPU temp 91.0C >= warn 85.0C | CPU=91.0C | GPU=55.7C (VRAM 233/4096MiB) | RAM=65.3% (5.30GiB free) | Disk=13.43GiB free
+[SAFETY][RESUMED] (train ep=24/60 step=18114) Recovered after 15.0s cooldown | CPU=63.0C | GPU=58.7C (VRAM 231/4096MiB) | RAM=67.0% (5.03GiB free) | Disk=13.43GiB free
+[Ep 025/060] d3qn_shield (single_intersection/mixed:tidal) | R= -166.50 | Loss=0.0010 | Delay=85.44s | MaxWait=157.0s | Thru=2646.0/hr | Overrides=52 | (34.1s)
+[Ep 026/060] d3qn_shield (single_intersection/mixed:hybrid_intermediate) | R= -151.87 | Loss=0.0010 | Delay=80.14s | MaxWait=156.0s | Thru=2585.0/hr | Overrides=61 | (34.1s)
+[Ep 027/060] d3qn_shield (single_intersection/mixed:balanced) | R=  -80.40 | Loss=0.0010 | Delay=61.58s | MaxWait=149.0s | Thru=2454.0/hr | Overrides=26 | (34.1s)
+[Ep 028/060] d3qn_shield (single_intersection/mixed:tidal) | R=  -14.12 | Loss=0.0010 | Delay=30.30s | MaxWait=96.0s | Thru=1519.0/hr | Overrides=0 | (34.1s)
+[Ep 029/060] d3qn_shield (single_intersection/mixed:asymmetric) | R=  -15.07 | Loss=0.0010 | Delay=29.45s | MaxWait=126.0s | Thru=1636.0/hr | Overrides=1 | (34.1s)
+[Ep 030/060] d3qn_shield (single_intersection/mixed:hybrid_intermediate) | R=  -15.04 | Loss=0.0010 | Delay=32.60s | MaxWait=136.0s | Thru=1417.0/hr | Overrides=1 | (34.1s)
+[SAFETY][COOLDOWN] (post-batch ep=30/60) CPU temp 91.0C >= warn 85.0C | CPU=91.0C | GPU=56.1C (VRAM 233/4096MiB) | RAM=64.1% (5.48GiB free) | Disk=13.42GiB free
+[SAFETY][RESUMED] (post-batch ep=30/60) Recovered after 15.0s cooldown | CPU=57.0C | GPU=55.2C (VRAM 231/4096MiB) | RAM=64.2% (5.47GiB free) | Disk=13.42GiB free
+[HW Ep 030] CPU=57.0C | GPU=55.2C (VRAM 231/4096MiB) | RAM=64.2% (5.47GiB free) | Disk=13.42GiB free
+[Val Ep 030] d3qn_shield (single_intersection) | val_score=  -42.78 | bal=42.4s | asym=49.7s | tidal=44.3s | best=False
+[SAFETY][COOLDOWN] (train ep=30/60 step=24450) CPU temp 92.0C >= warn 85.0C | CPU=92.0C | GPU=57.0C (VRAM 233/4096MiB) | RAM=65.0% (5.35GiB free) | Disk=13.42GiB free
+[SAFETY][COOLDOWN] (train ep=30/60 step=24450) Waiting (15s/300s) | CPU=92.0C | GPU=55.4C (VRAM 231/4096MiB) | RAM=64.1% (5.48GiB free) | Disk=13.42GiB free
+[SAFETY][RESUMED] (train ep=30/60 step=24450) Recovered after 20.0s cooldown | CPU=57.0C | GPU=51.9C (VRAM 231/4096MiB) | RAM=64.1% (5.49GiB free) | Disk=13.42GiB free
+[Ep 031/060] d3qn_shield (single_intersection/mixed:hybrid_intermediate) | R=  -12.96 | Loss=0.0013 | Delay=31.21s | MaxWait=106.0s | Thru=1266.0/hr | Overrides=0 | (38.6s)
+[Ep 032/060] d3qn_shield (single_intersection/mixed:tidal) | R=   -9.82 | Loss=0.0013 | Delay=28.14s | MaxWait=86.0s | Thru=1152.0/hr | Overrides=0 | (38.6s)
+[Ep 033/060] d3qn_shield (single_intersection/mixed:balanced) | R= -106.82 | Loss=0.0013 | Delay=67.50s | MaxWait=141.0s | Thru=2541.0/hr | Overrides=31 | (38.6s)
+[Ep 034/060] d3qn_shield (single_intersection/mixed:hybrid_intermediate) | R=  -73.95 | Loss=0.0013 | Delay=56.46s | MaxWait=141.0s | Thru=2399.0/hr | Overrides=16 | (38.6s)
+[Ep 035/060] d3qn_shield (single_intersection/mixed:tidal) | R=  -57.19 | Loss=0.0013 | Delay=52.14s | MaxWait=138.0s | Thru=2320.0/hr | Overrides=12 | (38.6s)
+[Ep 036/060] d3qn_shield (single_intersection/mixed:tidal) | R=  -18.65 | Loss=0.0013 | Delay=31.66s | MaxWait=129.0s | Thru=1747.0/hr | Overrides=1 | (38.6s)
+[HW Ep 036] CPU=72.0C | GPU=55.0C (VRAM 233/4096MiB) | RAM=64.0% (5.50GiB free) | Disk=13.42GiB free
+[Val Ep 036] d3qn_shield (single_intersection) | val_score=  -37.60 | bal=40.1s | asym=40.0s | tidal=42.2s | best=True
+[Ep 037/060] d3qn_shield (single_intersection/mixed:balanced) | R=  -17.64 | Loss=0.0016 | Delay=32.66s | MaxWait=127.0s | Thru=1665.0/hr | Overrides=1 | (18.5s)
+[Ep 038/060] d3qn_shield (single_intersection/mixed:hybrid_intermediate) | R=  -17.41 | Loss=0.0016 | Delay=32.35s | MaxWait=117.0s | Thru=1656.0/hr | Overrides=0 | (18.5s)
+[Ep 039/060] d3qn_shield (single_intersection/mixed:asymmetric) | R=  -35.21 | Loss=0.0016 | Delay=39.81s | MaxWait=135.0s | Thru=2264.0/hr | Overrides=8 | (18.5s)
+[Ep 040/060] d3qn_shield (single_intersection/mixed:hybrid_intermediate) | R=  -42.55 | Loss=0.0016 | Delay=48.33s | MaxWait=142.0s | Thru=1759.0/hr | Overrides=8 | (18.5s)
+[Ep 041/060] d3qn_shield (single_intersection/mixed:tidal) | R=  -44.49 | Loss=0.0016 | Delay=44.90s | MaxWait=141.0s | Thru=2346.0/hr | Overrides=9 | (18.5s)
+[Ep 042/060] d3qn_shield (single_intersection/mixed:asymmetric) | R=  -79.90 | Loss=0.0016 | Delay=61.14s | MaxWait=139.0s | Thru=2384.0/hr | Overrides=12 | (18.5s)
+[SAFETY][COOLDOWN] (post-batch ep=42/60) CPU temp 90.0C >= warn 85.0C | CPU=90.0C | GPU=56.5C (VRAM 233/4096MiB) | RAM=64.2% (5.47GiB free) | Disk=13.42GiB free
+[SAFETY][COOLDOWN] (post-batch ep=42/60) Waiting (15s/300s) | CPU=90.0C | GPU=55.2C (VRAM 231/4096MiB) | RAM=64.1% (5.49GiB free) | Disk=13.42GiB free
+[SAFETY][RESUMED] (post-batch ep=42/60) Recovered after 20.0s cooldown | CPU=58.0C | GPU=52.0C (VRAM 231/4096MiB) | RAM=64.0% (5.50GiB free) | Disk=13.42GiB free
+[HW Ep 042] CPU=58.0C | GPU=52.0C (VRAM 231/4096MiB) | RAM=64.0% (5.50GiB free) | Disk=13.42GiB free
+[Val Ep 042] d3qn_shield (single_intersection) | val_score=  -34.72 | bal=40.5s | asym=40.2s | tidal=39.2s | best=True
+[Ep 043/060] d3qn_shield (single_intersection/mixed:hybrid_intermediate) | R= -154.14 | Loss=0.0019 | Delay=79.29s | MaxWait=155.0s | Thru=2544.0/hr | Overrides=47 | (19.1s)
+[Ep 044/060] d3qn_shield (single_intersection/mixed:tidal) | R=  -43.97 | Loss=0.0019 | Delay=44.92s | MaxWait=140.0s | Thru=2262.0/hr | Overrides=4 | (19.1s)
+[Ep 045/060] d3qn_shield (single_intersection/mixed:hybrid_intermediate) | R= -104.86 | Loss=0.0019 | Delay=62.51s | MaxWait=142.0s | Thru=2518.0/hr | Overrides=13 | (19.1s)
+[Ep 046/060] d3qn_shield (single_intersection/mixed:asymmetric) | R=  -31.15 | Loss=0.0019 | Delay=37.24s | MaxWait=139.0s | Thru=2212.0/hr | Overrides=6 | (19.1s)
+[Ep 047/060] d3qn_shield (single_intersection/mixed:hybrid_intermediate) | R=  -33.11 | Loss=0.0019 | Delay=41.36s | MaxWait=144.0s | Thru=1892.0/hr | Overrides=8 | (19.1s)
+[Ep 048/060] d3qn_shield (single_intersection/mixed:tidal) | R=  -29.09 | Loss=0.0019 | Delay=37.10s | MaxWait=135.0s | Thru=2162.0/hr | Overrides=6 | (19.1s)
+[HW Ep 048] CPU=82.0C | GPU=56.5C (VRAM 233/4096MiB) | RAM=63.1% (5.64GiB free) | Disk=13.42GiB free
+[Val Ep 048] d3qn_shield (single_intersection) | val_score=  -40.63 | bal=41.5s | asym=42.7s | tidal=42.1s | best=False
+[SAFETY][COOLDOWN] (train ep=48/60 step=35382) CPU temp 89.0C >= warn 85.0C | CPU=89.0C | GPU=56.3C (VRAM 233/4096MiB) | RAM=65.1% (5.34GiB free) | Disk=13.42GiB free
+[SAFETY][RESUMED] (train ep=48/60 step=35382) Recovered after 15.0s cooldown | CPU=58.0C | GPU=55.2C (VRAM 231/4096MiB) | RAM=63.1% (5.64GiB free) | Disk=13.42GiB free
+[SAFETY][CRITICAL] (train ep=48/60 step=38166) CPU temp 97.0C >= crit 94.0C | CPU=97.0C | GPU=57.0C (VRAM 233/4096MiB) | RAM=62.8% (5.68GiB free) | Disk=13.42GiB free
+[SAFETY] Emergency checkpoint saved before thermal/memory cooldown.
+[SAFETY][COOLDOWN] (train ep=48/60 step=38166) Waiting (15s/300s) | CPU=85.0C | GPU=55.4C (VRAM 231/4096MiB) | RAM=62.8% (5.69GiB free) | Disk=13.42GiB free
+[SAFETY][RESUMED] (train ep=48/60 step=38166) Recovered after 20.0s cooldown | CPU=57.0C | GPU=51.9C (VRAM 231/4096MiB) | RAM=62.7% (5.69GiB free) | Disk=13.41GiB free
+[Ep 049/060] d3qn_shield (single_intersection/mixed:balanced) | R= -163.80 | Loss=0.0025 | Delay=82.98s | MaxWait=144.0s | Thru=2656.0/hr | Overrides=32 | (54.4s)
+[Ep 050/060] d3qn_shield (single_intersection/mixed:hybrid_intermediate) | R=  -26.53 | Loss=0.0025 | Delay=38.43s | MaxWait=137.0s | Thru=1664.0/hr | Overrides=4 | (54.4s)
+[Ep 051/060] d3qn_shield (single_intersection/mixed:hybrid_intermediate) | R=  -95.47 | Loss=0.0025 | Delay=64.29s | MaxWait=144.0s | Thru=2409.0/hr | Overrides=17 | (54.4s)
+[Ep 052/060] d3qn_shield (single_intersection/mixed:asymmetric) | R=  -75.31 | Loss=0.0025 | Delay=58.20s | MaxWait=142.0s | Thru=2378.0/hr | Overrides=6 | (54.4s)
+[Ep 053/060] d3qn_shield (single_intersection/mixed:balanced) | R=  -67.14 | Loss=0.0025 | Delay=53.06s | MaxWait=141.0s | Thru=2537.0/hr | Overrides=20 | (54.4s)
+[Ep 054/060] d3qn_shield (single_intersection/mixed:balanced) | R=  -13.50 | Loss=0.0025 | Delay=29.16s | MaxWait=140.0s | Thru=1453.0/hr | Overrides=1 | (54.4s)
+[HW Ep 054] CPU=71.0C | GPU=54.6C (VRAM 233/4096MiB) | RAM=62.7% (5.69GiB free) | Disk=13.41GiB free
+[Val Ep 054] d3qn_shield (single_intersection) | val_score=  -35.57 | bal=40.5s | asym=38.8s | tidal=38.7s | best=False
+[Ep 055/060] d3qn_shield (single_intersection/mixed:balanced) | R=  -13.79 | Loss=0.0029 | Delay=30.05s | MaxWait=121.0s | Thru=1482.0/hr | Overrides=0 | (18.9s)
+[Ep 056/060] d3qn_shield (single_intersection/mixed:balanced) | R=  -44.55 | Loss=0.0029 | Delay=44.18s | MaxWait=141.0s | Thru=2396.0/hr | Overrides=10 | (18.9s)
+[Ep 057/060] d3qn_shield (single_intersection/mixed:balanced) | R=  -17.37 | Loss=0.0029 | Delay=30.07s | MaxWait=115.0s | Thru=1850.0/hr | Overrides=0 | (18.9s)
+[Ep 058/060] d3qn_shield (single_intersection/mixed:hybrid_intermediate) | R= -175.22 | Loss=0.0029 | Delay=84.26s | MaxWait=146.0s | Thru=2586.0/hr | Overrides=57 | (18.9s)
+[Ep 059/060] d3qn_shield (single_intersection/mixed:balanced) | R=  -35.03 | Loss=0.0029 | Delay=40.03s | MaxWait=144.0s | Thru=2264.0/hr | Overrides=7 | (18.9s)
+[Ep 060/060] d3qn_shield (single_intersection/mixed:balanced) | R=  -22.61 | Loss=0.0029 | Delay=34.03s | MaxWait=135.0s | Thru=1952.0/hr | Overrides=1 | (18.9s)
+[HW Ep 060] CPU=84.0C | GPU=57.4C (VRAM 233/4096MiB) | RAM=63.3% (5.61GiB free) | Disk=13.41GiB free
+[Val Ep 060] d3qn_shield (single_intersection) | val_score=  -34.72 | bal=37.2s | asym=39.5s | tidal=41.4s | best=False
+[SAFETY][COOLDOWN] (post-val ep=60/60) CPU temp 90.0C >= warn 85.0C | CPU=90.0C | GPU=56.1C (VRAM 231/4096MiB) | RAM=64.7% (5.40GiB free) | Disk=13.41GiB free
+[SAFETY][COOLDOWN] (post-val ep=60/60) Waiting (15s/300s) | CPU=90.0C | GPU=55.8C (VRAM 231/4096MiB) | RAM=63.1% (5.63GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (post-val ep=60/60) Recovered after 20.0s cooldown | CPU=61.0C | GPU=52.3C (VRAM 231/4096MiB) | RAM=62.9% (5.67GiB free) | Disk=13.41GiB free
+
+=== [2026-11-26T13:24:09Z] attempt 1: /opt/conda/bin/python3 -u -m scripts.evaluate --config /workspaces/AIML Project/configs/default.json --model d3qn_shield --network single_intersection --demand balanced --episodes 50 --seed-start 1000 --num-seconds 3600 --checkpoint /workspaces/AIML Project/outputs/checkpoints/single_intersection/mixed/d3qn_shield/d3qn_shield_single_intersection_mixed/best.pt --backend auto --workers auto --output-dir /workspaces/AIML Project/outputs/logs/eval_50_seeds/single_intersection/balanced/d3qn_shield/slice_1000_1049 --resume --save-telemetry ===
+[SAFETY][CRITICAL] (eval-startup) CPU temp 99.0C >= crit 94.0C | CPU=99.0C | GPU=52.2C (VRAM 104/4096MiB) | RAM=49.9% (7.65GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval-startup) Recovered after 5.0s cooldown | CPU=59.0C | GPU=54.2C (VRAM 177/4096MiB) | RAM=50.7% (7.53GiB free) | Disk=13.41GiB free
+Evaluating d3qn_shield (single_intersection/balanced) | backend=libsumo | workers=6 | pending_seeds=50/50
+[SAFETY] Monitor=ON | CPU=59.0C | GPU=54.2C (VRAM 177/4096MiB) | RAM=50.7% (7.53GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/balanced] Done 01/50 (seed=1000) | Delay=39.94s | MaxWait=141.0s | Thru=2368.0/hr | CO2=411.0g/km | Overrides=5 (1.5s)
+[d3qn_shield | single_intersection/balanced] Done 02/50 (seed=1002) | Delay=38.83s | MaxWait=125.0s | Thru=2361.0/hr | CO2=405.1g/km | Overrides=1 (1.6s)
+[d3qn_shield | single_intersection/balanced] Done 03/50 (seed=1003) | Delay=39.07s | MaxWait=141.0s | Thru=2363.0/hr | CO2=406.0g/km | Overrides=2 (1.5s)
+[d3qn_shield | single_intersection/balanced] Done 04/50 (seed=1004) | Delay=39.26s | MaxWait=123.0s | Thru=2374.0/hr | CO2=407.4g/km | Overrides=0 (1.3s)
+[d3qn_shield | single_intersection/balanced] Done 05/50 (seed=1001) | Delay=41.26s | MaxWait=141.0s | Thru=2365.0/hr | CO2=418.3g/km | Overrides=6 (1.5s)
+[d3qn_shield | single_intersection/balanced] Done 06/50 (seed=1005) | Delay=40.58s | MaxWait=137.0s | Thru=2365.0/hr | CO2=415.1g/km | Overrides=2 (1.2s)
+[d3qn_shield | single_intersection/balanced] Done 07/50 (seed=1010) | Delay=38.62s | MaxWait=127.0s | Thru=2374.0/hr | CO2=402.8g/km | Overrides=2 (1.3s)
+[d3qn_shield | single_intersection/balanced] Done 08/50 (seed=1007) | Delay=40.73s | MaxWait=126.0s | Thru=2362.0/hr | CO2=415.1g/km | Overrides=3 (1.7s)
+[d3qn_shield | single_intersection/balanced] Done 09/50 (seed=1008) | Delay=40.58s | MaxWait=121.0s | Thru=2362.0/hr | CO2=415.4g/km | Overrides=0 (1.5s)
+[d3qn_shield | single_intersection/balanced] Done 10/50 (seed=1006) | Delay=39.01s | MaxWait=143.0s | Thru=2366.0/hr | CO2=405.9g/km | Overrides=1 (1.9s)
+[d3qn_shield | single_intersection/balanced] Done 11/50 (seed=1011) | Delay=39.40s | MaxWait=121.0s | Thru=2363.0/hr | CO2=408.5g/km | Overrides=0 (1.7s)
+[d3qn_shield | single_intersection/balanced] Done 12/50 (seed=1009) | Delay=41.04s | MaxWait=121.0s | Thru=2357.0/hr | CO2=418.1g/km | Overrides=0 (1.4s)
+[SAFETY][COOLDOWN] (eval 12/50) CPU temp 93.0C >= warn 85.0C | CPU=93.0C | GPU=54.9C (VRAM 177/4096MiB) | RAM=62.8% (5.68GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval 12/50) Recovered after 5.0s cooldown | CPU=72.0C | GPU=54.9C (VRAM 177/4096MiB) | RAM=62.8% (5.69GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/balanced] Done 13/50 (seed=1015) | Delay=38.67s | MaxWait=126.0s | Thru=2359.0/hr | CO2=403.5g/km | Overrides=2 (1.3s)
+[d3qn_shield | single_intersection/balanced] Done 14/50 (seed=1017) | Delay=38.52s | MaxWait=137.0s | Thru=2362.0/hr | CO2=402.8g/km | Overrides=1 (1.6s)
+[d3qn_shield | single_intersection/balanced] Done 15/50 (seed=1014) | Delay=38.94s | MaxWait=136.0s | Thru=2364.0/hr | CO2=405.6g/km | Overrides=1 (1.7s)
+[d3qn_shield | single_intersection/balanced] Done 16/50 (seed=1013) | Delay=39.77s | MaxWait=134.0s | Thru=2366.0/hr | CO2=410.5g/km | Overrides=2 (1.4s)
+[d3qn_shield | single_intersection/balanced] Done 17/50 (seed=1012) | Delay=40.24s | MaxWait=126.0s | Thru=2362.0/hr | CO2=412.9g/km | Overrides=2 (1.9s)
+[d3qn_shield | single_intersection/balanced] Done 18/50 (seed=1016) | Delay=39.45s | MaxWait=126.0s | Thru=2363.0/hr | CO2=408.8g/km | Overrides=2 (1.4s)
+[SAFETY][CRITICAL] (eval 18/50) CPU temp 97.0C >= crit 94.0C | CPU=97.0C | GPU=52.8C (VRAM 177/4096MiB) | RAM=62.8% (5.68GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval 18/50) Recovered after 5.0s cooldown | CPU=72.0C | GPU=51.9C (VRAM 177/4096MiB) | RAM=62.5% (5.73GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/balanced] Done 19/50 (seed=1019) | Delay=40.28s | MaxWait=122.0s | Thru=2362.0/hr | CO2=413.3g/km | Overrides=0 (1.4s)
+[d3qn_shield | single_intersection/balanced] Done 20/50 (seed=1023) | Delay=40.01s | MaxWait=126.0s | Thru=2362.0/hr | CO2=412.3g/km | Overrides=1 (1.4s)
+[d3qn_shield | single_intersection/balanced] Done 21/50 (seed=1020) | Delay=40.27s | MaxWait=125.0s | Thru=2365.0/hr | CO2=412.8g/km | Overrides=1 (1.8s)
+[d3qn_shield | single_intersection/balanced] Done 22/50 (seed=1018) | Delay=39.18s | MaxWait=135.0s | Thru=2364.0/hr | CO2=406.7g/km | Overrides=5 (1.6s)
+[d3qn_shield | single_intersection/balanced] Done 23/50 (seed=1022) | Delay=39.20s | MaxWait=124.0s | Thru=2368.0/hr | CO2=406.5g/km | Overrides=0 (1.9s)
+[d3qn_shield | single_intersection/balanced] Done 24/50 (seed=1021) | Delay=40.06s | MaxWait=127.0s | Thru=2368.0/hr | CO2=411.3g/km | Overrides=3 (1.4s)
+[SAFETY][CRITICAL] (eval 24/50) CPU temp 97.0C >= crit 94.0C | CPU=97.0C | GPU=51.9C (VRAM 177/4096MiB) | RAM=62.5% (5.72GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval 24/50) Recovered after 5.0s cooldown | CPU=71.0C | GPU=51.5C (VRAM 177/4096MiB) | RAM=62.3% (5.75GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/balanced] Done 25/50 (seed=1029) | Delay=38.34s | MaxWait=130.0s | Thru=2367.0/hr | CO2=400.8g/km | Overrides=3 (1.4s)
+[d3qn_shield | single_intersection/balanced] Done 26/50 (seed=1027) | Delay=37.92s | MaxWait=133.0s | Thru=2367.0/hr | CO2=399.8g/km | Overrides=4 (1.4s)
+[d3qn_shield | single_intersection/balanced] Done 27/50 (seed=1026) | Delay=39.40s | MaxWait=141.0s | Thru=2363.0/hr | CO2=407.6g/km | Overrides=2 (1.9s)
+[d3qn_shield | single_intersection/balanced] Done 28/50 (seed=1024) | Delay=40.72s | MaxWait=122.0s | Thru=2368.0/hr | CO2=415.6g/km | Overrides=0 (1.7s)
+[d3qn_shield | single_intersection/balanced] Done 29/50 (seed=1025) | Delay=39.16s | MaxWait=122.0s | Thru=2368.0/hr | CO2=406.4g/km | Overrides=0 (1.4s)
+[d3qn_shield | single_intersection/balanced] Done 30/50 (seed=1028) | Delay=39.77s | MaxWait=122.0s | Thru=2366.0/hr | CO2=409.5g/km | Overrides=0 (1.5s)
+[SAFETY][CRITICAL] (eval 30/50) CPU temp 96.0C >= crit 94.0C | CPU=96.0C | GPU=51.3C (VRAM 177/4096MiB) | RAM=62.2% (5.77GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval 30/50) Recovered after 5.0s cooldown | CPU=71.0C | GPU=50.9C (VRAM 177/4096MiB) | RAM=62.1% (5.78GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/balanced] Done 31/50 (seed=1031) | Delay=38.89s | MaxWait=133.0s | Thru=2362.0/hr | CO2=405.7g/km | Overrides=2 (1.3s)
+[d3qn_shield | single_intersection/balanced] Done 32/50 (seed=1035) | Delay=39.96s | MaxWait=122.0s | Thru=2369.0/hr | CO2=412.0g/km | Overrides=0 (1.5s)
+[d3qn_shield | single_intersection/balanced] Done 33/50 (seed=1033) | Delay=40.16s | MaxWait=124.0s | Thru=2366.0/hr | CO2=412.5g/km | Overrides=0 (1.7s)
+[d3qn_shield | single_intersection/balanced] Done 34/50 (seed=1030) | Delay=39.36s | MaxWait=127.0s | Thru=2357.0/hr | CO2=408.3g/km | Overrides=1 (1.3s)
+[d3qn_shield | single_intersection/balanced] Done 35/50 (seed=1034) | Delay=40.00s | MaxWait=122.0s | Thru=2358.0/hr | CO2=412.0g/km | Overrides=0 (1.9s)
+[d3qn_shield | single_intersection/balanced] Done 36/50 (seed=1032) | Delay=39.91s | MaxWait=125.0s | Thru=2366.0/hr | CO2=411.2g/km | Overrides=1 (1.5s)
+[SAFETY][CRITICAL] (eval 36/50) CPU temp 96.0C >= crit 94.0C | CPU=96.0C | GPU=50.9C (VRAM 177/4096MiB) | RAM=62.2% (5.78GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval 36/50) Recovered after 5.0s cooldown | CPU=65.0C | GPU=50.5C (VRAM 177/4096MiB) | RAM=62.2% (5.77GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/balanced] Done 37/50 (seed=1041) | Delay=38.90s | MaxWait=136.0s | Thru=2369.0/hr | CO2=405.7g/km | Overrides=3 (1.3s)
+[d3qn_shield | single_intersection/balanced] Done 38/50 (seed=1038) | Delay=39.31s | MaxWait=141.0s | Thru=2366.0/hr | CO2=407.5g/km | Overrides=1 (1.9s)
+[d3qn_shield | single_intersection/balanced] Done 39/50 (seed=1036) | Delay=39.63s | MaxWait=123.0s | Thru=2364.0/hr | CO2=410.1g/km | Overrides=0 (1.8s)
+[d3qn_shield | single_intersection/balanced] Done 40/50 (seed=1039) | Delay=40.47s | MaxWait=141.0s | Thru=2370.0/hr | CO2=414.5g/km | Overrides=1 (1.4s)
+[d3qn_shield | single_intersection/balanced] Done 41/50 (seed=1040) | Delay=39.76s | MaxWait=139.0s | Thru=2362.0/hr | CO2=410.4g/km | Overrides=2 (1.3s)
+[d3qn_shield | single_intersection/balanced] Done 42/50 (seed=1037) | Delay=40.00s | MaxWait=126.0s | Thru=2361.0/hr | CO2=412.2g/km | Overrides=1 (1.3s)
+[SAFETY][COOLDOWN] (eval 42/50) CPU temp 93.0C >= warn 85.0C | CPU=93.0C | GPU=50.7C (VRAM 177/4096MiB) | RAM=62.5% (5.73GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval 42/50) Recovered after 5.0s cooldown | CPU=65.0C | GPU=50.2C (VRAM 177/4096MiB) | RAM=62.2% (5.77GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/balanced] Done 43/50 (seed=1042) | Delay=39.29s | MaxWait=135.0s | Thru=2369.0/hr | CO2=407.5g/km | Overrides=1 (1.3s)
+[d3qn_shield | single_intersection/balanced] Done 44/50 (seed=1044) | Delay=39.21s | MaxWait=121.0s | Thru=2364.0/hr | CO2=407.1g/km | Overrides=0 (1.3s)
+[d3qn_shield | single_intersection/balanced] Done 45/50 (seed=1046) | Delay=41.63s | MaxWait=126.0s | Thru=2361.0/hr | CO2=421.5g/km | Overrides=1 (1.5s)
+[d3qn_shield | single_intersection/balanced] Done 46/50 (seed=1045) | Delay=39.80s | MaxWait=125.0s | Thru=2358.0/hr | CO2=410.8g/km | Overrides=1 (1.8s)
+[d3qn_shield | single_intersection/balanced] Done 47/50 (seed=1043) | Delay=39.34s | MaxWait=126.0s | Thru=2373.0/hr | CO2=407.2g/km | Overrides=1 (1.3s)
+[d3qn_shield | single_intersection/balanced] Done 48/50 (seed=1047) | Delay=40.12s | MaxWait=123.0s | Thru=2363.0/hr | CO2=412.2g/km | Overrides=0 (1.9s)
+[SAFETY][CRITICAL] (eval 48/50) CPU temp 96.0C >= crit 94.0C | CPU=96.0C | GPU=50.2C (VRAM 177/4096MiB) | RAM=62.4% (5.74GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval 48/50) Recovered after 5.0s cooldown | CPU=65.0C | GPU=49.9C (VRAM 177/4096MiB) | RAM=62.4% (5.74GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/balanced] Done 49/50 (seed=1048) | Delay=38.67s | MaxWait=122.0s | Thru=2370.0/hr | CO2=403.7g/km | Overrides=0 (1.1s)
+[d3qn_shield | single_intersection/balanced] Done 50/50 (seed=1049) | Delay=38.88s | MaxWait=140.0s | Thru=2366.0/hr | CO2=404.8g/km | Overrides=3 (1.1s)
+Saved per-seed evaluation rows to: /workspaces/AIML Project/outputs/logs/eval_50_seeds/single_intersection/balanced/d3qn_shield/slice_1000_1049/d3qn_shield_single_intersection_balanced_per_seed.csv
+Saved aggregate summary to: /workspaces/AIML Project/outputs/logs/eval_50_seeds/single_intersection/balanced/d3qn_shield/slice_1000_1049/d3qn_shield_single_intersection_balanced_summary.csv
+
+=== [2026-11-26T13:25:12Z] attempt 1: /opt/conda/bin/python3 -u -m scripts.evaluate --config /workspaces/AIML Project/configs/default.json --model d3qn_shield --network single_intersection --demand asymmetric --episodes 50 --seed-start 1000 --num-seconds 3600 --checkpoint /workspaces/AIML Project/outputs/checkpoints/single_intersection/mixed/d3qn_shield/d3qn_shield_single_intersection_mixed/best.pt --backend auto --workers auto --output-dir /workspaces/AIML Project/outputs/logs/eval_50_seeds/single_intersection/asymmetric/d3qn_shield/slice_1000_1049 --resume --save-telemetry ===
+Evaluating d3qn_shield (single_intersection/asymmetric) | backend=libsumo | workers=6 | pending_seeds=50/50
+[SAFETY] Monitor=ON | CPU=71.0C | GPU=49.9C (VRAM 104/4096MiB) | RAM=49.8% (7.67GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/asymmetric] Done 01/50 (seed=1000) | Delay=40.48s | MaxWait=136.0s | Thru=2262.0/hr | CO2=421.7g/km | Overrides=4 (1.6s)
+[d3qn_shield | single_intersection/asymmetric] Done 02/50 (seed=1004) | Delay=40.77s | MaxWait=129.0s | Thru=2270.0/hr | CO2=423.3g/km | Overrides=2 (1.3s)
+[d3qn_shield | single_intersection/asymmetric] Done 03/50 (seed=1001) | Delay=39.51s | MaxWait=142.0s | Thru=2245.0/hr | CO2=415.8g/km | Overrides=4 (1.4s)
+[d3qn_shield | single_intersection/asymmetric] Done 04/50 (seed=1002) | Delay=42.65s | MaxWait=134.0s | Thru=2271.0/hr | CO2=435.4g/km | Overrides=4 (1.8s)
+[d3qn_shield | single_intersection/asymmetric] Done 05/50 (seed=1003) | Delay=38.07s | MaxWait=133.0s | Thru=2264.0/hr | CO2=406.8g/km | Overrides=1 (1.3s)
+[d3qn_shield | single_intersection/asymmetric] Done 06/50 (seed=1005) | Delay=44.33s | MaxWait=143.0s | Thru=2261.0/hr | CO2=447.5g/km | Overrides=6 (1.2s)
+[d3qn_shield | single_intersection/asymmetric] Done 07/50 (seed=1011) | Delay=39.63s | MaxWait=129.0s | Thru=2268.0/hr | CO2=414.4g/km | Overrides=1 (1.3s)
+[d3qn_shield | single_intersection/asymmetric] Done 08/50 (seed=1006) | Delay=41.52s | MaxWait=131.0s | Thru=2261.0/hr | CO2=428.5g/km | Overrides=3 (1.7s)
+[d3qn_shield | single_intersection/asymmetric] Done 09/50 (seed=1010) | Delay=41.89s | MaxWait=141.0s | Thru=2260.0/hr | CO2=431.5g/km | Overrides=9 (1.4s)
+[d3qn_shield | single_intersection/asymmetric] Done 10/50 (seed=1008) | Delay=39.84s | MaxWait=143.0s | Thru=2260.0/hr | CO2=416.8g/km | Overrides=4 (1.9s)
+[d3qn_shield | single_intersection/asymmetric] Done 11/50 (seed=1009) | Delay=42.21s | MaxWait=137.0s | Thru=2260.0/hr | CO2=431.7g/km | Overrides=5 (1.4s)
+[d3qn_shield | single_intersection/asymmetric] Done 12/50 (seed=1007) | Delay=41.28s | MaxWait=140.0s | Thru=2270.0/hr | CO2=425.6g/km | Overrides=3 (1.7s)
+[SAFETY][CRITICAL] (eval 12/50) CPU temp 97.0C >= crit 94.0C | CPU=97.0C | GPU=50.5C (VRAM 104/4096MiB) | RAM=61.9% (5.82GiB free) | Disk=13.41GiB free
+[SAFETY][COOLDOWN] (eval 12/50) Waiting (15s/300s) | CPU=76.0C | GPU=52.8C (VRAM 177/4096MiB) | RAM=62.5% (5.73GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval 12/50) Recovered after 20.0s cooldown | CPU=54.0C | GPU=49.8C (VRAM 177/4096MiB) | RAM=62.5% (5.73GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/asymmetric] Done 13/50 (seed=1015) | Delay=40.72s | MaxWait=134.0s | Thru=2258.0/hr | CO2=422.7g/km | Overrides=4 (1.4s)
+[d3qn_shield | single_intersection/asymmetric] Done 14/50 (seed=1017) | Delay=40.49s | MaxWait=132.0s | Thru=2259.0/hr | CO2=421.4g/km | Overrides=2 (1.7s)
+[d3qn_shield | single_intersection/asymmetric] Done 15/50 (seed=1014) | Delay=41.26s | MaxWait=143.0s | Thru=2271.0/hr | CO2=426.1g/km | Overrides=3 (1.5s)
+[d3qn_shield | single_intersection/asymmetric] Done 16/50 (seed=1016) | Delay=40.87s | MaxWait=127.0s | Thru=2269.0/hr | CO2=422.9g/km | Overrides=1 (1.4s)
+[d3qn_shield | single_intersection/asymmetric] Done 17/50 (seed=1012) | Delay=43.54s | MaxWait=142.0s | Thru=2274.0/hr | CO2=441.3g/km | Overrides=5 (1.9s)
+[d3qn_shield | single_intersection/asymmetric] Done 18/50 (seed=1013) | Delay=40.96s | MaxWait=140.0s | Thru=2266.0/hr | CO2=422.7g/km | Overrides=3 (1.4s)
+[SAFETY][CRITICAL] (eval 18/50) CPU temp 97.0C >= crit 94.0C | CPU=97.0C | GPU=49.8C (VRAM 177/4096MiB) | RAM=62.4% (5.74GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval 18/50) Recovered after 5.0s cooldown | CPU=54.0C | GPU=49.4C (VRAM 177/4096MiB) | RAM=62.4% (5.75GiB free) | Disk=13.40GiB free
+[d3qn_shield | single_intersection/asymmetric] Done 19/50 (seed=1020) | Delay=40.19s | MaxWait=142.0s | Thru=2258.0/hr | CO2=418.4g/km | Overrides=7 (1.3s)
+[d3qn_shield | single_intersection/asymmetric] Done 20/50 (seed=1022) | Delay=39.69s | MaxWait=132.0s | Thru=2267.0/hr | CO2=414.8g/km | Overrides=1 (1.3s)
+[d3qn_shield | single_intersection/asymmetric] Done 21/50 (seed=1021) | Delay=40.99s | MaxWait=127.0s | Thru=2266.0/hr | CO2=424.8g/km | Overrides=1 (1.3s)
+[d3qn_shield | single_intersection/asymmetric] Done 22/50 (seed=1023) | Delay=41.50s | MaxWait=139.0s | Thru=2263.0/hr | CO2=426.9g/km | Overrides=2 (1.8s)
+[d3qn_shield | single_intersection/asymmetric] Done 23/50 (seed=1019) | Delay=41.36s | MaxWait=129.0s | Thru=2266.0/hr | CO2=426.8g/km | Overrides=4 (1.8s)
+[d3qn_shield | single_intersection/asymmetric] Done 24/50 (seed=1018) | Delay=39.59s | MaxWait=128.0s | Thru=2269.0/hr | CO2=414.6g/km | Overrides=1 (1.4s)
+[SAFETY][CRITICAL] (eval 24/50) CPU temp 96.0C >= crit 94.0C | CPU=96.0C | GPU=49.4C (VRAM 177/4096MiB) | RAM=62.5% (5.73GiB free) | Disk=13.40GiB free
+[SAFETY][RESUMED] (eval 24/50) Recovered after 5.0s cooldown | CPU=54.0C | GPU=49.1C (VRAM 177/4096MiB) | RAM=62.3% (5.76GiB free) | Disk=13.40GiB free
+[d3qn_shield | single_intersection/asymmetric] Done 25/50 (seed=1025) | Delay=39.68s | MaxWait=134.0s | Thru=2261.0/hr | CO2=416.6g/km | Overrides=6 (1.3s)
+[d3qn_shield | single_intersection/asymmetric] Done 26/50 (seed=1029) | Delay=42.95s | MaxWait=135.0s | Thru=2264.0/hr | CO2=436.8g/km | Overrides=3 (1.8s)
+[d3qn_shield | single_intersection/asymmetric] Done 27/50 (seed=1026) | Delay=42.58s | MaxWait=133.0s | Thru=2259.0/hr | CO2=436.6g/km | Overrides=5 (1.3s)
+[d3qn_shield | single_intersection/asymmetric] Done 28/50 (seed=1027) | Delay=40.31s | MaxWait=133.0s | Thru=2273.0/hr | CO2=418.7g/km | Overrides=3 (1.4s)
+[d3qn_shield | single_intersection/asymmetric] Done 29/50 (seed=1028) | Delay=43.13s | MaxWait=134.0s | Thru=2262.0/hr | CO2=438.3g/km | Overrides=9 (1.9s)
+[d3qn_shield | single_intersection/asymmetric] Done 30/50 (seed=1024) | Delay=42.39s | MaxWait=128.0s | Thru=2262.0/hr | CO2=433.3g/km | Overrides=3 (1.6s)
+[SAFETY][CRITICAL] (eval 30/50) CPU temp 98.0C >= crit 94.0C | CPU=98.0C | GPU=49.2C (VRAM 177/4096MiB) | RAM=62.3% (5.75GiB free) | Disk=13.40GiB free
+[SAFETY][RESUMED] (eval 30/50) Recovered after 5.0s cooldown | CPU=70.0C | GPU=49.0C (VRAM 177/4096MiB) | RAM=62.3% (5.75GiB free) | Disk=13.40GiB free
+[d3qn_shield | single_intersection/asymmetric] Done 31/50 (seed=1035) | Delay=41.79s | MaxWait=134.0s | Thru=2264.0/hr | CO2=430.6g/km | Overrides=2 (1.3s)
+[d3qn_shield | single_intersection/asymmetric] Done 32/50 (seed=1030) | Delay=40.77s | MaxWait=126.0s | Thru=2267.0/hr | CO2=423.5g/km | Overrides=1 (1.4s)
+[d3qn_shield | single_intersection/asymmetric] Done 33/50 (seed=1033) | Delay=42.16s | MaxWait=129.0s | Thru=2256.0/hr | CO2=432.7g/km | Overrides=3 (1.9s)
+[d3qn_shield | single_intersection/asymmetric] Done 34/50 (seed=1034) | Delay=41.06s | MaxWait=127.0s | Thru=2266.0/hr | CO2=425.9g/km | Overrides=2 (1.9s)
+[d3qn_shield | single_intersection/asymmetric] Done 35/50 (seed=1032) | Delay=41.46s | MaxWait=130.0s | Thru=2256.0/hr | CO2=428.0g/km | Overrides=4 (1.3s)
+[d3qn_shield | single_intersection/asymmetric] Done 36/50 (seed=1031) | Delay=41.32s | MaxWait=142.0s | Thru=2266.0/hr | CO2=426.3g/km | Overrides=5 (1.4s)
+[SAFETY][CRITICAL] (eval 36/50) CPU temp 97.0C >= crit 94.0C | CPU=97.0C | GPU=49.1C (VRAM 177/4096MiB) | RAM=62.3% (5.75GiB free) | Disk=13.40GiB free
+[SAFETY][RESUMED] (eval 36/50) Recovered after 5.0s cooldown | CPU=70.0C | GPU=48.8C (VRAM 177/4096MiB) | RAM=62.3% (5.76GiB free) | Disk=13.40GiB free
+[d3qn_shield | single_intersection/asymmetric] Done 37/50 (seed=1039) | Delay=40.74s | MaxWait=140.0s | Thru=2259.0/hr | CO2=423.3g/km | Overrides=4 (1.3s)
+[d3qn_shield | single_intersection/asymmetric] Done 38/50 (seed=1038) | Delay=42.97s | MaxWait=141.0s | Thru=2257.0/hr | CO2=435.6g/km | Overrides=6 (1.3s)
+[d3qn_shield | single_intersection/asymmetric] Done 39/50 (seed=1036) | Delay=40.87s | MaxWait=132.0s | Thru=2258.0/hr | CO2=425.3g/km | Overrides=3 (1.9s)
+[d3qn_shield | single_intersection/asymmetric] Done 40/50 (seed=1040) | Delay=39.50s | MaxWait=133.0s | Thru=2262.0/hr | CO2=414.6g/km | Overrides=3 (1.5s)
+[d3qn_shield | single_intersection/asymmetric] Done 41/50 (seed=1037) | Delay=41.99s | MaxWait=141.0s | Thru=2261.0/hr | CO2=431.4g/km | Overrides=4 (1.3s)
+[d3qn_shield | single_intersection/asymmetric] Done 42/50 (seed=1041) | Delay=42.38s | MaxWait=137.0s | Thru=2262.0/hr | CO2=435.3g/km | Overrides=4 (1.8s)
+[SAFETY][CRITICAL] (eval 42/50) CPU temp 97.0C >= crit 94.0C | CPU=97.0C | GPU=48.9C (VRAM 177/4096MiB) | RAM=62.4% (5.75GiB free) | Disk=13.40GiB free
+[SAFETY][RESUMED] (eval 42/50) Recovered after 5.0s cooldown | CPU=64.0C | GPU=48.4C (VRAM 177/4096MiB) | RAM=62.4% (5.75GiB free) | Disk=13.40GiB free
+[d3qn_shield | single_intersection/asymmetric] Done 43/50 (seed=1044) | Delay=40.75s | MaxWait=132.0s | Thru=2257.0/hr | CO2=423.4g/km | Overrides=6 (1.3s)
+[d3qn_shield | single_intersection/asymmetric] Done 44/50 (seed=1042) | Delay=40.72s | MaxWait=129.0s | Thru=2262.0/hr | CO2=422.9g/km | Overrides=3 (1.8s)
+[d3qn_shield | single_intersection/asymmetric] Done 45/50 (seed=1045) | Delay=45.05s | MaxWait=144.0s | Thru=2246.0/hr | CO2=451.4g/km | Overrides=5 (1.3s)
+[d3qn_shield | single_intersection/asymmetric] Done 46/50 (seed=1046) | Delay=40.10s | MaxWait=138.0s | Thru=2261.0/hr | CO2=419.0g/km | Overrides=2 (1.8s)
+[d3qn_shield | single_intersection/asymmetric] Done 47/50 (seed=1047) | Delay=40.21s | MaxWait=130.0s | Thru=2271.0/hr | CO2=418.4g/km | Overrides=3 (1.3s)
+[d3qn_shield | single_intersection/asymmetric] Done 48/50 (seed=1043) | Delay=40.58s | MaxWait=133.0s | Thru=2264.0/hr | CO2=421.3g/km | Overrides=3 (1.5s)
+[SAFETY][CRITICAL] (eval 48/50) CPU temp 98.0C >= crit 94.0C | CPU=98.0C | GPU=48.6C (VRAM 177/4096MiB) | RAM=62.5% (5.73GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval 48/50) Recovered after 5.0s cooldown | CPU=64.0C | GPU=48.3C (VRAM 177/4096MiB) | RAM=62.4% (5.74GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/asymmetric] Done 49/50 (seed=1049) | Delay=40.61s | MaxWait=131.0s | Thru=2260.0/hr | CO2=421.7g/km | Overrides=4 (1.1s)
+[d3qn_shield | single_intersection/asymmetric] Done 50/50 (seed=1048) | Delay=39.80s | MaxWait=140.0s | Thru=2265.0/hr | CO2=415.6g/km | Overrides=3 (1.1s)
+Saved per-seed evaluation rows to: /workspaces/AIML Project/outputs/logs/eval_50_seeds/single_intersection/asymmetric/d3qn_shield/slice_1000_1049/d3qn_shield_single_intersection_asymmetric_per_seed.csv
+Saved aggregate summary to: /workspaces/AIML Project/outputs/logs/eval_50_seeds/single_intersection/asymmetric/d3qn_shield/slice_1000_1049/d3qn_shield_single_intersection_asymmetric_summary.csv
+
+=== [2026-11-26T13:26:24Z] attempt 1: /opt/conda/bin/python3 -u -m scripts.evaluate --config /workspaces/AIML Project/configs/default.json --model d3qn_shield --network single_intersection --demand tidal --episodes 50 --seed-start 1000 --num-seconds 3600 --checkpoint /workspaces/AIML Project/outputs/checkpoints/single_intersection/mixed/d3qn_shield/d3qn_shield_single_intersection_mixed/best.pt --backend auto --workers auto --output-dir /workspaces/AIML Project/outputs/logs/eval_50_seeds/single_intersection/tidal/d3qn_shield/slice_1000_1049 --resume --save-telemetry ===
+Evaluating d3qn_shield (single_intersection/tidal) | backend=libsumo | workers=6 | pending_seeds=50/50
+[SAFETY] Monitor=ON | CPU=74.0C | GPU=48.4C (VRAM 104/4096MiB) | RAM=49.9% (7.65GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/tidal] Done 01/50 (seed=1000) | Delay=37.34s | MaxWait=130.0s | Thru=2316.0/hr | CO2=398.6g/km | Overrides=4 (1.4s)
+[d3qn_shield | single_intersection/tidal] Done 02/50 (seed=1004) | Delay=37.83s | MaxWait=140.0s | Thru=2316.0/hr | CO2=401.5g/km | Overrides=3 (1.3s)
+[d3qn_shield | single_intersection/tidal] Done 03/50 (seed=1002) | Delay=41.77s | MaxWait=129.0s | Thru=2315.0/hr | CO2=427.6g/km | Overrides=4 (1.4s)
+[d3qn_shield | single_intersection/tidal] Done 04/50 (seed=1003) | Delay=38.43s | MaxWait=132.0s | Thru=2316.0/hr | CO2=404.4g/km | Overrides=4 (1.4s)
+[d3qn_shield | single_intersection/tidal] Done 05/50 (seed=1005) | Delay=41.67s | MaxWait=144.0s | Thru=2321.0/hr | CO2=425.6g/km | Overrides=5 (1.3s)
+[d3qn_shield | single_intersection/tidal] Done 06/50 (seed=1001) | Delay=38.42s | MaxWait=137.0s | Thru=2323.0/hr | CO2=404.0g/km | Overrides=5 (1.8s)
+[d3qn_shield | single_intersection/tidal] Done 07/50 (seed=1006) | Delay=37.86s | MaxWait=137.0s | Thru=2315.0/hr | CO2=401.8g/km | Overrides=3 (1.3s)
+[d3qn_shield | single_intersection/tidal] Done 08/50 (seed=1007) | Delay=39.48s | MaxWait=127.0s | Thru=2317.0/hr | CO2=410.2g/km | Overrides=2 (1.6s)
+[d3qn_shield | single_intersection/tidal] Done 09/50 (seed=1010) | Delay=38.61s | MaxWait=141.0s | Thru=2315.0/hr | CO2=406.5g/km | Overrides=5 (1.4s)
+[d3qn_shield | single_intersection/tidal] Done 10/50 (seed=1008) | Delay=39.35s | MaxWait=142.0s | Thru=2321.0/hr | CO2=410.8g/km | Overrides=6 (1.3s)
+[d3qn_shield | single_intersection/tidal] Done 11/50 (seed=1009) | Delay=40.23s | MaxWait=136.0s | Thru=2315.0/hr | CO2=415.8g/km | Overrides=5 (1.9s)
+[d3qn_shield | single_intersection/tidal] Done 12/50 (seed=1011) | Delay=39.79s | MaxWait=128.0s | Thru=2314.0/hr | CO2=413.2g/km | Overrides=2 (1.7s)
+[SAFETY][CRITICAL] (eval 12/50) CPU temp 97.0C >= crit 94.0C | CPU=97.0C | GPU=49.2C (VRAM 104/4096MiB) | RAM=62.3% (5.75GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval 12/50) Recovered after 5.0s cooldown | CPU=73.0C | GPU=51.7C (VRAM 177/4096MiB) | RAM=62.9% (5.67GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/tidal] Done 13/50 (seed=1012) | Delay=40.65s | MaxWait=135.0s | Thru=2315.0/hr | CO2=420.3g/km | Overrides=5 (1.3s)
+[d3qn_shield | single_intersection/tidal] Done 14/50 (seed=1017) | Delay=39.61s | MaxWait=132.0s | Thru=2321.0/hr | CO2=412.1g/km | Overrides=3 (1.4s)
+[d3qn_shield | single_intersection/tidal] Done 15/50 (seed=1016) | Delay=38.45s | MaxWait=134.0s | Thru=2314.0/hr | CO2=406.5g/km | Overrides=4 (1.8s)
+[d3qn_shield | single_intersection/tidal] Done 16/50 (seed=1015) | Delay=37.46s | MaxWait=144.0s | Thru=2320.0/hr | CO2=398.4g/km | Overrides=8 (1.8s)
+[d3qn_shield | single_intersection/tidal] Done 17/50 (seed=1013) | Delay=39.45s | MaxWait=141.0s | Thru=2318.0/hr | CO2=410.9g/km | Overrides=5 (1.5s)
+[d3qn_shield | single_intersection/tidal] Done 18/50 (seed=1014) | Delay=40.59s | MaxWait=134.0s | Thru=2315.0/hr | CO2=418.9g/km | Overrides=3 (1.4s)
+[SAFETY][CRITICAL] (eval 18/50) CPU temp 97.0C >= crit 94.0C | CPU=97.0C | GPU=52.1C (VRAM 177/4096MiB) | RAM=62.8% (5.68GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval 18/50) Recovered after 5.0s cooldown | CPU=65.0C | GPU=52.1C (VRAM 177/4096MiB) | RAM=62.7% (5.69GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/tidal] Done 19/50 (seed=1022) | Delay=38.33s | MaxWait=141.0s | Thru=2312.0/hr | CO2=404.8g/km | Overrides=8 (1.3s)
+[d3qn_shield | single_intersection/tidal] Done 20/50 (seed=1023) | Delay=39.32s | MaxWait=132.0s | Thru=2310.0/hr | CO2=411.9g/km | Overrides=4 (1.5s)
+[d3qn_shield | single_intersection/tidal] Done 21/50 (seed=1021) | Delay=40.47s | MaxWait=143.0s | Thru=2322.0/hr | CO2=419.0g/km | Overrides=5 (1.8s)
+[d3qn_shield | single_intersection/tidal] Done 22/50 (seed=1018) | Delay=39.39s | MaxWait=140.0s | Thru=2322.0/hr | CO2=411.3g/km | Overrides=9 (1.9s)
+[d3qn_shield | single_intersection/tidal] Done 23/50 (seed=1019) | Delay=38.93s | MaxWait=142.0s | Thru=2315.0/hr | CO2=407.8g/km | Overrides=5 (1.5s)
+[d3qn_shield | single_intersection/tidal] Done 24/50 (seed=1020) | Delay=40.89s | MaxWait=132.0s | Thru=2317.0/hr | CO2=418.9g/km | Overrides=2 (1.4s)
+[SAFETY][CRITICAL] (eval 24/50) CPU temp 94.0C >= crit 94.0C | CPU=94.0C | GPU=52.2C (VRAM 177/4096MiB) | RAM=62.7% (5.70GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval 24/50) Recovered after 5.0s cooldown | CPU=65.0C | GPU=49.8C (VRAM 177/4096MiB) | RAM=62.7% (5.70GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/tidal] Done 25/50 (seed=1026) | Delay=39.00s | MaxWait=137.0s | Thru=2314.0/hr | CO2=408.6g/km | Overrides=6 (1.3s)
+[d3qn_shield | single_intersection/tidal] Done 26/50 (seed=1027) | Delay=38.38s | MaxWait=140.0s | Thru=2318.0/hr | CO2=405.2g/km | Overrides=3 (1.8s)
+[d3qn_shield | single_intersection/tidal] Done 27/50 (seed=1025) | Delay=37.53s | MaxWait=141.0s | Thru=2316.0/hr | CO2=400.1g/km | Overrides=4 (1.3s)
+[d3qn_shield | single_intersection/tidal] Done 28/50 (seed=1024) | Delay=39.87s | MaxWait=133.0s | Thru=2315.0/hr | CO2=414.3g/km | Overrides=2 (1.8s)
+[d3qn_shield | single_intersection/tidal] Done 29/50 (seed=1028) | Delay=39.33s | MaxWait=140.0s | Thru=2314.0/hr | CO2=410.4g/km | Overrides=5 (1.5s)
+[d3qn_shield | single_intersection/tidal] Done 30/50 (seed=1029) | Delay=36.70s | MaxWait=143.0s | Thru=2314.0/hr | CO2=394.0g/km | Overrides=3 (1.3s)
+[SAFETY][CRITICAL] (eval 30/50) CPU temp 96.0C >= crit 94.0C | CPU=96.0C | GPU=49.8C (VRAM 177/4096MiB) | RAM=62.6% (5.71GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval 30/50) Recovered after 5.0s cooldown | CPU=65.0C | GPU=49.4C (VRAM 177/4096MiB) | RAM=62.6% (5.72GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/tidal] Done 31/50 (seed=1034) | Delay=38.39s | MaxWait=136.0s | Thru=2319.0/hr | CO2=404.8g/km | Overrides=3 (1.3s)
+[d3qn_shield | single_intersection/tidal] Done 32/50 (seed=1033) | Delay=39.91s | MaxWait=143.0s | Thru=2318.0/hr | CO2=414.1g/km | Overrides=6 (1.8s)
+[d3qn_shield | single_intersection/tidal] Done 33/50 (seed=1032) | Delay=39.23s | MaxWait=141.0s | Thru=2315.0/hr | CO2=410.4g/km | Overrides=4 (1.6s)
+[d3qn_shield | single_intersection/tidal] Done 34/50 (seed=1031) | Delay=39.93s | MaxWait=137.0s | Thru=2319.0/hr | CO2=415.3g/km | Overrides=6 (1.3s)
+[d3qn_shield | single_intersection/tidal] Done 35/50 (seed=1035) | Delay=38.66s | MaxWait=129.0s | Thru=2320.0/hr | CO2=406.9g/km | Overrides=1 (1.6s)
+[d3qn_shield | single_intersection/tidal] Done 36/50 (seed=1030) | Delay=36.80s | MaxWait=138.0s | Thru=2312.0/hr | CO2=395.0g/km | Overrides=5 (1.6s)
+[SAFETY][CRITICAL] (eval 36/50) CPU temp 96.0C >= crit 94.0C | CPU=96.0C | GPU=49.5C (VRAM 177/4096MiB) | RAM=62.5% (5.72GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval 36/50) Recovered after 5.0s cooldown | CPU=70.0C | GPU=49.0C (VRAM 177/4096MiB) | RAM=62.5% (5.73GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/tidal] Done 37/50 (seed=1036) | Delay=39.30s | MaxWait=140.0s | Thru=2322.0/hr | CO2=409.9g/km | Overrides=3 (1.3s)
+[d3qn_shield | single_intersection/tidal] Done 38/50 (seed=1041) | Delay=37.18s | MaxWait=137.0s | Thru=2317.0/hr | CO2=397.4g/km | Overrides=5 (1.7s)
+[d3qn_shield | single_intersection/tidal] Done 39/50 (seed=1040) | Delay=37.34s | MaxWait=133.0s | Thru=2318.0/hr | CO2=399.0g/km | Overrides=2 (1.7s)
+[d3qn_shield | single_intersection/tidal] Done 40/50 (seed=1037) | Delay=39.31s | MaxWait=140.0s | Thru=2322.0/hr | CO2=410.2g/km | Overrides=7 (1.3s)
+[d3qn_shield | single_intersection/tidal] Done 41/50 (seed=1039) | Delay=37.96s | MaxWait=136.0s | Thru=2321.0/hr | CO2=401.9g/km | Overrides=7 (1.6s)
+[d3qn_shield | single_intersection/tidal] Done 42/50 (seed=1038) | Delay=40.91s | MaxWait=141.0s | Thru=2316.0/hr | CO2=421.1g/km | Overrides=9 (1.6s)
+[SAFETY][CRITICAL] (eval 42/50) CPU temp 98.0C >= crit 94.0C | CPU=98.0C | GPU=49.1C (VRAM 177/4096MiB) | RAM=62.5% (5.73GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval 42/50) Recovered after 5.0s cooldown | CPU=70.0C | GPU=48.9C (VRAM 177/4096MiB) | RAM=62.5% (5.73GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/tidal] Done 43/50 (seed=1043) | Delay=39.32s | MaxWait=136.0s | Thru=2320.0/hr | CO2=409.4g/km | Overrides=4 (1.3s)
+[d3qn_shield | single_intersection/tidal] Done 44/50 (seed=1047) | Delay=38.89s | MaxWait=136.0s | Thru=2315.0/hr | CO2=408.7g/km | Overrides=4 (1.5s)
+[d3qn_shield | single_intersection/tidal] Done 45/50 (seed=1044) | Delay=39.33s | MaxWait=135.0s | Thru=2319.0/hr | CO2=409.8g/km | Overrides=2 (1.4s)
+[d3qn_shield | single_intersection/tidal] Done 46/50 (seed=1046) | Delay=39.38s | MaxWait=141.0s | Thru=2315.0/hr | CO2=410.4g/km | Overrides=4 (1.8s)
+[d3qn_shield | single_intersection/tidal] Done 47/50 (seed=1045) | Delay=37.72s | MaxWait=140.0s | Thru=2315.0/hr | CO2=400.1g/km | Overrides=4 (1.8s)
+[d3qn_shield | single_intersection/tidal] Done 48/50 (seed=1042) | Delay=39.95s | MaxWait=130.0s | Thru=2320.0/hr | CO2=414.7g/km | Overrides=4 (1.3s)
+[SAFETY][CRITICAL] (eval 48/50) CPU temp 97.0C >= crit 94.0C | CPU=97.0C | GPU=49.0C (VRAM 177/4096MiB) | RAM=62.4% (5.74GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval 48/50) Recovered after 5.0s cooldown | CPU=63.0C | GPU=48.5C (VRAM 177/4096MiB) | RAM=62.5% (5.73GiB free) | Disk=13.41GiB free
+[d3qn_shield | single_intersection/tidal] Done 49/50 (seed=1048) | Delay=39.01s | MaxWait=132.0s | Thru=2319.0/hr | CO2=408.8g/km | Overrides=5 (1.1s)
+[d3qn_shield | single_intersection/tidal] Done 50/50 (seed=1049) | Delay=40.45s | MaxWait=136.0s | Thru=2319.0/hr | CO2=418.3g/km | Overrides=2 (1.1s)
+[SAFETY][CRITICAL] (eval 50/50) CPU temp 97.0C >= crit 94.0C | CPU=97.0C | GPU=48.6C (VRAM 177/4096MiB) | RAM=62.6% (5.71GiB free) | Disk=13.41GiB free
+[SAFETY][RESUMED] (eval 50/50) Recovered after 5.0s cooldown | CPU=63.0C | GPU=48.2C (VRAM 177/4096MiB) | RAM=62.4% (5.74GiB free) | Disk=13.41GiB free
+Saved per-seed evaluation rows to: /workspaces/AIML Project/outputs/logs/eval_50_seeds/single_intersection/tidal/d3qn_shield/slice_1000_1049/d3qn_shield_single_intersection_tidal_per_seed.csv
+Saved aggregate summary to: /workspaces/AIML Project/outputs/logs/eval_50_seeds/single_intersection/tidal/d3qn_shield/slice_1000_1049/d3qn_shield_single_intersection_tidal_summary.csv

@@ -1,0 +1,368 @@
+
+=== [2026-11-26T19:55:03Z] attempt 1: /opt/conda/bin/python3 -u -m scripts.train --config /workspaces/AIML Project/configs/default.json --model d3qn_base --network resco_4x4 --demand mixed --episodes 60 --num-seconds 3600 --seed 42 --checkpoint-every 5 --eval-every 5 --val-seed 999 --backend auto --workers auto --output-dir /workspaces/AIML Project/outputs/checkpoints/resco_4x4/mixed/d3qn_base --resume ===
+Training d3qn_base on resco_4x4/mixed | backend=libsumo | workers=6 (val_workers=3) | batch=256 | updates/step=16 | buffer=350000 | lr=0.0003 | device=CUDA (NVIDIA GeForce RTX 3050 Laptop GPU)
+[SAFETY] Monitor=ON (CPU 85/94C, GPU 80/88C, RAM 88%, VRAM cap 80%) | CPU=68.0C | GPU=48.7C (VRAM 177/4096MiB) | RAM=50.3% (7.59GiB free) | Disk=13.05GiB free
+[SAFETY][CRITICAL] (train ep=0/60 step=372) CPU temp 97.0C >= crit 94.0C | CPU=97.0C | GPU=52.5C (VRAM 233/4096MiB) | RAM=63.0% (5.65GiB free) | Disk=13.05GiB free
+[SAFETY] Emergency checkpoint saved before thermal/memory cooldown.
+[SAFETY][COOLDOWN] (train ep=0/60 step=372) Waiting (15s/300s) | CPU=78.0C | GPU=51.1C (VRAM 231/4096MiB) | RAM=62.2% (5.78GiB free) | Disk=13.05GiB free
+[SAFETY][RESUMED] (train ep=0/60 step=372) Recovered after 20.0s cooldown | CPU=52.0C | GPU=47.6C (VRAM 231/4096MiB) | RAM=62.1% (5.78GiB free) | Disk=13.05GiB free
+[SAFETY][COOLDOWN] (train ep=0/60 step=1338) CPU temp 89.0C >= warn 85.0C | CPU=89.0C | GPU=52.7C (VRAM 233/4096MiB) | RAM=62.1% (5.78GiB free) | Disk=13.05GiB free
+[SAFETY][RESUMED] (train ep=0/60 step=1338) Recovered after 15.0s cooldown | CPU=52.0C | GPU=51.2C (VRAM 231/4096MiB) | RAM=62.1% (5.79GiB free) | Disk=13.04GiB free
+[SAFETY][COOLDOWN] (train ep=0/60 step=2262) CPU temp 92.0C >= warn 85.0C | CPU=92.0C | GPU=53.4C (VRAM 233/4096MiB) | RAM=62.2% (5.77GiB free) | Disk=13.04GiB free
+[SAFETY][COOLDOWN] (train ep=0/60 step=2262) Waiting (15s/300s) | CPU=92.0C | GPU=51.9C (VRAM 231/4096MiB) | RAM=62.3% (5.75GiB free) | Disk=13.04GiB free
+[SAFETY][RESUMED] (train ep=0/60 step=2262) Recovered after 20.0s cooldown | CPU=53.0C | GPU=48.8C (VRAM 231/4096MiB) | RAM=62.7% (5.70GiB free) | Disk=13.04GiB free
+[SAFETY][CRITICAL] (train ep=0/60 step=3912) CPU temp 95.0C >= crit 94.0C | CPU=95.0C | GPU=54.6C (VRAM 233/4096MiB) | RAM=62.5% (5.73GiB free) | Disk=13.04GiB free
+[SAFETY] Emergency checkpoint saved before thermal/memory cooldown.
+[SAFETY][RESUMED] (train ep=0/60 step=3912) Recovered after 15.0s cooldown | CPU=54.0C | GPU=53.1C (VRAM 231/4096MiB) | RAM=62.4% (5.75GiB free) | Disk=13.04GiB free
+[Ep 001/060] d3qn_base (resco_4x4/mixed:tidal) | R=  -61.08 | Loss=0.0003 | Delay=445.44s | MaxWait=764.0s | Thru=1608.0/hr | Overrides=0 | (145.8s)
+[Ep 002/060] d3qn_base (resco_4x4/mixed:tidal) | R=  -15.16 | Loss=0.0003 | Delay=266.83s | MaxWait=492.0s | Thru=1031.0/hr | Overrides=0 | (145.8s)
+[Ep 003/060] d3qn_base (resco_4x4/mixed:tidal) | R=  -10.13 | Loss=0.0003 | Delay=255.82s | MaxWait=463.0s | Thru=804.0/hr | Overrides=0 | (145.8s)
+[Ep 004/060] d3qn_base (resco_4x4/mixed:balanced) | R=  -33.97 | Loss=0.0003 | Delay=336.56s | MaxWait=801.0s | Thru=1409.0/hr | Overrides=0 | (145.8s)
+[Ep 005/060] d3qn_base (resco_4x4/mixed:balanced) | R=  -34.00 | Loss=0.0003 | Delay=338.26s | MaxWait=702.0s | Thru=1491.0/hr | Overrides=0 | (145.8s)
+[Ep 006/060] d3qn_base (resco_4x4/mixed:hybrid_intermediate) | R=   -9.90 | Loss=0.0003 | Delay=275.11s | MaxWait=436.0s | Thru=716.0/hr | Overrides=0 | (145.8s)
+[HW Ep 006] CPU=67.0C | GPU=54.5C (VRAM 233/4096MiB) | RAM=62.2% (5.77GiB free) | Disk=13.04GiB free
+[Val Ep 006] d3qn_base (resco_4x4) | val_score=   -4.56 | bal=132.5s | asym=120.2s | tidal=134.0s | best=True
+[SAFETY][CRITICAL] (post-val ep=6/60) CPU temp 94.0C >= crit 94.0C | CPU=94.0C | GPU=54.3C (VRAM 231/4096MiB) | RAM=63.9% (5.52GiB free) | Disk=13.04GiB free
+[SAFETY] Emergency checkpoint saved before thermal/memory cooldown.
+[SAFETY][COOLDOWN] (post-val ep=6/60) Waiting (15s/300s) | CPU=94.0C | GPU=52.3C (VRAM 231/4096MiB) | RAM=62.7% (5.70GiB free) | Disk=13.04GiB free
+[SAFETY][RESUMED] (post-val ep=6/60) Recovered after 20.0s cooldown | CPU=55.0C | GPU=50.0C (VRAM 231/4096MiB) | RAM=62.4% (5.75GiB free) | Disk=13.04GiB free
+[SAFETY][COOLDOWN] (train ep=6/60 step=6006) CPU temp 93.0C >= warn 85.0C | CPU=93.0C | GPU=54.8C (VRAM 233/4096MiB) | RAM=62.5% (5.73GiB free) | Disk=13.04GiB free
+[SAFETY][RESUMED] (train ep=6/60 step=6006) Recovered after 15.0s cooldown | CPU=55.0C | GPU=53.0C (VRAM 231/4096MiB) | RAM=62.2% (5.78GiB free) | Disk=13.04GiB free
+[SAFETY][COOLDOWN] (train ep=6/60 step=6942) CPU temp 93.0C >= warn 85.0C | CPU=93.0C | GPU=54.7C (VRAM 233/4096MiB) | RAM=62.2% (5.77GiB free) | Disk=13.04GiB free
+[SAFETY][COOLDOWN] (train ep=6/60 step=6942) Waiting (15s/300s) | CPU=93.0C | GPU=53.2C (VRAM 231/4096MiB) | RAM=62.4% (5.74GiB free) | Disk=13.04GiB free
+[SAFETY][RESUMED] (train ep=6/60 step=6942) Recovered after 20.0s cooldown | CPU=54.0C | GPU=50.2C (VRAM 231/4096MiB) | RAM=62.6% (5.71GiB free) | Disk=13.04GiB free
+[SAFETY][COOLDOWN] (train ep=6/60 step=8622) CPU temp 92.0C >= warn 85.0C | CPU=92.0C | GPU=54.5C (VRAM 233/4096MiB) | RAM=62.6% (5.71GiB free) | Disk=13.04GiB free
+[SAFETY][COOLDOWN] (train ep=6/60 step=8622) Waiting (15s/300s) | CPU=92.0C | GPU=54.1C (VRAM 231/4096MiB) | RAM=62.5% (5.73GiB free) | Disk=13.04GiB free
+[SAFETY][RESUMED] (train ep=6/60 step=8622) Recovered after 20.0s cooldown | CPU=57.0C | GPU=50.2C (VRAM 231/4096MiB) | RAM=62.6% (5.71GiB free) | Disk=13.04GiB free
+[Ep 007/060] d3qn_base (resco_4x4/mixed:tidal) | R=   -4.09 | Loss=0.0001 | Delay=142.93s | MaxWait=311.0s | Thru=1363.0/hr | Overrides=0 | (129.7s)
+[Ep 008/060] d3qn_base (resco_4x4/mixed:balanced) | R=   -2.69 | Loss=0.0001 | Delay=141.40s | MaxWait=248.0s | Thru=891.0/hr | Overrides=0 | (129.7s)
+[Ep 009/060] d3qn_base (resco_4x4/mixed:balanced) | R=   -5.48 | Loss=0.0001 | Delay=153.88s | MaxWait=293.0s | Thru=1515.0/hr | Overrides=0 | (129.7s)
+[Ep 010/060] d3qn_base (resco_4x4/mixed:balanced) | R=   -3.96 | Loss=0.0001 | Delay=149.26s | MaxWait=279.0s | Thru=1274.0/hr | Overrides=0 | (129.7s)
+[Ep 011/060] d3qn_base (resco_4x4/mixed:asymmetric) | R=   -2.16 | Loss=0.0001 | Delay=133.94s | MaxWait=253.0s | Thru=808.0/hr | Overrides=0 | (129.7s)
+[Ep 012/060] d3qn_base (resco_4x4/mixed:hybrid_intermediate) | R=   -5.03 | Loss=0.0001 | Delay=145.83s | MaxWait=264.0s | Thru=1608.0/hr | Overrides=0 | (129.7s)
+[HW Ep 012] CPU=57.0C | GPU=52.0C (VRAM 233/4096MiB) | RAM=62.7% (5.69GiB free) | Disk=13.04GiB free
+[Val Ep 012] d3qn_base (resco_4x4) | val_score=   -2.05 | bal=104.3s | asym=101.1s | tidal=103.2s | best=True
+[SAFETY][COOLDOWN] (train ep=12/60 step=9876) CPU temp 93.0C >= warn 85.0C | CPU=93.0C | GPU=55.6C (VRAM 233/4096MiB) | RAM=63.1% (5.64GiB free) | Disk=13.04GiB free
+[SAFETY][RESUMED] (train ep=12/60 step=9876) Recovered after 15.0s cooldown | CPU=55.0C | GPU=53.9C (VRAM 231/4096MiB) | RAM=62.7% (5.70GiB free) | Disk=13.04GiB free
+[SAFETY][COOLDOWN] (train ep=12/60 step=10848) CPU temp 90.0C >= warn 85.0C | CPU=90.0C | GPU=55.5C (VRAM 233/4096MiB) | RAM=62.9% (5.66GiB free) | Disk=13.04GiB free
+[SAFETY][RESUMED] (train ep=12/60 step=10848) Recovered after 15.0s cooldown | CPU=54.0C | GPU=53.9C (VRAM 231/4096MiB) | RAM=62.9% (5.67GiB free) | Disk=13.04GiB free
+[SAFETY][COOLDOWN] (train ep=12/60 step=11838) CPU temp 90.0C >= warn 85.0C | CPU=90.0C | GPU=55.2C (VRAM 233/4096MiB) | RAM=63.0% (5.66GiB free) | Disk=13.04GiB free
+[SAFETY][RESUMED] (train ep=12/60 step=11838) Recovered after 15.0s cooldown | CPU=55.0C | GPU=53.5C (VRAM 231/4096MiB) | RAM=62.9% (5.67GiB free) | Disk=13.04GiB free
+[SAFETY][COOLDOWN] (train ep=12/60 step=12828) CPU temp 93.0C >= warn 85.0C | CPU=93.0C | GPU=55.1C (VRAM 233/4096MiB) | RAM=62.9% (5.67GiB free) | Disk=13.04GiB free
+[SAFETY][COOLDOWN] (train ep=12/60 step=12828) Waiting (15s/300s) | CPU=93.0C | GPU=52.8C (VRAM 231/4096MiB) | RAM=62.9% (5.67GiB free) | Disk=13.04GiB free
+[SAFETY][RESUMED] (train ep=12/60 step=12828) Recovered after 20.0s cooldown | CPU=56.0C | GPU=49.8C (VRAM 231/4096MiB) | RAM=63.5% (5.58GiB free) | Disk=13.04GiB free
+[Ep 013/060] d3qn_base (resco_4x4/mixed:tidal) | R=   -0.93 | Loss=0.0001 | Delay=90.22s | MaxWait=112.0s | Thru=982.0/hr | Overrides=0 | (137.7s)
+[Ep 014/060] d3qn_base (resco_4x4/mixed:hybrid_intermediate) | R=   -0.92 | Loss=0.0001 | Delay=90.10s | MaxWait=116.0s | Thru=996.0/hr | Overrides=0 | (137.7s)
+[Ep 015/060] d3qn_base (resco_4x4/mixed:tidal) | R=   -0.94 | Loss=0.0001 | Delay=92.46s | MaxWait=117.0s | Thru=923.0/hr | Overrides=0 | (137.7s)
+[Ep 016/060] d3qn_base (resco_4x4/mixed:asymmetric) | R=   -1.03 | Loss=0.0001 | Delay=93.89s | MaxWait=124.0s | Thru=1016.0/hr | Overrides=0 | (137.7s)
+[Ep 017/060] d3qn_base (resco_4x4/mixed:tidal) | R=   -1.71 | Loss=0.0001 | Delay=94.84s | MaxWait=134.0s | Thru=1617.0/hr | Overrides=0 | (137.7s)
+[Ep 018/060] d3qn_base (resco_4x4/mixed:balanced) | R=   -0.88 | Loss=0.0001 | Delay=91.61s | MaxWait=111.0s | Thru=858.0/hr | Overrides=0 | (137.7s)
+[HW Ep 018] CPU=65.0C | GPU=52.8C (VRAM 233/4096MiB) | RAM=63.5% (5.58GiB free) | Disk=13.04GiB free
+[Val Ep 018] d3qn_base (resco_4x4) | val_score=   -0.96 | bal=71.4s | asym=66.4s | tidal=71.6s | best=True
+[SAFETY][COOLDOWN] (train ep=18/60 step=14184) CPU temp 92.0C >= warn 85.0C | CPU=92.0C | GPU=55.0C (VRAM 233/4096MiB) | RAM=63.1% (5.63GiB free) | Disk=13.04GiB free
+[SAFETY][RESUMED] (train ep=18/60 step=14184) Recovered after 15.0s cooldown | CPU=56.0C | GPU=54.3C (VRAM 231/4096MiB) | RAM=63.1% (5.64GiB free) | Disk=13.04GiB free
+[SAFETY][COOLDOWN] (train ep=18/60 step=15156) CPU temp 88.0C >= warn 85.0C | CPU=88.0C | GPU=54.8C (VRAM 233/4096MiB) | RAM=63.1% (5.64GiB free) | Disk=13.03GiB free
+[SAFETY][RESUMED] (train ep=18/60 step=15156) Recovered after 15.0s cooldown | CPU=55.0C | GPU=53.6C (VRAM 231/4096MiB) | RAM=63.1% (5.63GiB free) | Disk=13.03GiB free
+[SAFETY][COOLDOWN] (train ep=18/60 step=16122) CPU temp 86.0C >= warn 85.0C | CPU=86.0C | GPU=55.5C (VRAM 233/4096MiB) | RAM=63.2% (5.61GiB free) | Disk=13.03GiB free
+[SAFETY][RESUMED] (train ep=18/60 step=16122) Recovered after 15.0s cooldown | CPU=66.0C | GPU=53.5C (VRAM 231/4096MiB) | RAM=63.3% (5.61GiB free) | Disk=13.03GiB free
+[SAFETY][COOLDOWN] (train ep=18/60 step=17088) CPU temp 89.0C >= warn 85.0C | CPU=89.0C | GPU=55.6C (VRAM 233/4096MiB) | RAM=63.1% (5.63GiB free) | Disk=13.03GiB free
+[SAFETY][RESUMED] (train ep=18/60 step=17088) Recovered after 15.0s cooldown | CPU=58.0C | GPU=54.4C (VRAM 231/4096MiB) | RAM=63.2% (5.62GiB free) | Disk=13.03GiB free
+[Ep 019/060] d3qn_base (resco_4x4/mixed:balanced) | R=   -0.98 | Loss=0.0000 | Delay=74.95s | MaxWait=83.0s | Thru=1739.0/hr | Overrides=0 | (133.6s)
+[Ep 020/060] d3qn_base (resco_4x4/mixed:tidal) | R=   -0.43 | Loss=0.0000 | Delay=76.07s | MaxWait=83.0s | Thru=720.0/hr | Overrides=0 | (133.6s)
+[Ep 021/060] d3qn_base (resco_4x4/mixed:asymmetric) | R=   -0.68 | Loss=0.0000 | Delay=72.54s | MaxWait=81.0s | Thru=1277.0/hr | Overrides=0 | (133.6s)
+[Ep 022/060] d3qn_base (resco_4x4/mixed:hybrid_intermediate) | R=   -1.15 | Loss=0.0000 | Delay=74.84s | MaxWait=79.0s | Thru=1986.0/hr | Overrides=0 | (133.6s)
+[Ep 023/060] d3qn_base (resco_4x4/mixed:hybrid_intermediate) | R=   -0.71 | Loss=0.0000 | Delay=74.69s | MaxWait=73.0s | Thru=1242.0/hr | Overrides=0 | (133.6s)
+[Ep 024/060] d3qn_base (resco_4x4/mixed:hybrid_intermediate) | R=   -0.60 | Loss=0.0000 | Delay=72.27s | MaxWait=86.0s | Thru=1116.0/hr | Overrides=0 | (133.6s)
+[HW Ep 024] CPU=74.0C | GPU=53.6C (VRAM 233/4096MiB) | RAM=63.5% (5.57GiB free) | Disk=13.03GiB free
+[Val Ep 024] d3qn_base (resco_4x4) | val_score=   -1.16 | bal=83.9s | asym=83.3s | tidal=84.0s | best=False
+[SAFETY][COOLDOWN] (train ep=24/60 step=17520) CPU temp 93.0C >= warn 85.0C | CPU=93.0C | GPU=55.3C (VRAM 233/4096MiB) | RAM=65.4% (5.29GiB free) | Disk=13.04GiB free
+[SAFETY][COOLDOWN] (train ep=24/60 step=17520) Waiting (15s/300s) | CPU=93.0C | GPU=53.7C (VRAM 231/4096MiB) | RAM=63.4% (5.59GiB free) | Disk=13.04GiB free
+[SAFETY][RESUMED] (train ep=24/60 step=17520) Recovered after 20.0s cooldown | CPU=56.0C | GPU=50.0C (VRAM 231/4096MiB) | RAM=63.3% (5.60GiB free) | Disk=13.03GiB free
+[SAFETY][COOLDOWN] (train ep=24/60 step=19248) CPU temp 92.0C >= warn 85.0C | CPU=92.0C | GPU=55.2C (VRAM 233/4096MiB) | RAM=63.2% (5.62GiB free) | Disk=13.03GiB free
+[SAFETY][COOLDOWN] (train ep=24/60 step=19248) Waiting (15s/300s) | CPU=92.0C | GPU=53.4C (VRAM 231/4096MiB) | RAM=63.2% (5.61GiB free) | Disk=13.03GiB free
+[SAFETY][RESUMED] (train ep=24/60 step=19248) Recovered after 20.0s cooldown | CPU=54.0C | GPU=50.1C (VRAM 231/4096MiB) | RAM=63.4% (5.59GiB free) | Disk=13.03GiB free
+[SAFETY][CRITICAL] (train ep=24/60 step=20466) CPU temp 98.0C >= crit 94.0C | CPU=98.0C | GPU=55.3C (VRAM 233/4096MiB) | RAM=63.6% (5.56GiB free) | Disk=13.03GiB free
+[SAFETY] Emergency checkpoint saved before thermal/memory cooldown.
+[SAFETY][RESUMED] (train ep=24/60 step=20466) Recovered after 10.0s cooldown | CPU=66.0C | GPU=54.5C (VRAM 230/4096MiB) | RAM=69.9% (4.60GiB free) | Disk=13.03GiB free
+[Ep 025/060] d3qn_base (resco_4x4/mixed:tidal) | R=   -0.96 | Loss=0.0000 | Delay=71.31s | MaxWait=100.0s | Thru=1874.0/hr | Overrides=0 | (122.5s)
+[Ep 026/060] d3qn_base (resco_4x4/mixed:hybrid_intermediate) | R=   -0.87 | Loss=0.0000 | Delay=72.70s | MaxWait=84.0s | Thru=1718.0/hr | Overrides=0 | (122.5s)
+[Ep 027/060] d3qn_base (resco_4x4/mixed:balanced) | R=   -0.74 | Loss=0.0000 | Delay=70.87s | MaxWait=79.0s | Thru=1493.0/hr | Overrides=0 | (122.5s)
+[Ep 028/060] d3qn_base (resco_4x4/mixed:tidal) | R=   -0.49 | Loss=0.0000 | Delay=74.01s | MaxWait=74.0s | Thru=894.0/hr | Overrides=0 | (122.5s)
+[Ep 029/060] d3qn_base (resco_4x4/mixed:asymmetric) | R=   -0.55 | Loss=0.0000 | Delay=73.86s | MaxWait=77.0s | Thru=1000.0/hr | Overrides=0 | (122.5s)
+[Ep 030/060] d3qn_base (resco_4x4/mixed:hybrid_intermediate) | R=   -0.45 | Loss=0.0000 | Delay=73.73s | MaxWait=85.0s | Thru=798.0/hr | Overrides=0 | (122.5s)
+[HW Ep 030] CPU=84.0C | GPU=55.0C (VRAM 232/4096MiB) | RAM=69.6% (4.64GiB free) | Disk=13.02GiB free
+[Val Ep 030] d3qn_base (resco_4x4) | val_score=   -2.39 | bal=95.4s | asym=96.0s | tidal=100.9s | best=False
+[SAFETY][COOLDOWN] (train ep=30/60 step=21810) CPU temp 87.0C >= warn 85.0C | CPU=87.0C | GPU=56.0C (VRAM 232/4096MiB) | RAM=68.3% (4.85GiB free) | Disk=13.02GiB free
+[SAFETY][COOLDOWN] (train ep=30/60 step=21810) Waiting (15s/300s) | CPU=87.0C | GPU=53.8C (VRAM 230/4096MiB) | RAM=68.1% (4.86GiB free) | Disk=13.02GiB free
+[SAFETY][RESUMED] (train ep=30/60 step=21810) Recovered after 20.0s cooldown | CPU=56.0C | GPU=49.9C (VRAM 230/4096MiB) | RAM=68.2% (4.85GiB free) | Disk=13.02GiB free
+[SAFETY][COOLDOWN] (train ep=30/60 step=23352) CPU temp 91.0C >= warn 85.0C | CPU=91.0C | GPU=55.3C (VRAM 232/4096MiB) | RAM=67.8% (4.91GiB free) | Disk=13.01GiB free
+[SAFETY][COOLDOWN] (train ep=30/60 step=23352) Waiting (15s/300s) | CPU=91.0C | GPU=51.8C (VRAM 230/4096MiB) | RAM=67.8% (4.92GiB free) | Disk=13.01GiB free
+[SAFETY][RESUMED] (train ep=30/60 step=23352) Recovered after 20.0s cooldown | CPU=52.0C | GPU=48.4C (VRAM 230/4096MiB) | RAM=67.8% (4.92GiB free) | Disk=13.01GiB free
+[SAFETY][COOLDOWN] (train ep=30/60 step=25206) CPU temp 91.0C >= warn 85.0C | CPU=91.0C | GPU=54.3C (VRAM 232/4096MiB) | RAM=67.8% (4.92GiB free) | Disk=13.01GiB free
+[SAFETY][COOLDOWN] (train ep=30/60 step=25206) Waiting (15s/300s) | CPU=91.0C | GPU=51.0C (VRAM 230/4096MiB) | RAM=67.8% (4.92GiB free) | Disk=13.01GiB free
+[SAFETY][RESUMED] (train ep=30/60 step=25206) Recovered after 20.0s cooldown | CPU=51.0C | GPU=47.6C (VRAM 230/4096MiB) | RAM=67.8% (4.92GiB free) | Disk=13.01GiB free
+[Ep 031/060] d3qn_base (resco_4x4/mixed:hybrid_intermediate) | R=   -0.28 | Loss=0.0000 | Delay=62.07s | MaxWait=67.0s | Thru=716.0/hr | Overrides=0 | (128.3s)
+[Ep 032/060] d3qn_base (resco_4x4/mixed:tidal) | R=   -0.29 | Loss=0.0000 | Delay=63.79s | MaxWait=64.0s | Thru=742.0/hr | Overrides=0 | (128.3s)
+[Ep 033/060] d3qn_base (resco_4x4/mixed:balanced) | R=   -0.66 | Loss=0.0000 | Delay=63.52s | MaxWait=77.0s | Thru=1644.0/hr | Overrides=0 | (128.3s)
+[Ep 034/060] d3qn_base (resco_4x4/mixed:hybrid_intermediate) | R=   -0.59 | Loss=0.0000 | Delay=64.11s | MaxWait=64.0s | Thru=1433.0/hr | Overrides=0 | (128.3s)
+[Ep 035/060] d3qn_base (resco_4x4/mixed:tidal) | R=   -0.58 | Loss=0.0000 | Delay=64.37s | MaxWait=92.0s | Thru=1438.0/hr | Overrides=0 | (128.3s)
+[Ep 036/060] d3qn_base (resco_4x4/mixed:tidal) | R=   -0.41 | Loss=0.0000 | Delay=62.49s | MaxWait=71.0s | Thru=1056.0/hr | Overrides=0 | (128.3s)
+[HW Ep 036] CPU=73.0C | GPU=51.6C (VRAM 232/4096MiB) | RAM=67.7% (4.93GiB free) | Disk=13.01GiB free
+[Val Ep 036] d3qn_base (resco_4x4) | val_score=   -0.38 | bal=52.3s | asym=49.7s | tidal=51.6s | best=True
+[SAFETY][COOLDOWN] (train ep=36/60 step=26712) CPU temp 93.0C >= warn 85.0C | CPU=93.0C | GPU=53.4C (VRAM 232/4096MiB) | RAM=68.3% (4.84GiB free) | Disk=13.01GiB free
+[SAFETY][RESUMED] (train ep=36/60 step=26712) Recovered after 15.0s cooldown | CPU=51.0C | GPU=50.7C (VRAM 230/4096MiB) | RAM=67.8% (4.91GiB free) | Disk=13.01GiB free
+[SAFETY][COOLDOWN] (train ep=36/60 step=27768) CPU temp 85.0C >= warn 85.0C | CPU=85.0C | GPU=52.3C (VRAM 232/4096MiB) | RAM=67.8% (4.91GiB free) | Disk=13.01GiB free
+[SAFETY][RESUMED] (train ep=36/60 step=27768) Recovered after 15.0s cooldown | CPU=50.0C | GPU=50.1C (VRAM 230/4096MiB) | RAM=67.8% (4.92GiB free) | Disk=13.01GiB free
+[SAFETY][COOLDOWN] (train ep=36/60 step=28842) CPU temp 85.0C >= warn 85.0C | CPU=85.0C | GPU=51.8C (VRAM 232/4096MiB) | RAM=67.9% (4.90GiB free) | Disk=13.01GiB free
+[SAFETY][RESUMED] (train ep=36/60 step=28842) Recovered after 15.0s cooldown | CPU=50.0C | GPU=50.2C (VRAM 230/4096MiB) | RAM=67.8% (4.92GiB free) | Disk=13.01GiB free
+[SAFETY][COOLDOWN] (train ep=36/60 step=29892) CPU temp 88.0C >= warn 85.0C | CPU=88.0C | GPU=51.8C (VRAM 232/4096MiB) | RAM=67.8% (4.91GiB free) | Disk=13.01GiB free
+[SAFETY][RESUMED] (train ep=36/60 step=29892) Recovered after 15.0s cooldown | CPU=51.0C | GPU=49.7C (VRAM 230/4096MiB) | RAM=68.0% (4.89GiB free) | Disk=13.01GiB free
+[Ep 037/060] d3qn_base (resco_4x4/mixed:balanced) | R=   -0.15 | Loss=0.0000 | Delay=41.81s | MaxWait=49.0s | Thru=1002.0/hr | Overrides=0 | (127.3s)
+[Ep 038/060] d3qn_base (resco_4x4/mixed:hybrid_intermediate) | R=   -0.14 | Loss=0.0000 | Delay=43.17s | MaxWait=44.0s | Thru=917.0/hr | Overrides=0 | (127.3s)
+[Ep 039/060] d3qn_base (resco_4x4/mixed:asymmetric) | R=   -0.26 | Loss=0.0000 | Delay=47.51s | MaxWait=57.0s | Thru=1382.0/hr | Overrides=0 | (127.3s)
+[Ep 040/060] d3qn_base (resco_4x4/mixed:hybrid_intermediate) | R=   -0.13 | Loss=0.0000 | Delay=43.34s | MaxWait=40.0s | Thru=849.0/hr | Overrides=0 | (127.3s)
+[Ep 041/060] d3qn_base (resco_4x4/mixed:tidal) | R=   -0.27 | Loss=0.0000 | Delay=45.87s | MaxWait=54.0s | Thru=1478.0/hr | Overrides=0 | (127.3s)
+[Ep 042/060] d3qn_base (resco_4x4/mixed:asymmetric) | R=   -0.36 | Loss=0.0000 | Delay=48.62s | MaxWait=54.0s | Thru=1776.0/hr | Overrides=0 | (127.3s)
+[HW Ep 042] CPU=70.0C | GPU=50.8C (VRAM 232/4096MiB) | RAM=67.9% (4.90GiB free) | Disk=13.01GiB free
+[Val Ep 042] d3qn_base (resco_4x4) | val_score=   -0.18 | bal=40.6s | asym=41.3s | tidal=42.1s | best=True
+[SAFETY][COOLDOWN] (train ep=42/60 step=30498) CPU temp 91.0C >= warn 85.0C | CPU=91.0C | GPU=52.1C (VRAM 232/4096MiB) | RAM=69.2% (4.70GiB free) | Disk=13.01GiB free
+[SAFETY][RESUMED] (train ep=42/60 step=30498) Recovered after 15.0s cooldown | CPU=50.0C | GPU=49.6C (VRAM 230/4096MiB) | RAM=68.3% (4.83GiB free) | Disk=13.01GiB free
+[SAFETY][COOLDOWN] (train ep=42/60 step=31566) CPU temp 90.0C >= warn 85.0C | CPU=90.0C | GPU=52.0C (VRAM 232/4096MiB) | RAM=68.2% (4.86GiB free) | Disk=13.01GiB free
+[SAFETY][COOLDOWN] (train ep=42/60 step=31566) Waiting (15s/300s) | CPU=90.0C | GPU=49.5C (VRAM 230/4096MiB) | RAM=68.0% (4.88GiB free) | Disk=13.01GiB free
+[SAFETY][RESUMED] (train ep=42/60 step=31566) Recovered after 20.0s cooldown | CPU=49.0C | GPU=46.4C (VRAM 230/4096MiB) | RAM=68.1% (4.87GiB free) | Disk=13.01GiB free
+[SAFETY][CRITICAL] (train ep=42/60 step=33138) CPU temp 96.0C >= crit 94.0C | CPU=96.0C | GPU=51.6C (VRAM 232/4096MiB) | RAM=68.0% (4.88GiB free) | Disk=13.01GiB free
+[SAFETY] Emergency checkpoint saved before thermal/memory cooldown.
+[SAFETY][COOLDOWN] (train ep=42/60 step=33138) Waiting (15s/300s) | CPU=76.0C | GPU=49.7C (VRAM 230/4096MiB) | RAM=68.1% (4.88GiB free) | Disk=13.01GiB free
+[SAFETY][RESUMED] (train ep=42/60 step=33138) Recovered after 20.0s cooldown | CPU=49.0C | GPU=46.3C (VRAM 230/4096MiB) | RAM=68.0% (4.88GiB free) | Disk=13.01GiB free
+[SAFETY][COOLDOWN] (train ep=42/60 step=34188) CPU temp 86.0C >= warn 85.0C | CPU=86.0C | GPU=52.1C (VRAM 232/4096MiB) | RAM=68.1% (4.87GiB free) | Disk=13.01GiB free
+[SAFETY][RESUMED] (train ep=42/60 step=34188) Recovered after 15.0s cooldown | CPU=50.0C | GPU=49.0C (VRAM 230/4096MiB) | RAM=68.1% (4.86GiB free) | Disk=13.01GiB free
+[Ep 043/060] d3qn_base (resco_4x4/mixed:hybrid_intermediate) | R=   -0.32 | Loss=0.0000 | Delay=47.34s | MaxWait=49.0s | Thru=1929.0/hr | Overrides=0 | (137.6s)
+[Ep 044/060] d3qn_base (resco_4x4/mixed:tidal) | R=   -0.17 | Loss=0.0000 | Delay=42.79s | MaxWait=54.0s | Thru=1347.0/hr | Overrides=0 | (137.6s)
+[Ep 045/060] d3qn_base (resco_4x4/mixed:hybrid_intermediate) | R=   -0.20 | Loss=0.0000 | Delay=43.85s | MaxWait=46.0s | Thru=1451.0/hr | Overrides=0 | (137.6s)
+[Ep 046/060] d3qn_base (resco_4x4/mixed:asymmetric) | R=   -0.18 | Loss=0.0000 | Delay=42.55s | MaxWait=50.0s | Thru=1396.0/hr | Overrides=0 | (137.6s)
+[Ep 047/060] d3qn_base (resco_4x4/mixed:hybrid_intermediate) | R=   -0.12 | Loss=0.0000 | Delay=41.38s | MaxWait=36.0s | Thru=1075.0/hr | Overrides=0 | (137.6s)
+[Ep 048/060] d3qn_base (resco_4x4/mixed:tidal) | R=   -0.18 | Loss=0.0000 | Delay=43.15s | MaxWait=48.0s | Thru=1329.0/hr | Overrides=0 | (137.6s)
+[HW Ep 048] CPU=67.0C | GPU=50.3C (VRAM 232/4096MiB) | RAM=68.1% (4.87GiB free) | Disk=13.01GiB free
+[Val Ep 048] d3qn_base (resco_4x4) | val_score=   -0.17 | bal=40.9s | asym=40.4s | tidal=41.9s | best=True
+[SAFETY][COOLDOWN] (train ep=48/60 step=34824) CPU temp 92.0C >= warn 85.0C | CPU=92.0C | GPU=51.8C (VRAM 232/4096MiB) | RAM=69.6% (4.65GiB free) | Disk=13.01GiB free
+[SAFETY][RESUMED] (train ep=48/60 step=34824) Recovered after 15.0s cooldown | CPU=50.0C | GPU=49.4C (VRAM 230/4096MiB) | RAM=68.3% (4.84GiB free) | Disk=13.01GiB free
+[SAFETY][COOLDOWN] (train ep=48/60 step=35916) CPU temp 89.0C >= warn 85.0C | CPU=89.0C | GPU=51.3C (VRAM 232/4096MiB) | RAM=68.2% (4.86GiB free) | Disk=13.01GiB free
+[SAFETY][RESUMED] (train ep=48/60 step=35916) Recovered after 15.0s cooldown | CPU=49.0C | GPU=49.2C (VRAM 230/4096MiB) | RAM=68.1% (4.87GiB free) | Disk=13.01GiB free
+[SAFETY][COOLDOWN] (train ep=48/60 step=36984) CPU temp 93.0C >= warn 85.0C | CPU=93.0C | GPU=51.5C (VRAM 232/4096MiB) | RAM=68.1% (4.87GiB free) | Disk=13.01GiB free
+[SAFETY][COOLDOWN] (train ep=48/60 step=36984) Waiting (15s/300s) | CPU=93.0C | GPU=49.2C (VRAM 230/4096MiB) | RAM=68.5% (4.81GiB free) | Disk=13.01GiB free
+[SAFETY][RESUMED] (train ep=48/60 step=36984) Recovered after 20.0s cooldown | CPU=51.0C | GPU=45.9C (VRAM 230/4096MiB) | RAM=68.4% (4.82GiB free) | Disk=13.01GiB free
+[SAFETY][COOLDOWN] (train ep=48/60 step=38856) CPU temp 90.0C >= warn 85.0C | CPU=90.0C | GPU=51.7C (VRAM 232/4096MiB) | RAM=68.5% (4.82GiB free) | Disk=13.01GiB free
+[SAFETY][COOLDOWN] (train ep=48/60 step=38856) Waiting (15s/300s) | CPU=90.0C | GPU=49.5C (VRAM 230/4096MiB) | RAM=68.4% (4.83GiB free) | Disk=13.01GiB free
+[SAFETY][RESUMED] (train ep=48/60 step=38856) Recovered after 20.0s cooldown | CPU=50.0C | GPU=46.2C (VRAM 230/4096MiB) | RAM=68.4% (4.83GiB free) | Disk=13.01GiB free
+[Ep 049/060] d3qn_base (resco_4x4/mixed:balanced) | R=   -0.30 | Loss=0.0000 | Delay=46.44s | MaxWait=43.0s | Thru=1924.0/hr | Overrides=0 | (136.8s)
+[Ep 050/060] d3qn_base (resco_4x4/mixed:hybrid_intermediate) | R=   -0.09 | Loss=0.0000 | Delay=38.55s | MaxWait=45.0s | Thru=924.0/hr | Overrides=0 | (136.8s)
+[Ep 051/060] d3qn_base (resco_4x4/mixed:hybrid_intermediate) | R=   -0.15 | Loss=0.0000 | Delay=42.78s | MaxWait=39.0s | Thru=1271.0/hr | Overrides=0 | (136.8s)
+[Ep 052/060] d3qn_base (resco_4x4/mixed:asymmetric) | R=   -0.21 | Loss=0.0000 | Delay=43.74s | MaxWait=52.0s | Thru=1562.0/hr | Overrides=0 | (136.8s)
+[Ep 053/060] d3qn_base (resco_4x4/mixed:balanced) | R=   -0.20 | Loss=0.0000 | Delay=43.03s | MaxWait=47.0s | Thru=1506.0/hr | Overrides=0 | (136.8s)
+[Ep 054/060] d3qn_base (resco_4x4/mixed:balanced) | R=   -0.09 | Loss=0.0000 | Delay=39.95s | MaxWait=46.0s | Thru=833.0/hr | Overrides=0 | (136.8s)
+[HW Ep 054] CPU=50.0C | GPU=48.6C (VRAM 232/4096MiB) | RAM=68.4% (4.83GiB free) | Disk=13.01GiB free
+[Val Ep 054] d3qn_base (resco_4x4) | val_score=   -0.19 | bal=44.7s | asym=44.2s | tidal=44.4s | best=False
+[SAFETY][COOLDOWN] (train ep=54/60 step=40218) CPU temp 91.0C >= warn 85.0C | CPU=91.0C | GPU=52.0C (VRAM 232/4096MiB) | RAM=68.1% (4.87GiB free) | Disk=13.01GiB free
+[SAFETY][RESUMED] (train ep=54/60 step=40218) Recovered after 15.0s cooldown | CPU=50.0C | GPU=49.7C (VRAM 230/4096MiB) | RAM=68.2% (4.86GiB free) | Disk=13.00GiB free
+[SAFETY][COOLDOWN] (train ep=54/60 step=41292) CPU temp 89.0C >= warn 85.0C | CPU=89.0C | GPU=51.6C (VRAM 232/4096MiB) | RAM=68.1% (4.87GiB free) | Disk=13.00GiB free
+[SAFETY][COOLDOWN] (train ep=54/60 step=41292) Waiting (15s/300s) | CPU=89.0C | GPU=49.3C (VRAM 230/4096MiB) | RAM=68.0% (4.88GiB free) | Disk=13.00GiB free
+[SAFETY][RESUMED] (train ep=54/60 step=41292) Recovered after 20.0s cooldown | CPU=50.0C | GPU=46.3C (VRAM 230/4096MiB) | RAM=68.0% (4.88GiB free) | Disk=13.00GiB free
+[SAFETY][COOLDOWN] (train ep=54/60 step=43164) CPU temp 91.0C >= warn 85.0C | CPU=91.0C | GPU=51.5C (VRAM 232/4096MiB) | RAM=68.0% (4.89GiB free) | Disk=13.00GiB free
+[SAFETY][RESUMED] (train ep=54/60 step=43164) Recovered after 15.0s cooldown | CPU=50.0C | GPU=49.4C (VRAM 230/4096MiB) | RAM=67.9% (4.90GiB free) | Disk=13.00GiB free
+[Ep 055/060] d3qn_base (resco_4x4/mixed:balanced) | R=   -0.09 | Loss=0.0000 | Delay=40.69s | MaxWait=41.0s | Thru=853.0/hr | Overrides=0 | (116.8s)
+[Ep 056/060] d3qn_base (resco_4x4/mixed:balanced) | R=   -0.20 | Loss=0.0000 | Delay=42.74s | MaxWait=41.0s | Thru=1499.0/hr | Overrides=0 | (116.8s)
+[Ep 057/060] d3qn_base (resco_4x4/mixed:balanced) | R=   -0.12 | Loss=0.0000 | Delay=40.35s | MaxWait=47.0s | Thru=1132.0/hr | Overrides=0 | (116.8s)
+[Ep 058/060] d3qn_base (resco_4x4/mixed:hybrid_intermediate) | R=   -0.26 | Loss=0.0000 | Delay=45.46s | MaxWait=47.0s | Thru=1825.0/hr | Overrides=0 | (116.8s)
+[Ep 059/060] d3qn_base (resco_4x4/mixed:balanced) | R=   -0.18 | Loss=0.0000 | Delay=43.61s | MaxWait=49.0s | Thru=1433.0/hr | Overrides=0 | (116.8s)
+[Ep 060/060] d3qn_base (resco_4x4/mixed:balanced) | R=   -0.15 | Loss=0.0000 | Delay=43.16s | MaxWait=37.0s | Thru=1176.0/hr | Overrides=0 | (116.8s)
+[HW Ep 060] CPU=50.0C | GPU=49.8C (VRAM 232/4096MiB) | RAM=67.9% (4.90GiB free) | Disk=13.00GiB free
+[Val Ep 060] d3qn_base (resco_4x4) | val_score=   -0.16 | bal=42.9s | asym=42.6s | tidal=42.6s | best=True
+
+=== [2026-11-26T20:18:48Z] attempt 1: /opt/conda/bin/python3 -u -m scripts.evaluate --config /workspaces/AIML Project/configs/default.json --model d3qn_base --network resco_4x4 --demand balanced --episodes 50 --seed-start 1000 --num-seconds 3600 --checkpoint /workspaces/AIML Project/outputs/checkpoints/resco_4x4/mixed/d3qn_base/d3qn_base_resco_4x4_mixed/best.pt --backend auto --workers auto --output-dir /workspaces/AIML Project/outputs/logs/eval_50_seeds/resco_4x4/balanced/d3qn_base/slice_1000_1049 --resume --save-telemetry ===
+Evaluating d3qn_base (resco_4x4/balanced) | backend=libsumo | workers=6 | pending_seeds=50/50
+[SAFETY] Monitor=ON | CPU=69.0C | GPU=50.3C (VRAM 103/4096MiB) | RAM=55.8% (6.74GiB free) | Disk=13.00GiB free
+[d3qn_base | resco_4x4/balanced] Done 01/50 (seed=1000) | Delay=42.83s | MaxWait=37.0s | Thru=1427.0/hr | CO2=229.6g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/balanced] Done 02/50 (seed=1005) | Delay=42.82s | MaxWait=41.0s | Thru=1426.0/hr | CO2=229.2g/km | Overrides=0 (7.5s)
+[d3qn_base | resco_4x4/balanced] Done 03/50 (seed=1004) | Delay=42.79s | MaxWait=35.0s | Thru=1427.0/hr | CO2=229.6g/km | Overrides=0 (7.5s)
+[d3qn_base | resco_4x4/balanced] Done 04/50 (seed=1002) | Delay=42.52s | MaxWait=50.0s | Thru=1428.0/hr | CO2=229.3g/km | Overrides=0 (6.1s)
+[d3qn_base | resco_4x4/balanced] Done 05/50 (seed=1001) | Delay=42.96s | MaxWait=49.0s | Thru=1428.0/hr | CO2=229.5g/km | Overrides=0 (6.1s)
+[d3qn_base | resco_4x4/balanced] Done 06/50 (seed=1003) | Delay=42.76s | MaxWait=35.0s | Thru=1426.0/hr | CO2=229.9g/km | Overrides=0 (6.1s)
+[SAFETY][CRITICAL] (eval 6/50) CPU temp 95.0C >= crit 94.0C | CPU=95.0C | GPU=48.2C (VRAM 103/4096MiB) | RAM=66.2% (5.17GiB free) | Disk=13.00GiB free
+[SAFETY][RESUMED] (eval 6/50) Recovered after 15.0s cooldown | CPU=51.0C | GPU=49.4C (VRAM 176/4096MiB) | RAM=66.3% (5.15GiB free) | Disk=13.00GiB free
+[d3qn_base | resco_4x4/balanced] Done 07/50 (seed=1008) | Delay=43.13s | MaxWait=45.0s | Thru=1425.0/hr | CO2=230.3g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/balanced] Done 08/50 (seed=1011) | Delay=42.90s | MaxWait=37.0s | Thru=1429.0/hr | CO2=229.6g/km | Overrides=0 (6.3s)
+[d3qn_base | resco_4x4/balanced] Done 09/50 (seed=1009) | Delay=43.23s | MaxWait=39.0s | Thru=1425.0/hr | CO2=230.1g/km | Overrides=0 (6.9s)
+[d3qn_base | resco_4x4/balanced] Done 10/50 (seed=1007) | Delay=42.92s | MaxWait=32.0s | Thru=1427.0/hr | CO2=229.7g/km | Overrides=0 (8.3s)
+[d3qn_base | resco_4x4/balanced] Done 11/50 (seed=1010) | Delay=42.89s | MaxWait=34.0s | Thru=1427.0/hr | CO2=229.6g/km | Overrides=0 (6.5s)
+[d3qn_base | resco_4x4/balanced] Done 12/50 (seed=1006) | Delay=42.89s | MaxWait=42.0s | Thru=1428.0/hr | CO2=230.0g/km | Overrides=0 (6.9s)
+[d3qn_base | resco_4x4/balanced] Done 13/50 (seed=1013) | Delay=42.76s | MaxWait=37.0s | Thru=1422.0/hr | CO2=229.2g/km | Overrides=0 (6.6s)
+[d3qn_base | resco_4x4/balanced] Done 14/50 (seed=1016) | Delay=43.04s | MaxWait=39.0s | Thru=1426.0/hr | CO2=229.9g/km | Overrides=0 (8.8s)
+[d3qn_base | resco_4x4/balanced] Done 15/50 (seed=1014) | Delay=43.07s | MaxWait=39.0s | Thru=1425.0/hr | CO2=229.9g/km | Overrides=0 (7.0s)
+[d3qn_base | resco_4x4/balanced] Done 16/50 (seed=1012) | Delay=41.75s | MaxWait=42.0s | Thru=1427.0/hr | CO2=228.2g/km | Overrides=0 (9.0s)
+[d3qn_base | resco_4x4/balanced] Done 17/50 (seed=1015) | Delay=42.82s | MaxWait=40.0s | Thru=1426.0/hr | CO2=229.7g/km | Overrides=0 (6.7s)
+[d3qn_base | resco_4x4/balanced] Done 18/50 (seed=1017) | Delay=43.43s | MaxWait=40.0s | Thru=1426.0/hr | CO2=230.6g/km | Overrides=0 (6.7s)
+[d3qn_base | resco_4x4/balanced] Done 19/50 (seed=1021) | Delay=42.32s | MaxWait=40.0s | Thru=1424.0/hr | CO2=229.0g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/balanced] Done 20/50 (seed=1019) | Delay=42.40s | MaxWait=32.0s | Thru=1428.0/hr | CO2=228.7g/km | Overrides=0 (6.1s)
+[d3qn_base | resco_4x4/balanced] Done 21/50 (seed=1020) | Delay=42.40s | MaxWait=44.0s | Thru=1428.0/hr | CO2=228.9g/km | Overrides=0 (6.1s)
+[d3qn_base | resco_4x4/balanced] Done 22/50 (seed=1018) | Delay=42.23s | MaxWait=45.0s | Thru=1425.0/hr | CO2=228.7g/km | Overrides=0 (8.2s)
+[d3qn_base | resco_4x4/balanced] Done 23/50 (seed=1022) | Delay=43.36s | MaxWait=37.0s | Thru=1424.0/hr | CO2=230.5g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/balanced] Done 24/50 (seed=1023) | Delay=42.74s | MaxWait=37.0s | Thru=1427.0/hr | CO2=229.7g/km | Overrides=0 (8.2s)
+[d3qn_base | resco_4x4/balanced] Done 25/50 (seed=1026) | Delay=42.93s | MaxWait=39.0s | Thru=1426.0/hr | CO2=229.8g/km | Overrides=0 (7.0s)
+[d3qn_base | resco_4x4/balanced] Done 26/50 (seed=1028) | Delay=43.23s | MaxWait=42.0s | Thru=1424.0/hr | CO2=230.2g/km | Overrides=0 (7.0s)
+[d3qn_base | resco_4x4/balanced] Done 27/50 (seed=1024) | Delay=43.01s | MaxWait=34.0s | Thru=1422.0/hr | CO2=229.8g/km | Overrides=0 (9.4s)
+[d3qn_base | resco_4x4/balanced] Done 28/50 (seed=1025) | Delay=42.35s | MaxWait=37.0s | Thru=1424.0/hr | CO2=229.2g/km | Overrides=0 (7.0s)
+[d3qn_base | resco_4x4/balanced] Done 29/50 (seed=1027) | Delay=43.08s | MaxWait=33.0s | Thru=1426.0/hr | CO2=229.8g/km | Overrides=0 (9.1s)
+[d3qn_base | resco_4x4/balanced] Done 30/50 (seed=1029) | Delay=43.05s | MaxWait=38.0s | Thru=1425.0/hr | CO2=229.9g/km | Overrides=0 (7.3s)
+[SAFETY][CRITICAL] (eval 30/50) CPU temp 95.0C >= crit 94.0C | CPU=95.0C | GPU=48.7C (VRAM 176/4096MiB) | RAM=66.4% (5.14GiB free) | Disk=13.00GiB free
+[SAFETY][RESUMED] (eval 30/50) Recovered after 10.0s cooldown | CPU=51.0C | GPU=46.8C (VRAM 176/4096MiB) | RAM=66.3% (5.14GiB free) | Disk=13.00GiB free
+[d3qn_base | resco_4x4/balanced] Done 31/50 (seed=1030) | Delay=42.39s | MaxWait=41.0s | Thru=1428.0/hr | CO2=229.2g/km | Overrides=0 (6.1s)
+[d3qn_base | resco_4x4/balanced] Done 32/50 (seed=1033) | Delay=43.67s | MaxWait=38.0s | Thru=1425.0/hr | CO2=231.4g/km | Overrides=0 (6.6s)
+[d3qn_base | resco_4x4/balanced] Done 33/50 (seed=1032) | Delay=42.65s | MaxWait=37.0s | Thru=1428.0/hr | CO2=229.5g/km | Overrides=0 (6.1s)
+[d3qn_base | resco_4x4/balanced] Done 34/50 (seed=1034) | Delay=43.11s | MaxWait=34.0s | Thru=1428.0/hr | CO2=229.8g/km | Overrides=0 (8.5s)
+[d3qn_base | resco_4x4/balanced] Done 35/50 (seed=1035) | Delay=42.97s | MaxWait=36.0s | Thru=1423.0/hr | CO2=230.0g/km | Overrides=0 (8.1s)
+[d3qn_base | resco_4x4/balanced] Done 36/50 (seed=1031) | Delay=42.71s | MaxWait=36.0s | Thru=1427.0/hr | CO2=229.4g/km | Overrides=0 (6.1s)
+[d3qn_base | resco_4x4/balanced] Done 37/50 (seed=1041) | Delay=42.59s | MaxWait=38.0s | Thru=1426.0/hr | CO2=229.2g/km | Overrides=0 (6.7s)
+[d3qn_base | resco_4x4/balanced] Done 38/50 (seed=1036) | Delay=41.95s | MaxWait=39.0s | Thru=1428.0/hr | CO2=228.3g/km | Overrides=0 (7.6s)
+[d3qn_base | resco_4x4/balanced] Done 39/50 (seed=1037) | Delay=42.80s | MaxWait=38.0s | Thru=1428.0/hr | CO2=229.9g/km | Overrides=0 (7.5s)
+[d3qn_base | resco_4x4/balanced] Done 40/50 (seed=1038) | Delay=42.64s | MaxWait=40.0s | Thru=1423.0/hr | CO2=229.2g/km | Overrides=0 (7.0s)
+[d3qn_base | resco_4x4/balanced] Done 41/50 (seed=1040) | Delay=43.46s | MaxWait=33.0s | Thru=1426.0/hr | CO2=230.8g/km | Overrides=0 (8.5s)
+[d3qn_base | resco_4x4/balanced] Done 42/50 (seed=1039) | Delay=43.24s | MaxWait=39.0s | Thru=1426.0/hr | CO2=230.0g/km | Overrides=0 (8.4s)
+[SAFETY][COOLDOWN] (eval 42/50) CPU temp 90.0C >= warn 85.0C | CPU=90.0C | GPU=47.8C (VRAM 176/4096MiB) | RAM=66.4% (5.14GiB free) | Disk=13.00GiB free
+[SAFETY][RESUMED] (eval 42/50) Recovered after 15.0s cooldown | CPU=68.0C | GPU=45.3C (VRAM 176/4096MiB) | RAM=66.5% (5.11GiB free) | Disk=13.00GiB free
+[d3qn_base | resco_4x4/balanced] Done 43/50 (seed=1046) | Delay=42.84s | MaxWait=43.0s | Thru=1425.0/hr | CO2=229.6g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/balanced] Done 44/50 (seed=1043) | Delay=42.83s | MaxWait=38.0s | Thru=1423.0/hr | CO2=229.6g/km | Overrides=0 (8.3s)
+[d3qn_base | resco_4x4/balanced] Done 45/50 (seed=1042) | Delay=42.31s | MaxWait=36.0s | Thru=1428.0/hr | CO2=228.6g/km | Overrides=0 (8.3s)
+[d3qn_base | resco_4x4/balanced] Done 46/50 (seed=1044) | Delay=43.48s | MaxWait=40.0s | Thru=1427.0/hr | CO2=230.7g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/balanced] Done 47/50 (seed=1047) | Delay=42.99s | MaxWait=40.0s | Thru=1424.0/hr | CO2=229.2g/km | Overrides=0 (6.1s)
+[d3qn_base | resco_4x4/balanced] Done 48/50 (seed=1045) | Delay=42.59s | MaxWait=54.0s | Thru=1424.0/hr | CO2=229.6g/km | Overrides=0 (6.1s)
+[d3qn_base | resco_4x4/balanced] Done 49/50 (seed=1048) | Delay=42.40s | MaxWait=35.0s | Thru=1424.0/hr | CO2=228.8g/km | Overrides=0 (4.6s)
+[d3qn_base | resco_4x4/balanced] Done 50/50 (seed=1049) | Delay=43.04s | MaxWait=33.0s | Thru=1426.0/hr | CO2=230.2g/km | Overrides=0 (4.6s)
+Saved per-seed evaluation rows to: /workspaces/AIML Project/outputs/logs/eval_50_seeds/resco_4x4/balanced/d3qn_base/slice_1000_1049/d3qn_base_resco_4x4_balanced_per_seed.csv
+Saved aggregate summary to: /workspaces/AIML Project/outputs/logs/eval_50_seeds/resco_4x4/balanced/d3qn_base/slice_1000_1049/d3qn_base_resco_4x4_balanced_summary.csv
+
+=== [2026-11-26T20:21:08Z] attempt 1: /opt/conda/bin/python3 -u -m scripts.evaluate --config /workspaces/AIML Project/configs/default.json --model d3qn_base --network resco_4x4 --demand asymmetric --episodes 50 --seed-start 1000 --num-seconds 3600 --checkpoint /workspaces/AIML Project/outputs/checkpoints/resco_4x4/mixed/d3qn_base/d3qn_base_resco_4x4_mixed/best.pt --backend auto --workers auto --output-dir /workspaces/AIML Project/outputs/logs/eval_50_seeds/resco_4x4/asymmetric/d3qn_base/slice_1000_1049 --resume --save-telemetry ===
+Evaluating d3qn_base (resco_4x4/asymmetric) | backend=libsumo | workers=6 | pending_seeds=50/50
+[SAFETY] Monitor=ON | CPU=66.0C | GPU=44.7C (VRAM 176/4096MiB) | RAM=53.8% (7.05GiB free) | Disk=13.00GiB free
+[d3qn_base | resco_4x4/asymmetric] Done 01/50 (seed=1001) | Delay=43.29s | MaxWait=52.0s | Thru=1471.0/hr | CO2=231.9g/km | Overrides=0 (6.2s)
+[d3qn_base | resco_4x4/asymmetric] Done 02/50 (seed=1003) | Delay=43.10s | MaxWait=38.0s | Thru=1465.0/hr | CO2=232.0g/km | Overrides=0 (8.1s)
+[d3qn_base | resco_4x4/asymmetric] Done 03/50 (seed=1002) | Delay=43.32s | MaxWait=37.0s | Thru=1468.0/hr | CO2=232.2g/km | Overrides=0 (6.5s)
+[d3qn_base | resco_4x4/asymmetric] Done 04/50 (seed=1004) | Delay=42.98s | MaxWait=39.0s | Thru=1469.0/hr | CO2=231.6g/km | Overrides=0 (6.1s)
+[d3qn_base | resco_4x4/asymmetric] Done 05/50 (seed=1005) | Delay=43.11s | MaxWait=39.0s | Thru=1469.0/hr | CO2=231.5g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/asymmetric] Done 06/50 (seed=1000) | Delay=42.54s | MaxWait=32.0s | Thru=1469.0/hr | CO2=230.7g/km | Overrides=0 (8.1s)
+[d3qn_base | resco_4x4/asymmetric] Done 07/50 (seed=1008) | Delay=42.40s | MaxWait=37.0s | Thru=1467.0/hr | CO2=230.8g/km | Overrides=0 (6.4s)
+[d3qn_base | resco_4x4/asymmetric] Done 08/50 (seed=1007) | Delay=43.32s | MaxWait=41.0s | Thru=1468.0/hr | CO2=232.1g/km | Overrides=0 (8.7s)
+[d3qn_base | resco_4x4/asymmetric] Done 09/50 (seed=1009) | Delay=43.36s | MaxWait=43.0s | Thru=1468.0/hr | CO2=232.3g/km | Overrides=0 (6.4s)
+[d3qn_base | resco_4x4/asymmetric] Done 10/50 (seed=1006) | Delay=43.09s | MaxWait=33.0s | Thru=1469.0/hr | CO2=231.6g/km | Overrides=0 (8.7s)
+[d3qn_base | resco_4x4/asymmetric] Done 11/50 (seed=1011) | Delay=42.97s | MaxWait=36.0s | Thru=1467.0/hr | CO2=231.2g/km | Overrides=0 (6.6s)
+[d3qn_base | resco_4x4/asymmetric] Done 12/50 (seed=1010) | Delay=43.02s | MaxWait=38.0s | Thru=1469.0/hr | CO2=232.0g/km | Overrides=0 (6.4s)
+[d3qn_base | resco_4x4/asymmetric] Done 13/50 (seed=1012) | Delay=42.65s | MaxWait=41.0s | Thru=1468.0/hr | CO2=231.2g/km | Overrides=0 (6.3s)
+[d3qn_base | resco_4x4/asymmetric] Done 14/50 (seed=1015) | Delay=43.45s | MaxWait=38.0s | Thru=1469.0/hr | CO2=232.6g/km | Overrides=0 (6.4s)
+[d3qn_base | resco_4x4/asymmetric] Done 15/50 (seed=1014) | Delay=42.89s | MaxWait=35.0s | Thru=1469.0/hr | CO2=231.4g/km | Overrides=0 (8.6s)
+[d3qn_base | resco_4x4/asymmetric] Done 16/50 (seed=1016) | Delay=43.18s | MaxWait=38.0s | Thru=1471.0/hr | CO2=232.0g/km | Overrides=0 (6.4s)
+[d3qn_base | resco_4x4/asymmetric] Done 17/50 (seed=1013) | Delay=42.25s | MaxWait=33.0s | Thru=1469.0/hr | CO2=230.5g/km | Overrides=0 (6.3s)
+[d3qn_base | resco_4x4/asymmetric] Done 18/50 (seed=1017) | Delay=42.92s | MaxWait=39.0s | Thru=1470.0/hr | CO2=231.2g/km | Overrides=0 (8.6s)
+[SAFETY][CRITICAL] (eval 18/50) CPU temp 95.0C >= crit 94.0C | CPU=95.0C | GPU=47.1C (VRAM 176/4096MiB) | RAM=66.4% (5.13GiB free) | Disk=13.00GiB free
+[SAFETY][RESUMED] (eval 18/50) Recovered after 15.0s cooldown | CPU=49.0C | GPU=48.6C (VRAM 249/4096MiB) | RAM=67.2% (5.01GiB free) | Disk=13.00GiB free
+[d3qn_base | resco_4x4/asymmetric] Done 19/50 (seed=1019) | Delay=42.57s | MaxWait=35.0s | Thru=1469.0/hr | CO2=231.0g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/asymmetric] Done 20/50 (seed=1018) | Delay=43.18s | MaxWait=34.0s | Thru=1468.0/hr | CO2=231.9g/km | Overrides=0 (8.3s)
+[d3qn_base | resco_4x4/asymmetric] Done 21/50 (seed=1021) | Delay=43.81s | MaxWait=33.0s | Thru=1468.0/hr | CO2=232.7g/km | Overrides=0 (6.1s)
+[d3qn_base | resco_4x4/asymmetric] Done 22/50 (seed=1022) | Delay=42.71s | MaxWait=38.0s | Thru=1470.0/hr | CO2=231.1g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/asymmetric] Done 23/50 (seed=1023) | Delay=42.76s | MaxWait=37.0s | Thru=1471.0/hr | CO2=231.4g/km | Overrides=0 (8.2s)
+[d3qn_base | resco_4x4/asymmetric] Done 24/50 (seed=1020) | Delay=42.96s | MaxWait=39.0s | Thru=1468.0/hr | CO2=231.7g/km | Overrides=0 (6.3s)
+[d3qn_base | resco_4x4/asymmetric] Done 25/50 (seed=1027) | Delay=43.25s | MaxWait=36.0s | Thru=1468.0/hr | CO2=231.9g/km | Overrides=0 (7.4s)
+[d3qn_base | resco_4x4/asymmetric] Done 26/50 (seed=1029) | Delay=42.89s | MaxWait=37.0s | Thru=1470.0/hr | CO2=231.1g/km | Overrides=0 (8.1s)
+[d3qn_base | resco_4x4/asymmetric] Done 27/50 (seed=1026) | Delay=42.94s | MaxWait=37.0s | Thru=1470.0/hr | CO2=231.6g/km | Overrides=0 (7.5s)
+[d3qn_base | resco_4x4/asymmetric] Done 28/50 (seed=1025) | Delay=43.20s | MaxWait=40.0s | Thru=1469.0/hr | CO2=232.2g/km | Overrides=0 (9.3s)
+[d3qn_base | resco_4x4/asymmetric] Done 29/50 (seed=1024) | Delay=43.68s | MaxWait=35.0s | Thru=1469.0/hr | CO2=232.4g/km | Overrides=0 (9.3s)
+[d3qn_base | resco_4x4/asymmetric] Done 30/50 (seed=1028) | Delay=43.20s | MaxWait=39.0s | Thru=1466.0/hr | CO2=231.8g/km | Overrides=0 (8.1s)
+[SAFETY][COOLDOWN] (eval 30/50) CPU temp 89.0C >= warn 85.0C | CPU=89.0C | GPU=47.1C (VRAM 249/4096MiB) | RAM=67.1% (5.03GiB free) | Disk=13.00GiB free
+[SAFETY][RESUMED] (eval 30/50) Recovered after 15.0s cooldown | CPU=49.0C | GPU=44.7C (VRAM 249/4096MiB) | RAM=67.0% (5.04GiB free) | Disk=13.00GiB free
+[d3qn_base | resco_4x4/asymmetric] Done 31/50 (seed=1032) | Delay=43.10s | MaxWait=41.0s | Thru=1467.0/hr | CO2=231.7g/km | Overrides=0 (6.1s)
+[d3qn_base | resco_4x4/asymmetric] Done 32/50 (seed=1033) | Delay=42.95s | MaxWait=36.0s | Thru=1468.0/hr | CO2=231.6g/km | Overrides=0 (7.1s)
+[d3qn_base | resco_4x4/asymmetric] Done 33/50 (seed=1034) | Delay=43.29s | MaxWait=36.0s | Thru=1470.0/hr | CO2=232.0g/km | Overrides=0 (6.1s)
+[d3qn_base | resco_4x4/asymmetric] Done 34/50 (seed=1030) | Delay=42.99s | MaxWait=34.0s | Thru=1471.0/hr | CO2=231.7g/km | Overrides=0 (8.4s)
+[d3qn_base | resco_4x4/asymmetric] Done 35/50 (seed=1035) | Delay=42.96s | MaxWait=35.0s | Thru=1470.0/hr | CO2=231.8g/km | Overrides=0 (7.6s)
+[d3qn_base | resco_4x4/asymmetric] Done 36/50 (seed=1031) | Delay=43.22s | MaxWait=32.0s | Thru=1466.0/hr | CO2=231.6g/km | Overrides=0 (6.1s)
+[d3qn_base | resco_4x4/asymmetric] Done 37/50 (seed=1038) | Delay=43.51s | MaxWait=40.0s | Thru=1470.0/hr | CO2=232.2g/km | Overrides=0 (7.2s)
+[d3qn_base | resco_4x4/asymmetric] Done 38/50 (seed=1041) | Delay=42.88s | MaxWait=30.0s | Thru=1471.0/hr | CO2=231.3g/km | Overrides=0 (7.2s)
+[d3qn_base | resco_4x4/asymmetric] Done 39/50 (seed=1037) | Delay=43.24s | MaxWait=35.0s | Thru=1468.0/hr | CO2=231.9g/km | Overrides=0 (7.2s)
+[d3qn_base | resco_4x4/asymmetric] Done 40/50 (seed=1040) | Delay=42.77s | MaxWait=38.0s | Thru=1469.0/hr | CO2=231.3g/km | Overrides=0 (7.2s)
+[d3qn_base | resco_4x4/asymmetric] Done 41/50 (seed=1036) | Delay=43.15s | MaxWait=41.0s | Thru=1469.0/hr | CO2=232.3g/km | Overrides=0 (9.4s)
+[d3qn_base | resco_4x4/asymmetric] Done 42/50 (seed=1039) | Delay=42.75s | MaxWait=36.0s | Thru=1470.0/hr | CO2=230.8g/km | Overrides=0 (9.5s)
+[SAFETY][COOLDOWN] (eval 42/50) CPU temp 88.0C >= warn 85.0C | CPU=88.0C | GPU=46.2C (VRAM 249/4096MiB) | RAM=67.1% (5.03GiB free) | Disk=13.00GiB free
+[SAFETY][RESUMED] (eval 42/50) Recovered after 15.0s cooldown | CPU=48.0C | GPU=44.0C (VRAM 249/4096MiB) | RAM=67.1% (5.02GiB free) | Disk=13.00GiB free
+[d3qn_base | resco_4x4/asymmetric] Done 43/50 (seed=1042) | Delay=43.49s | MaxWait=40.0s | Thru=1466.0/hr | CO2=232.1g/km | Overrides=0 (6.8s)
+[d3qn_base | resco_4x4/asymmetric] Done 44/50 (seed=1046) | Delay=43.42s | MaxWait=36.0s | Thru=1469.0/hr | CO2=232.2g/km | Overrides=0 (8.6s)
+[d3qn_base | resco_4x4/asymmetric] Done 45/50 (seed=1044) | Delay=43.30s | MaxWait=49.0s | Thru=1470.0/hr | CO2=232.1g/km | Overrides=0 (8.3s)
+[d3qn_base | resco_4x4/asymmetric] Done 46/50 (seed=1047) | Delay=43.72s | MaxWait=33.0s | Thru=1467.0/hr | CO2=232.3g/km | Overrides=0 (8.4s)
+[d3qn_base | resco_4x4/asymmetric] Done 47/50 (seed=1043) | Delay=42.75s | MaxWait=38.0s | Thru=1467.0/hr | CO2=230.9g/km | Overrides=0 (7.2s)
+[d3qn_base | resco_4x4/asymmetric] Done 48/50 (seed=1045) | Delay=42.92s | MaxWait=33.0s | Thru=1468.0/hr | CO2=231.5g/km | Overrides=0 (6.8s)
+[d3qn_base | resco_4x4/asymmetric] Done 49/50 (seed=1049) | Delay=42.90s | MaxWait=39.0s | Thru=1468.0/hr | CO2=231.4g/km | Overrides=0 (4.8s)
+[d3qn_base | resco_4x4/asymmetric] Done 50/50 (seed=1048) | Delay=43.10s | MaxWait=34.0s | Thru=1469.0/hr | CO2=231.4g/km | Overrides=0 (4.8s)
+[SAFETY][CRITICAL] (eval 50/50) CPU temp 96.0C >= crit 94.0C | CPU=96.0C | GPU=45.0C (VRAM 249/4096MiB) | RAM=67.0% (5.03GiB free) | Disk=13.00GiB free
+[SAFETY][COOLDOWN] (eval 50/50) Waiting (15s/300s) | CPU=85.0C | GPU=43.1C (VRAM 249/4096MiB) | RAM=67.0% (5.03GiB free) | Disk=13.00GiB free
+[SAFETY][RESUMED] (eval 50/50) Recovered after 20.0s cooldown | CPU=47.0C | GPU=42.4C (VRAM 249/4096MiB) | RAM=67.0% (5.03GiB free) | Disk=13.00GiB free
+Saved per-seed evaluation rows to: /workspaces/AIML Project/outputs/logs/eval_50_seeds/resco_4x4/asymmetric/d3qn_base/slice_1000_1049/d3qn_base_resco_4x4_asymmetric_per_seed.csv
+Saved aggregate summary to: /workspaces/AIML Project/outputs/logs/eval_50_seeds/resco_4x4/asymmetric/d3qn_base/slice_1000_1049/d3qn_base_resco_4x4_asymmetric_summary.csv
+
+=== [2026-11-26T20:23:34Z] attempt 1: /opt/conda/bin/python3 -u -m scripts.evaluate --config /workspaces/AIML Project/configs/default.json --model d3qn_base --network resco_4x4 --demand tidal --episodes 50 --seed-start 1000 --num-seconds 3600 --checkpoint /workspaces/AIML Project/outputs/checkpoints/resco_4x4/mixed/d3qn_base/d3qn_base_resco_4x4_mixed/best.pt --backend auto --workers auto --output-dir /workspaces/AIML Project/outputs/logs/eval_50_seeds/resco_4x4/tidal/d3qn_base/slice_1000_1049 --resume --save-telemetry ===
+Evaluating d3qn_base (resco_4x4/tidal) | backend=libsumo | workers=6 | pending_seeds=50/50
+[SAFETY] Monitor=ON | CPU=67.0C | GPU=42.6C (VRAM 176/4096MiB) | RAM=53.8% (7.05GiB free) | Disk=13.00GiB free
+[d3qn_base | resco_4x4/tidal] Done 01/50 (seed=1000) | Delay=42.20s | MaxWait=34.0s | Thru=1398.0/hr | CO2=228.1g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/tidal] Done 02/50 (seed=1001) | Delay=42.98s | MaxWait=40.0s | Thru=1397.0/hr | CO2=229.2g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/tidal] Done 03/50 (seed=1002) | Delay=42.86s | MaxWait=41.0s | Thru=1395.0/hr | CO2=229.8g/km | Overrides=0 (8.2s)
+[d3qn_base | resco_4x4/tidal] Done 04/50 (seed=1004) | Delay=41.90s | MaxWait=31.0s | Thru=1397.0/hr | CO2=227.7g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/tidal] Done 05/50 (seed=1005) | Delay=42.35s | MaxWait=37.0s | Thru=1393.0/hr | CO2=228.6g/km | Overrides=0 (7.6s)
+[d3qn_base | resco_4x4/tidal] Done 06/50 (seed=1003) | Delay=42.71s | MaxWait=35.0s | Thru=1399.0/hr | CO2=229.1g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/tidal] Done 07/50 (seed=1010) | Delay=42.87s | MaxWait=37.0s | Thru=1396.0/hr | CO2=229.3g/km | Overrides=0 (5.7s)
+[d3qn_base | resco_4x4/tidal] Done 08/50 (seed=1008) | Delay=42.99s | MaxWait=35.0s | Thru=1395.0/hr | CO2=229.5g/km | Overrides=0 (7.6s)
+[d3qn_base | resco_4x4/tidal] Done 09/50 (seed=1011) | Delay=42.64s | MaxWait=40.0s | Thru=1397.0/hr | CO2=228.6g/km | Overrides=0 (6.3s)
+[d3qn_base | resco_4x4/tidal] Done 10/50 (seed=1007) | Delay=42.46s | MaxWait=38.0s | Thru=1399.0/hr | CO2=228.6g/km | Overrides=0 (5.7s)
+[d3qn_base | resco_4x4/tidal] Done 11/50 (seed=1009) | Delay=42.63s | MaxWait=33.0s | Thru=1398.0/hr | CO2=228.7g/km | Overrides=0 (5.9s)
+[d3qn_base | resco_4x4/tidal] Done 12/50 (seed=1006) | Delay=42.87s | MaxWait=33.0s | Thru=1398.0/hr | CO2=229.1g/km | Overrides=0 (7.9s)
+[d3qn_base | resco_4x4/tidal] Done 13/50 (seed=1013) | Delay=42.83s | MaxWait=32.0s | Thru=1399.0/hr | CO2=229.2g/km | Overrides=0 (6.2s)
+[d3qn_base | resco_4x4/tidal] Done 14/50 (seed=1012) | Delay=42.61s | MaxWait=34.0s | Thru=1396.0/hr | CO2=228.6g/km | Overrides=0 (8.6s)
+[d3qn_base | resco_4x4/tidal] Done 15/50 (seed=1016) | Delay=42.68s | MaxWait=40.0s | Thru=1399.0/hr | CO2=228.6g/km | Overrides=0 (6.8s)
+[d3qn_base | resco_4x4/tidal] Done 16/50 (seed=1015) | Delay=42.80s | MaxWait=35.0s | Thru=1396.0/hr | CO2=229.4g/km | Overrides=0 (8.2s)
+[d3qn_base | resco_4x4/tidal] Done 17/50 (seed=1017) | Delay=42.66s | MaxWait=33.0s | Thru=1395.0/hr | CO2=228.9g/km | Overrides=0 (6.3s)
+[d3qn_base | resco_4x4/tidal] Done 18/50 (seed=1014) | Delay=42.73s | MaxWait=38.0s | Thru=1401.0/hr | CO2=229.2g/km | Overrides=0 (6.3s)
+[SAFETY][CRITICAL] (eval 18/50) CPU temp 95.0C >= crit 94.0C | CPU=95.0C | GPU=46.2C (VRAM 176/4096MiB) | RAM=66.4% (5.13GiB free) | Disk=13.00GiB free
+[SAFETY][RESUMED] (eval 18/50) Recovered after 15.0s cooldown | CPU=49.0C | GPU=48.1C (VRAM 249/4096MiB) | RAM=67.1% (5.03GiB free) | Disk=13.00GiB free
+[d3qn_base | resco_4x4/tidal] Done 19/50 (seed=1023) | Delay=42.17s | MaxWait=37.0s | Thru=1399.0/hr | CO2=228.4g/km | Overrides=0 (5.9s)
+[d3qn_base | resco_4x4/tidal] Done 20/50 (seed=1021) | Delay=42.40s | MaxWait=35.0s | Thru=1396.0/hr | CO2=228.2g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/tidal] Done 21/50 (seed=1019) | Delay=42.15s | MaxWait=37.0s | Thru=1396.0/hr | CO2=228.3g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/tidal] Done 22/50 (seed=1022) | Delay=42.53s | MaxWait=36.0s | Thru=1398.0/hr | CO2=228.7g/km | Overrides=0 (6.4s)
+[d3qn_base | resco_4x4/tidal] Done 23/50 (seed=1020) | Delay=41.84s | MaxWait=34.0s | Thru=1400.0/hr | CO2=227.8g/km | Overrides=0 (7.7s)
+[d3qn_base | resco_4x4/tidal] Done 24/50 (seed=1018) | Delay=42.64s | MaxWait=32.0s | Thru=1392.0/hr | CO2=229.0g/km | Overrides=0 (8.1s)
+[d3qn_base | resco_4x4/tidal] Done 25/50 (seed=1027) | Delay=42.56s | MaxWait=35.0s | Thru=1399.0/hr | CO2=228.9g/km | Overrides=0 (6.6s)
+[d3qn_base | resco_4x4/tidal] Done 26/50 (seed=1028) | Delay=42.88s | MaxWait=36.0s | Thru=1395.0/hr | CO2=229.4g/km | Overrides=0 (8.8s)
+[d3qn_base | resco_4x4/tidal] Done 27/50 (seed=1024) | Delay=42.26s | MaxWait=33.0s | Thru=1399.0/hr | CO2=228.4g/km | Overrides=0 (6.9s)
+[d3qn_base | resco_4x4/tidal] Done 28/50 (seed=1029) | Delay=42.65s | MaxWait=34.0s | Thru=1398.0/hr | CO2=228.7g/km | Overrides=0 (6.8s)
+[d3qn_base | resco_4x4/tidal] Done 29/50 (seed=1025) | Delay=42.62s | MaxWait=33.0s | Thru=1398.0/hr | CO2=228.9g/km | Overrides=0 (6.7s)
+[d3qn_base | resco_4x4/tidal] Done 30/50 (seed=1026) | Delay=42.86s | MaxWait=39.0s | Thru=1398.0/hr | CO2=229.5g/km | Overrides=0 (8.9s)
+[SAFETY][COOLDOWN] (eval 30/50) CPU temp 92.0C >= warn 85.0C | CPU=92.0C | GPU=47.3C (VRAM 249/4096MiB) | RAM=67.1% (5.03GiB free) | Disk=13.00GiB free
+[SAFETY][RESUMED] (eval 30/50) Recovered after 15.0s cooldown | CPU=49.0C | GPU=45.0C (VRAM 249/4096MiB) | RAM=67.1% (5.03GiB free) | Disk=13.00GiB free
+[d3qn_base | resco_4x4/tidal] Done 31/50 (seed=1032) | Delay=42.32s | MaxWait=39.0s | Thru=1398.0/hr | CO2=228.3g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/tidal] Done 32/50 (seed=1031) | Delay=42.28s | MaxWait=44.0s | Thru=1402.0/hr | CO2=228.3g/km | Overrides=0 (8.2s)
+[d3qn_base | resco_4x4/tidal] Done 33/50 (seed=1035) | Delay=42.98s | MaxWait=40.0s | Thru=1396.0/hr | CO2=229.3g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/tidal] Done 34/50 (seed=1030) | Delay=42.51s | MaxWait=39.0s | Thru=1401.0/hr | CO2=228.9g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/tidal] Done 35/50 (seed=1033) | Delay=42.81s | MaxWait=41.0s | Thru=1395.0/hr | CO2=229.4g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/tidal] Done 36/50 (seed=1034) | Delay=41.98s | MaxWait=35.0s | Thru=1400.0/hr | CO2=227.8g/km | Overrides=0 (8.2s)
+[d3qn_base | resco_4x4/tidal] Done 37/50 (seed=1041) | Delay=42.33s | MaxWait=33.0s | Thru=1398.0/hr | CO2=228.4g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/tidal] Done 38/50 (seed=1040) | Delay=42.56s | MaxWait=32.0s | Thru=1398.0/hr | CO2=228.9g/km | Overrides=0 (6.2s)
+[d3qn_base | resco_4x4/tidal] Done 39/50 (seed=1039) | Delay=42.13s | MaxWait=33.0s | Thru=1400.0/hr | CO2=228.2g/km | Overrides=0 (8.2s)
+[d3qn_base | resco_4x4/tidal] Done 40/50 (seed=1037) | Delay=42.87s | MaxWait=37.0s | Thru=1400.0/hr | CO2=229.7g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/tidal] Done 41/50 (seed=1038) | Delay=42.77s | MaxWait=37.0s | Thru=1396.0/hr | CO2=229.2g/km | Overrides=0 (6.0s)
+[d3qn_base | resco_4x4/tidal] Done 42/50 (seed=1036) | Delay=43.22s | MaxWait=34.0s | Thru=1394.0/hr | CO2=229.9g/km | Overrides=0 (8.4s)
+[SAFETY][COOLDOWN] (eval 42/50) CPU temp 92.0C >= warn 85.0C | CPU=92.0C | GPU=46.7C (VRAM 249/4096MiB) | RAM=67.1% (5.02GiB free) | Disk=13.00GiB free
+[SAFETY][RESUMED] (eval 42/50) Recovered after 15.0s cooldown | CPU=48.0C | GPU=44.5C (VRAM 249/4096MiB) | RAM=67.1% (5.03GiB free) | Disk=13.00GiB free
+[d3qn_base | resco_4x4/tidal] Done 43/50 (seed=1046) | Delay=42.86s | MaxWait=38.0s | Thru=1397.0/hr | CO2=229.1g/km | Overrides=0 (5.9s)
+[d3qn_base | resco_4x4/tidal] Done 44/50 (seed=1043) | Delay=42.30s | MaxWait=34.0s | Thru=1398.0/hr | CO2=228.3g/km | Overrides=0 (7.1s)
+[d3qn_base | resco_4x4/tidal] Done 45/50 (seed=1047) | Delay=42.34s | MaxWait=32.0s | Thru=1399.0/hr | CO2=228.8g/km | Overrides=0 (6.9s)
+[d3qn_base | resco_4x4/tidal] Done 46/50 (seed=1045) | Delay=43.02s | MaxWait=36.0s | Thru=1398.0/hr | CO2=229.7g/km | Overrides=0 (7.2s)
+[d3qn_base | resco_4x4/tidal] Done 47/50 (seed=1044) | Delay=42.42s | MaxWait=38.0s | Thru=1399.0/hr | CO2=228.5g/km | Overrides=0 (8.0s)
+[d3qn_base | resco_4x4/tidal] Done 48/50 (seed=1042) | Delay=42.56s | MaxWait=40.0s | Thru=1393.0/hr | CO2=228.7g/km | Overrides=0 (6.6s)
+[d3qn_base | resco_4x4/tidal] Done 49/50 (seed=1049) | Delay=42.78s | MaxWait=31.0s | Thru=1393.0/hr | CO2=229.4g/km | Overrides=0 (4.8s)
+[d3qn_base | resco_4x4/tidal] Done 50/50 (seed=1048) | Delay=42.88s | MaxWait=40.0s | Thru=1399.0/hr | CO2=229.0g/km | Overrides=0 (4.8s)
+Saved per-seed evaluation rows to: /workspaces/AIML Project/outputs/logs/eval_50_seeds/resco_4x4/tidal/d3qn_base/slice_1000_1049/d3qn_base_resco_4x4_tidal_per_seed.csv
+Saved aggregate summary to: /workspaces/AIML Project/outputs/logs/eval_50_seeds/resco_4x4/tidal/d3qn_base/slice_1000_1049/d3qn_base_resco_4x4_tidal_summary.csv

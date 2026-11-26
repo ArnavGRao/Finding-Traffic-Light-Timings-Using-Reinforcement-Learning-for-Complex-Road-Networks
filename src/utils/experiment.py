@@ -326,7 +326,8 @@ def build_controller_or_agent(
     resolved_hidden = int(hidden_dim if hidden_dim is not None else agent_cfg.get("hidden_dim", 256))
     resolved_lr = float(lr if lr is not None else agent_cfg.get("lr", 3e-4))
     resolved_gamma = float(gamma if gamma is not None else agent_cfg.get("gamma", 0.99))
-    resolved_tau = float(tau if tau is not None else agent_cfg.get("tau", 0.005))
+    resolved_tau = float(tau if tau is not None else agent_cfg.get("tau", 0.001))
+    resolved_per_alpha = float(agent_cfg.get("per_alpha", 0.4))
     resolved_batch = int(batch_size if batch_size is not None else agent_cfg.get("batch_size", 256))
     resolved_cap = int(buffer_capacity if buffer_capacity is not None else agent_cfg.get("buffer_capacity", 350_000))
     resolved_eps_start = float(eps_start if eps_start is not None else agent_cfg.get("eps_start", 1.0))
@@ -369,6 +370,7 @@ def build_controller_or_agent(
             lr=resolved_lr,
             gamma=resolved_gamma,
             tau=resolved_tau,
+            per_alpha=resolved_per_alpha,
             batch_size=resolved_batch,
             buffer_capacity=resolved_cap,
             dueling=model_cfg.dueling,

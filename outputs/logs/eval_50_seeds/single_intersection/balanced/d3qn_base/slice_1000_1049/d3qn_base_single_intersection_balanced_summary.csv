@@ -1,0 +1,8 @@
+metric,mean,std
+avg_vehicle_delay_s_per_veh,37.97541062830373,0.983962976324182
+max_lane_wait_s,131.0,11.754148203932091
+lane_wait_variance_s2,198.38921740278695,8.148517005962335
+max_queue_vehicles,37.88,2.84
+throughput_veh_per_hr,2365.68,2.6865591376331177
+total_co2_g_per_km,398.2510417552983,5.616479173525429
+oscillation_switches_per_hr,185.38,2.497118339206214

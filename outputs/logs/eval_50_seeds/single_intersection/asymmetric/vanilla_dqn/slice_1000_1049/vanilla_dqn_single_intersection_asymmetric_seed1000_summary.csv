@@ -1,0 +1,2 @@
+model_name,network,demand_regime,seed,avg_vehicle_delay_s_per_veh,max_lane_wait_s,lane_wait_variance_s2,max_queue_vehicles,throughput_veh_per_hr,total_co2_g_per_km,oscillation_switches_per_hr
+Vanilla DQN,single_intersection,asymmetric,1000,15.244392697469818,147.0,742.5622178819444,25.0,2283.0,413.07981753424866,178.0

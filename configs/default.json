@@ -20,14 +20,14 @@
     "mask_block": -1000000000.0
   },
   "reward": {
-    "w1_queue": 0.5,
+    "w1_queue": 1.0,
     "w2_delay": 0.3,
-    "w3_starvation": 0.3,
-    "w4_throughput": 0.15,
+    "w3_starvation": 0.15,
+    "w4_throughput": 0.0,
     "w5_spillback": 0.15,
     "w_thresh_s": 60.0,
     "alpha": 2.0,
-    "starvation_deadzone_ratio": 0.5,
+    "starvation_deadzone_ratio": 0.75,
     "starvation_ratio_cap": 3.0,
     "mean_scale_lanes": true,
     "t_max_per_step": 10.0
@@ -36,7 +36,8 @@
     "hidden_dim": 256,
     "lr": 0.0003,
     "gamma": 0.99,
-    "tau": 0.005,
+    "tau": 0.001,
+    "per_alpha": 0.4,
     "batch_size": 256,
     "batch_size_small_workers": 128,
     "buffer_capacity": 350000,

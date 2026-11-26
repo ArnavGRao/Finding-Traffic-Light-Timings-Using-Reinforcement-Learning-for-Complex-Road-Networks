@@ -3,9 +3,7 @@ __pycache__/
 *.pt
 *.pth
 *.onnx
-*.csv
 *.parquet
-outputs/*
 !outputs/.gitkeep
 .ipynb_checkpoints/
 .vscode/
