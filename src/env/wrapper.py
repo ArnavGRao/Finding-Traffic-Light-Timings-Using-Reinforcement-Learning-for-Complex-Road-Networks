@@ -88,6 +88,7 @@ class SafetyShieldedTrafficEnv(gym.Wrapper):
         self.current_phases: dict[str, int] = {tid: 0 for tid in self.ts_ids}
         self.elapsed_greens: dict[str, float] = {tid: 0.0 for tid in self.ts_ids}
         self._prev_lane_vehicles: dict[str, dict[str, set[str]]] = {}
+        self._lane_vehicle_waits: dict[str, dict[str, dict[str, float]]] = {}
         self._last_max_waits: dict[str, np.ndarray] = {
             tid: np.zeros(self.num_lanes, dtype=np.float32) for tid in self.ts_ids
         }
@@ -167,6 +168,7 @@ class SafetyShieldedTrafficEnv(gym.Wrapper):
         delays = np.zeros(self.num_lanes, dtype=np.float32)
         max_waits = np.zeros(self.num_lanes, dtype=np.float32)
 
+        tid_waits = self._lane_vehicle_waits.get(tid, {})
         for idx, lane_id in enumerate(lanes):
             if not lane_id:
                 continue
@@ -174,7 +176,11 @@ class SafetyShieldedTrafficEnv(gym.Wrapper):
             counts[idx] = float(len(veh_ids))
             queues[idx] = float(traci.lane.getLastStepHaltingNumber(lane_id))
             if veh_ids:
-                waits = [traci.vehicle.getWaitingTime(v) for v in veh_ids]
+                lane_wait_map = tid_waits.get(lane_id, {})
+                waits = [
+                    lane_wait_map.get(v, float(traci.vehicle.getWaitingTime(v)))
+                    for v in veh_ids
+                ]
                 max_waits[idx] = float(max(waits))
                 delays[idx] = float(np.mean(waits))
 
@@ -263,12 +269,25 @@ class SafetyShieldedTrafficEnv(gym.Wrapper):
                 self.substep_callback()
 
             for tid in self.ts_ids:
+                tid_waits = self._lane_vehicle_waits.setdefault(tid, {})
                 for lane_id in self._get_padded_lanes(tid):
                     if not lane_id:
                         continue
                     co2_by_ts[tid] += traci.lane.getCO2Emission(lane_id) * step_len
-                    for v in traci.lane.getLastStepVehicleIDs(lane_id):
-                        dist_by_ts[tid] += traci.vehicle.getSpeed(v) * step_len
+                    veh_ids = traci.lane.getLastStepVehicleIDs(lane_id)
+                    lane_wait_map = tid_waits.setdefault(lane_id, {})
+                    curr_set = set(veh_ids)
+                    for gone_v in list(lane_wait_map.keys()):
+                        if gone_v not in curr_set:
+                            del lane_wait_map[gone_v]
+                    for v in veh_ids:
+                        speed = float(traci.vehicle.getSpeed(v))
+                        dist_by_ts[tid] += speed * step_len
+                        prev_w = lane_wait_map.get(v, 0.0)
+                        if speed < 0.1:
+                            lane_wait_map[v] = prev_w + step_len
+                        elif v not in lane_wait_map:
+                            lane_wait_map[v] = 0.0
 
         return co2_by_ts, dist_by_ts
 
@@ -297,6 +316,14 @@ class SafetyShieldedTrafficEnv(gym.Wrapper):
             self._cache_phase_to_lanes(tid)
 
             self._prev_lane_vehicles[tid] = self._snapshot_lane_vehicles(tid)
+            self._lane_vehicle_waits[tid] = {
+                lane_id: {
+                    v: float(traci.vehicle.getWaitingTime(v))
+                    for v in traci.lane.getLastStepVehicleIDs(lane_id)
+                }
+                for lane_id in self._get_padded_lanes(tid)
+                if lane_id
+            }
             lanes, counts, queues, delays, max_waits, out_queues = self._collect_lane_metrics(tid)
             self._last_max_waits[tid] = max_waits
             obs = self._build_observation(counts, queues, max_waits, ts_id=tid, out_queues=out_queues)
@@ -442,8 +469,13 @@ class SafetyShieldedTrafficEnv(gym.Wrapper):
                 phase_to_lanes=self.phase_to_lanes[tid],
             )
 
+            norm_counts = np.clip(counts / max_cap, 0.0, 1.0)
             norm_queues = np.clip(queues / max_cap, 0.0, 1.0)
             norm_out_queues = np.clip(out_queues / max_cap, 0.0, 1.0)
+            active_lane_mask = np.array([bool(lid) for lid in lanes], dtype=bool)
+            active_out_lane_mask = np.array(
+                [bool(lid) for lid in self._get_padded_out_lanes(tid)], dtype=bool
+            )
             reward = float(
                 self.reward_calcs[tid].compute(
                     norm_queues,
@@ -451,6 +483,9 @@ class SafetyShieldedTrafficEnv(gym.Wrapper):
                     max_waits,
                     throughput,
                     norm_out_queues=norm_out_queues,
+                    norm_counts=norm_counts,
+                    active_lane_mask=active_lane_mask,
+                    active_out_lane_mask=active_out_lane_mask,
                 )
             )
 

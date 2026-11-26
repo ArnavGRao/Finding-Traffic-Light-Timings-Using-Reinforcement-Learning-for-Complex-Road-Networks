@@ -61,6 +61,11 @@ class TraCIMetricsLogger:
         self.max_queue = 0
         self.max_lane_wait_s = 0.0
         self._lane_mean_wait_samples: list[float] = []
+        self._lane_vehicle_wait: dict[str, dict[str, float]] = {
+            lane_id: {}
+            for lanes in self.incoming_lanes.values()
+            for lane_id in lanes
+        }
         self._last_time_loss: dict[str, float] = {}
         self._departure_time: dict[str, float] = {}
         self._arrived_delay_s = 0.0
@@ -76,6 +81,7 @@ class TraCIMetricsLogger:
         self.duration_s += dt
         simulation_time = float(traci.simulation.getTime())
 
+        veh_speeds: dict[str, float] = {}
         for vehicle_id in traci.vehicle.getIDList():
             try:
                 self._departure_time.setdefault(vehicle_id, float(traci.vehicle.getDeparture(vehicle_id)))
@@ -85,9 +91,9 @@ class TraCIMetricsLogger:
                 self.total_co2_mg += float(
                     traci.vehicle.getCO2Emission(vehicle_id)
                 ) * dt
-                self.total_distance_m += float(
-                    traci.vehicle.getSpeed(vehicle_id)
-                ) * dt
+                speed = float(traci.vehicle.getSpeed(vehicle_id))
+                veh_speeds[vehicle_id] = speed
+                self.total_distance_m += speed * dt
             except Exception:
                 # A vehicle can disappear between TraCI list and getter calls.
                 continue
@@ -106,12 +112,24 @@ class TraCIMetricsLogger:
             for lane_id in lanes:
                 vehicle_ids = traci.lane.getLastStepVehicleIDs(lane_id)
                 intersection_queue += int(traci.lane.getLastStepHaltingNumber(lane_id))
+                lane_wait_map = self._lane_vehicle_wait[lane_id]
+                curr_set = set(vehicle_ids)
+                for gone_v in list(lane_wait_map.keys()):
+                    if gone_v not in curr_set:
+                        del lane_wait_map[gone_v]
                 waits = []
                 for vehicle_id in vehicle_ids:
-                    try:
-                        waits.append(float(traci.vehicle.getWaitingTime(vehicle_id)))
-                    except Exception:
-                        continue
+                    speed = veh_speeds.get(vehicle_id)
+                    if speed is None:
+                        try:
+                            speed = float(traci.vehicle.getSpeed(vehicle_id))
+                        except Exception:
+                            continue
+                    prev_w = lane_wait_map.get(vehicle_id, 0.0)
+                    if speed < 0.1:
+                        prev_w += dt
+                    lane_wait_map[vehicle_id] = prev_w
+                    waits.append(prev_w)
                 if waits:
                     self.max_lane_wait_s = max(self.max_lane_wait_s, max(waits))
                     step_lane_means.append(fmean(waits))

@@ -20,13 +20,14 @@
     "mask_block": -1000000000.0
   },
   "reward": {
-    "w1_queue": 0.25,
-    "w2_delay": 0.25,
-    "w3_starvation": 0.35,
+    "w1_queue": 0.5,
+    "w2_delay": 0.3,
+    "w3_starvation": 0.3,
     "w4_throughput": 0.15,
     "w5_spillback": 0.15,
     "w_thresh_s": 60.0,
     "alpha": 2.0,
+    "starvation_deadzone_ratio": 0.5,
     "starvation_ratio_cap": 3.0,
     "mean_scale_lanes": true,
     "t_max_per_step": 10.0
