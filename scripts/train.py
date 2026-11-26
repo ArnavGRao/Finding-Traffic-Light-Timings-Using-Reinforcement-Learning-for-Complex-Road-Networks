@@ -47,7 +47,9 @@ from src.utils.safeguards import (
 MODEL_CHOICES: tuple[str, ...] = (
     "fixed_time",
     "max_pressure",
+    "max_pressure_shield",
     "vanilla_dqn",
+    "vanilla_dqn_shield",
     "d3qn_base",
     "d3qn_shield",
     "d3qn_starvation",
@@ -736,7 +738,9 @@ def main() -> None:
                 if model_cfg.kind == "d3qn":
                     actions_flat = controller.act_batch(obs_batch, mask_batch, epsilon=epsilon)
                 else:
-                    actions_flat = controller.act_batch(obs_batch, epsilon=epsilon, deterministic=False)
+                    actions_flat = controller.act_batch(
+                        obs_batch, mask_batch, epsilon=epsilon, deterministic=False
+                    )
 
                 worker_actions: dict[int, np.ndarray] = {}
                 for i, wid in enumerate(active_wids):
@@ -771,6 +775,7 @@ def main() -> None:
                                 float(w_rews[j]),
                                 w_next_obs[j],
                                 float(done),
+                                next_action_mask=w_next_masks[j],
                             )
 
                 step_losses: list[float] = []

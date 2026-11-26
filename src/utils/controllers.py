@@ -70,13 +70,29 @@ CONTROLLER_SPECS: dict[str, ControllerSpec] = {
         default_reward_mode="starvation",
         description="Adaptive upstream-minus-downstream queue pressure controller.",
     ),
+    "max_pressure_shield": ControllerSpec(
+        key="max_pressure_shield",
+        display_name="Max-Pressure + Shield",
+        requires_checkpoint=False,
+        default_use_shield=True,
+        default_reward_mode="starvation",
+        description="Adaptive Max-Pressure controller with action-mask safety shield.",
+    ),
     "vanilla_dqn": ControllerSpec(
         key="vanilla_dqn",
         display_name="Vanilla DQN",
         requires_checkpoint=True,
         default_use_shield=False,
         default_reward_mode="queue_diff",
-        description="Unshielded single-stream DQN baseline optimizing queue difference.",
+        description="Unshielded single-stream DQN baseline optimizing halting queues.",
+    ),
+    "vanilla_dqn_shield": ControllerSpec(
+        key="vanilla_dqn_shield",
+        display_name="Vanilla DQN + Shield",
+        requires_checkpoint=True,
+        default_use_shield=True,
+        default_reward_mode="queue_diff",
+        description="Single-stream DQN baseline with action-mask safety shield.",
     ),
     "d3qn_a": ControllerSpec(
         key="d3qn_a",
@@ -126,9 +142,15 @@ _CONTROLLER_ALIASES: dict[str, str] = {
     "fixedtime": "fixed_time",
     "max-pressure": "max_pressure",
     "maxpressure": "max_pressure",
+    "max-pressure-shield": "max_pressure_shield",
+    "maxpressure_shield": "max_pressure_shield",
+    "maxpressureshield": "max_pressure_shield",
     "dqn": "vanilla_dqn",
     "vanilla-dqn": "vanilla_dqn",
     "vanilladqn": "vanilla_dqn",
+    "vanilla-dqn-shield": "vanilla_dqn_shield",
+    "vanilladqn_shield": "vanilla_dqn_shield",
+    "vanilladqnshield": "vanilla_dqn_shield",
     "model_a": "d3qn_a",
     "model-a": "d3qn_a",
     "d3qn-a": "d3qn_a",
@@ -272,7 +294,11 @@ class VanillaDQNAdapter:
         self.agent.online_net.eval()
 
     def select_action(self, obs: np.ndarray, info: dict[str, Any], env: Any) -> int:
-        return int(self.agent.select_action(obs, deterministic=True))
+        return int(
+            self.agent.select_action(
+                obs, action_mask=info.get("action_mask"), deterministic=True
+            )
+        )
 
 
 class D3QNControllerAdapter:
@@ -491,8 +517,16 @@ def discover_checkpoints(
 def _checkpoint_matches_spec(path: Path, spec: ControllerSpec) -> bool:
     """Heuristically match a checkpoint path to a controller specification."""
     stem = path.as_posix().lower()
+    if spec.key == "vanilla_dqn_shield":
+        return (
+            "vanilla_dqn_shield" in stem
+            or "vanilla-dqn-shield" in stem
+            or (("vanilla" in stem or "vdqn" in stem) and "shield" in stem)
+        )
     if spec.key == "vanilla_dqn":
-        return "vanilla" in stem or "vdqn" in stem or ("dqn" in stem and "d3qn" not in stem)
+        return (
+            "vanilla" in stem or "vdqn" in stem or ("dqn" in stem and "d3qn" not in stem)
+        ) and "shield" not in stem
     if spec.ablation_tag:
         tag = spec.ablation_tag.lower()
         extra_by_tag = {
@@ -602,20 +636,26 @@ def build_controller(
         )
         return FixedTimeAdapter(num_actions=num_actions, green_duration_s=green_s)
 
-    if resolved_key == "max_pressure":
-        return MaxPressureAdapter(min_green_s=float(cfg["shield"]["min_green_s"]))
+    if resolved_key in ("max_pressure", "max_pressure_shield"):
+        adapter = MaxPressureAdapter(min_green_s=float(cfg["shield"]["min_green_s"]))
+        if resolved_key == "max_pressure_shield":
+            adapter.name = "MaxPressureShield"
+        return adapter
 
-    if resolved_key == "vanilla_dqn":
+    if resolved_key in ("vanilla_dqn", "vanilla_dqn_shield"):
         if checkpoint_path is None and not allow_untrained:
             raise ValueError(
-                "Vanilla DQN requires a --checkpoint .pt path (or allow_untrained=True)."
+                f"{spec.display_name} requires a --checkpoint .pt path (or allow_untrained=True)."
             )
-        return VanillaDQNAdapter(
+        adapter = VanillaDQNAdapter(
             num_actions=num_actions,
             checkpoint_path=checkpoint_path,
             state_dim=int(cfg["observation"]["state_dim"]),
             hidden_dim=int(cfg.get("agent", {}).get("hidden_dim", 256)),
         )
+        if resolved_key == "vanilla_dqn_shield":
+            adapter.name = "VanillaDQNShield"
+        return adapter
 
     if checkpoint_path is None:
         raise ValueError(f"{spec.display_name} requires a trained .pt checkpoint path.")

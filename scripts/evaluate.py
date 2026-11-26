@@ -44,7 +44,9 @@ from src.utils.safeguards import (
 MODEL_CHOICES: tuple[str, ...] = (
     "fixed_time",
     "max_pressure",
+    "max_pressure_shield",
     "vanilla_dqn",
+    "vanilla_dqn_shield",
     "d3qn_base",
     "d3qn_shield",
     "d3qn_starvation",

@@ -45,6 +45,7 @@ except ImportError:
 
 MODEL_VARIANTS: tuple[str, ...] = (
     "vanilla_dqn",
+    "vanilla_dqn_shield",
     "d3qn_base",
     "d3qn_shield",
     "d3qn_starvation",

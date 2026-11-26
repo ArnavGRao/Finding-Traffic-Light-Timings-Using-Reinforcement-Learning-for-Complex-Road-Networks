@@ -53,50 +53,74 @@ def main():
     finally:
         env.close()
 
-    # 2. Max-Pressure Baseline
-    env = make_env(cfg, use_shield=True, reward_mode="starvation")
-    try:
-        ctrl = MaxPressureController(min_green_s=cfg["shield"]["min_green_s"])
-        obs, info = env.reset(seed=42)
-        switches = 0
-        done = False
-        while not done:
-            action = ctrl.select_action(info, env)
-            obs, reward, terminated, truncated, info = env.step(action)
-            switches += int(info["phase_switched"])
-            done = terminated or truncated
-        print(f"MaxPressure: sim_time={info['sim_time']}s | switches={switches}")
-    finally:
-        env.close()
+    # 2. Max-Pressure Baseline (unshielded) & Max-Pressure + Shield
+    for use_shield, label in ((False, "MaxPressure"), (True, "MaxPressureShield")):
+        env = make_env(cfg, use_shield=use_shield, reward_mode="starvation")
+        try:
+            ctrl = MaxPressureController(min_green_s=cfg["shield"]["min_green_s"])
+            obs, info = env.reset(seed=42)
+            switches = 0
+            blocked = 0
+            done = False
+            while not done:
+                action = ctrl.select_action(info, env)
+                if use_shield:
+                    assert info["action_mask"][action] > -1e5, (
+                        f"MaxPressureShield proposed blocked action {action} under mask {info['action_mask']}"
+                    )
+                obs, reward, terminated, truncated, info = env.step(action)
+                switches += int(info["phase_switched"])
+                blocked += int(not info["mask_approved"])
+                done = terminated or truncated
+            assert not use_shield or blocked == 0, f"Expected 0 mask rejections for mask-aware MaxPressureShield, got {blocked}"
+            print(f"{label}: sim_time={info['sim_time']}s | switches={switches} | blocked={blocked}")
+        finally:
+            env.close()
 
-    # 3. Vanilla DQN Baseline (unshielded, queue-diff reward)
-    env = make_env(cfg, use_shield=False, reward_mode="queue_diff", num_seconds=500)
-    try:
-        agent = VanillaDQNAgent(
-            state_dim=int(cfg["observation"]["state_dim"]),
-            num_actions=env.action_space.n,
-            hidden_dim=int(cfg.get("agent", {}).get("hidden_dim", 256)),
-            batch_size=32,
-            eps_decay_steps=100,
-        )
-        obs, info = env.reset(seed=42)
-        losses = []
-        done = False
-        while not done:
-            action = agent.select_action(obs)
-            next_obs, reward, terminated, truncated, info = env.step(action)
-            done = terminated or truncated
-            agent.store_transition(obs, action, reward, next_obs, float(done))
-            loss = agent.train_step()
-            if loss is not None:
-                losses.append(loss)
-            obs = next_obs
-        print(
-            f"VanillaDQN: device={agent.device} | steps={agent.step_count} | "
-            f"updates={len(losses)} | last_loss={losses[-1]:.4f}"
-        )
-    finally:
-        env.close()
+    # 3. Vanilla DQN Baseline (unshielded) & Vanilla DQN + Shield (action-masked)
+    for use_shield, label in ((False, "VanillaDQN"), (True, "VanillaDQNShield")):
+        env = make_env(cfg, use_shield=use_shield, reward_mode="queue_diff", num_seconds=500)
+        try:
+            agent = VanillaDQNAgent(
+                state_dim=int(cfg["observation"]["state_dim"]),
+                num_actions=env.action_space.n,
+                hidden_dim=int(cfg.get("agent", {}).get("hidden_dim", 256)),
+                batch_size=32,
+                eps_decay_steps=100,
+            )
+            obs, info = env.reset(seed=42)
+            losses = []
+            blocked = 0
+            done = False
+            while not done:
+                action = agent.select_action(obs, action_mask=info["action_mask"])
+                if use_shield:
+                    assert info["action_mask"][action] > -1e5, (
+                        f"VanillaDQNShield proposed blocked action {action} under mask {info['action_mask']}"
+                    )
+                next_obs, reward, terminated, truncated, next_info = env.step(action)
+                blocked += int(not next_info["mask_approved"])
+                done = terminated or truncated
+                agent.store_transition(
+                    obs,
+                    action,
+                    reward,
+                    next_obs,
+                    float(done),
+                    next_action_mask=next_info["action_mask"],
+                )
+                loss = agent.train_step()
+                if loss is not None:
+                    losses.append(loss)
+                obs = next_obs
+                info = next_info
+            assert not use_shield or blocked == 0, f"Expected 0 mask rejections for VanillaDQNShield, got {blocked}"
+            print(
+                f"{label}: device={agent.device} | steps={agent.step_count} | "
+                f"updates={len(losses)} | last_loss={losses[-1]:.4f} | blocked={blocked}"
+            )
+        finally:
+            env.close()
 
 
 if __name__ == "__main__":

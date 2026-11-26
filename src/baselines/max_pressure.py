@@ -1,7 +1,10 @@
+import numpy as np
+
+
 class MaxPressureController:
     """Adaptive controller selecting the green phase with maximum upstream-minus-downstream pressure."""
 
-    def __init__(self, min_green_s: float = 10.0, use_halting: bool = True):
+    def __init__(self, min_green_s: float = 15.0, use_halting: bool = True):
         self.min_green_s = float(min_green_s)
         self.use_halting = use_halting
         self._phase_links_by_ts: dict[str, dict[int, list[tuple[str, str]]]] = {}
@@ -41,11 +44,20 @@ class MaxPressureController:
         if elapsed_green_s < self.min_green_s:
             return current_phase
 
+        candidate_phases = list(phase_links.keys())
+        action_mask = info.get("action_mask")
+        if action_mask is not None:
+            mask_arr = np.asarray(action_mask, dtype=np.float32)
+            allowed = [p for p in candidate_phases if p < len(mask_arr) and mask_arr[p] > -1e5]
+            if allowed:
+                candidate_phases = allowed
+
         traci = env.unwrapped.sumo
-        best_phase = current_phase
+        best_phase = current_phase if current_phase in candidate_phases else candidate_phases[0]
         best_pressure = -float("inf")
 
-        for phase_idx, pairs in phase_links.items():
+        for phase_idx in candidate_phases:
+            pairs = phase_links[phase_idx]
             pressure = 0.0
             for in_lane, out_lane in pairs:
                 pressure += self._lane_load(traci, in_lane) - self._lane_load(traci, out_lane)

@@ -23,24 +23,30 @@ class QNetwork(nn.Module):
 class ReplayBuffer:
     """Preallocated NumPy ring buffer for O(1) uniform mini-batch sampling."""
 
-    def __init__(self, capacity: int = 350_000, state_dim: int = 59):
+    def __init__(self, capacity: int = 350_000, state_dim: int = 59, num_actions: int = 4):
         self.capacity = max(1, int(capacity))
         self.state_dim = int(state_dim)
+        self.num_actions = int(num_actions)
         self.states = np.zeros((self.capacity, self.state_dim), dtype=np.float32)
         self.actions = np.zeros(self.capacity, dtype=np.int64)
         self.rewards = np.zeros(self.capacity, dtype=np.float32)
         self.next_states = np.zeros((self.capacity, self.state_dim), dtype=np.float32)
         self.dones = np.zeros(self.capacity, dtype=np.float32)
+        self.next_action_masks = np.zeros((self.capacity, self.num_actions), dtype=np.float32)
         self.write_idx = 0
         self.size = 0
 
-    def push(self, state, action, reward, next_state, done):
+    def push(self, state, action, reward, next_state, done, next_action_mask=None):
         idx = self.write_idx
         self.states[idx] = state
         self.actions[idx] = int(action)
         self.rewards[idx] = float(reward)
         self.next_states[idx] = next_state
         self.dones[idx] = float(done)
+        if next_action_mask is None:
+            self.next_action_masks[idx].fill(0.0)
+        else:
+            self.next_action_masks[idx] = np.asarray(next_action_mask, dtype=np.float32)
         self.write_idx = (idx + 1) % self.capacity
         self.size = min(self.size + 1, self.capacity)
 
@@ -52,6 +58,7 @@ class ReplayBuffer:
             self.rewards[indices],
             self.next_states[indices],
             self.dones[indices],
+            self.next_action_masks[indices],
         )
 
     def __len__(self) -> int:
@@ -59,7 +66,7 @@ class ReplayBuffer:
 
 
 class VanillaDQNAgent:
-    """Single-stream DQN baseline optimizing halting queues without action masking."""
+    """Single-stream DQN baseline optimizing halting queues with optional action-mask shielding."""
 
     def __init__(
         self,
@@ -99,20 +106,37 @@ class VanillaDQNAgent:
         self.target_net.eval()
 
         self.optimizer = torch.optim.Adam(self.online_net.parameters(), lr=lr)
-        self.replay = ReplayBuffer(capacity=buffer_capacity, state_dim=self.state_dim)
+        self.replay = ReplayBuffer(
+            capacity=buffer_capacity, state_dim=self.state_dim, num_actions=self.num_actions
+        )
 
     def current_epsilon(self) -> float:
         frac = min(1.0, self.step_count / max(1, self.eps_decay_steps))
         return self.eps_start + frac * (self.eps_end - self.eps_start)
 
-    def select_action(self, obs: np.ndarray, deterministic: bool = False) -> int:
-        eps = 0.0 if deterministic else self.current_epsilon()
-        self.step_count += 1
+    def select_action(
+        self,
+        obs: np.ndarray,
+        action_mask: np.ndarray | None = None,
+        deterministic: bool = False,
+        epsilon: float | None = None,
+    ) -> int:
+        eps = 0.0 if deterministic else (self.current_epsilon() if epsilon is None else float(epsilon))
+        if not deterministic:
+            self.step_count += 1
+        mask_arr = np.asarray(action_mask, dtype=np.float32) if action_mask is not None else None
         if random.random() < eps:
+            if mask_arr is not None:
+                valid = np.flatnonzero(mask_arr > -1e5)
+                if len(valid) > 0:
+                    return int(valid[random.randrange(len(valid))])
             return random.randrange(self.num_actions)
         with torch.no_grad():
             state_t = torch.as_tensor(obs, dtype=torch.float32, device=self.device).unsqueeze(0)
             q_values = self.online_net(state_t)
+            if mask_arr is not None:
+                mask_t = torch.as_tensor(mask_arr, dtype=torch.float32, device=self.device).unsqueeze(0)
+                q_values = q_values + mask_t
             return int(torch.argmax(q_values, dim=1).item())
 
     @torch.no_grad()
@@ -123,7 +147,7 @@ class VanillaDQNAgent:
         epsilon: float | None = None,
         deterministic: bool = False,
     ) -> np.ndarray:
-        """Select unmasked epsilon-greedy actions for a batch of states in one forward pass."""
+        """Select epsilon-greedy actions for a batch of states, honoring optional action masks."""
         if isinstance(states, torch.Tensor):
             states_t = states.to(device=self.device, dtype=torch.float32)
         else:
@@ -134,33 +158,59 @@ class VanillaDQNAgent:
         if batch_size == 0:
             return np.empty((0,), dtype=np.int64)
 
+        masks_np: np.ndarray | None = None
+        masks_t: torch.Tensor | None = None
+        if action_masks is not None:
+            if isinstance(action_masks, torch.Tensor):
+                masks_t = action_masks.to(device=self.device, dtype=torch.float32)
+                if masks_t.ndim == 1:
+                    masks_t = masks_t.unsqueeze(0)
+                masks_np = masks_t.detach().cpu().numpy()
+            else:
+                masks_np = np.asarray(action_masks, dtype=np.float32)
+                if masks_np.ndim == 1:
+                    masks_np = masks_np[None, :]
+                masks_t = torch.as_tensor(masks_np, dtype=torch.float32, device=self.device)
+
         eps = 0.0 if deterministic else (self.current_epsilon() if epsilon is None else float(epsilon))
         if not deterministic:
             self.step_count += batch_size
 
         try:
             q_values = self.online_net(states_t)
+            if masks_t is not None:
+                q_values = q_values + masks_t
             actions = torch.argmax(q_values, dim=-1).detach().cpu().numpy().astype(np.int64, copy=True)
         except torch.cuda.OutOfMemoryError:
             self.oom_recoveries += 1
             torch.cuda.empty_cache()
             q_values = self.online_net(states_t)
+            if masks_t is not None:
+                q_values = q_values + masks_t
             actions = torch.argmax(q_values, dim=-1).detach().cpu().numpy().astype(np.int64, copy=True)
         if eps > 0.0:
             explore_flags = np.random.rand(batch_size) < eps
-            n_exp = int(np.sum(explore_flags))
-            if n_exp > 0:
-                actions[explore_flags] = np.random.randint(0, self.num_actions, size=n_exp, dtype=np.int64)
+            if masks_np is None:
+                n_exp = int(np.sum(explore_flags))
+                if n_exp > 0:
+                    actions[explore_flags] = np.random.randint(0, self.num_actions, size=n_exp, dtype=np.int64)
+            else:
+                for idx in np.flatnonzero(explore_flags):
+                    valid = np.flatnonzero(masks_np[idx] > -1e5)
+                    if len(valid) > 0:
+                        actions[idx] = int(valid[np.random.randint(0, len(valid))])
+                    else:
+                        actions[idx] = int(np.random.randint(0, self.num_actions))
         return actions
 
-    def store_transition(self, state, action, reward, next_state, done) -> None:
-        self.replay.push(state, action, reward, next_state, done)
+    def store_transition(self, state, action, reward, next_state, done, next_action_mask=None) -> None:
+        self.replay.push(state, action, reward, next_state, done, next_action_mask=next_action_mask)
 
     def train_step(self) -> float | None:
         if len(self.replay) < self.batch_size:
             return None
 
-        states, actions, rewards, next_states, dones = self.replay.sample(self.batch_size)
+        states, actions, rewards, next_states, dones, next_masks = self.replay.sample(self.batch_size)
         for attempt in range(2):
             try:
                 states_t = torch.as_tensor(states, device=self.device)
@@ -168,10 +218,12 @@ class VanillaDQNAgent:
                 rewards_t = torch.as_tensor(rewards, device=self.device)
                 next_states_t = torch.as_tensor(next_states, device=self.device)
                 dones_t = torch.as_tensor(dones, device=self.device)
+                next_masks_t = torch.as_tensor(next_masks, device=self.device)
 
                 q_pred = self.online_net(states_t).gather(1, actions_t).squeeze(1)
                 with torch.no_grad():
-                    max_next_q = self.target_net(next_states_t).max(dim=1).values
+                    masked_next_q = self.target_net(next_states_t) + next_masks_t
+                    max_next_q = masked_next_q.max(dim=1).values
                     q_target = rewards_t + self.gamma * (1.0 - dones_t) * max_next_q
 
                 loss = F.smooth_l1_loss(q_pred, q_target)

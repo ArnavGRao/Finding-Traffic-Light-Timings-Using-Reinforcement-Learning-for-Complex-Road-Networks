@@ -11,11 +11,12 @@ from src.agents import D3QNAgent
 from src.env.wrapper import SafetyShieldedTrafficEnv
 
 MODEL_VARIANTS = {
-    "vanilla_dqn": {"dueling": False, "double_dqn": False, "shield": False, "starvation": False},
-    "model_a":     {"dueling": True,  "double_dqn": True,  "shield": False, "starvation": False},
-    "model_b":     {"dueling": True,  "double_dqn": True,  "shield": True,  "starvation": False},
-    "model_c":     {"dueling": True,  "double_dqn": True,  "shield": False, "starvation": True},
-    "model_d":     {"dueling": True,  "double_dqn": True,  "shield": True,  "starvation": True},
+    "vanilla_dqn":        {"dueling": False, "double_dqn": False, "shield": False, "starvation": False},
+    "vanilla_dqn_shield": {"dueling": False, "double_dqn": False, "shield": True,  "starvation": False},
+    "model_a":            {"dueling": True,  "double_dqn": True,  "shield": False, "starvation": False},
+    "model_b":            {"dueling": True,  "double_dqn": True,  "shield": True,  "starvation": False},
+    "model_c":            {"dueling": True,  "double_dqn": True,  "shield": False, "starvation": True},
+    "model_d":            {"dueling": True,  "double_dqn": True,  "shield": True,  "starvation": True},
 }
 
 

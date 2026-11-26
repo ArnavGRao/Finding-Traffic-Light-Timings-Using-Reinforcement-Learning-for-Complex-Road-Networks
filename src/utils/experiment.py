@@ -108,11 +108,27 @@ MODEL_CONFIGS: dict[str, ModelConfig] = {
         reward_mode="starvation",
         requires_checkpoint=False,
     ),
+    "max_pressure_shield": ModelConfig(
+        key="max_pressure_shield",
+        display_name="Max-Pressure + Shield",
+        kind="max_pressure",
+        use_shield=True,
+        reward_mode="starvation",
+        requires_checkpoint=False,
+    ),
     "vanilla_dqn": ModelConfig(
         key="vanilla_dqn",
         display_name="Vanilla DQN",
         kind="vanilla_dqn",
         use_shield=False,
+        reward_mode="queue_diff",
+        requires_checkpoint=True,
+    ),
+    "vanilla_dqn_shield": ModelConfig(
+        key="vanilla_dqn_shield",
+        display_name="Vanilla DQN + Shield",
+        kind="vanilla_dqn",
+        use_shield=True,
         reward_mode="queue_diff",
         requires_checkpoint=True,
     ),
@@ -582,15 +598,20 @@ def run_episode(
 
         if use_batched_act:
             obs_batch = np.stack([obs_map[tid] for tid in env.ts_ids], axis=0)
+            mask_batch = np.stack([info_map[tid]["action_mask"] for tid in env.ts_ids], axis=0)
             if model_cfg.kind == "d3qn":
-                mask_batch = np.stack([info_map[tid]["action_mask"] for tid in env.ts_ids], axis=0)
                 actions_arr = controller.act_batch(
                     obs_batch,
                     mask_batch,
                     epsilon=epsilon if train else 0.0,
                 )
             else:
-                actions_arr = controller.act_batch(obs_batch, deterministic=not train)
+                actions_arr = controller.act_batch(
+                    obs_batch,
+                    mask_batch,
+                    epsilon=epsilon if train else 0.0,
+                    deterministic=not train,
+                )
             action_map = {tid: int(actions_arr[i]) for i, tid in enumerate(env.ts_ids)}
         else:
             action_map = {}
@@ -602,7 +623,14 @@ def run_episode(
                 elif model_cfg.kind == "max_pressure":
                     action = int(controller.select_action(info, env))
                 elif model_cfg.kind == "vanilla_dqn":
-                    action = int(controller.select_action(obs, deterministic=not train))
+                    action = int(
+                        controller.select_action(
+                            obs,
+                            action_mask=info["action_mask"],
+                            deterministic=not train,
+                            epsilon=epsilon if train else None,
+                        )
+                    )
                 elif model_cfg.kind == "d3qn":
                     action = int(controller.act(obs, info["action_mask"], epsilon=epsilon if train else 0.0))
                 else:
@@ -638,6 +666,7 @@ def run_episode(
                         reward_map[tid],
                         next_obs_map[tid],
                         float(done),
+                        next_action_mask=next_info_map[tid]["action_mask"],
                     )
                 elif model_cfg.kind == "d3qn":
                     controller.store_transition(
