@@ -41,11 +41,11 @@ class SafetyShieldedTrafficEnv(gym.Wrapper):
         self.substep_callback = substep_callback
         self.delta_time_s = float(cfg["shield"]["delta_time_s"])  # 5.0
         self.norm_cfg = cfg["observation"]
-        self.state_dim = int(self.norm_cfg["state_dim"])          # 33 (v1) or 59 (v2)
-        self.num_lanes = get_config_num_lanes(cfg)                # 8 (v1) or 12 (v2)
+        self.state_dim = int(self.norm_cfg["state_dim"])          # 59
+        self.num_lanes = get_config_num_lanes(cfg)                # 12
         self.max_phases = int(self.norm_cfg["max_phases"])        # 8
-        self.include_downstream = bool(self.norm_cfg.get("include_downstream", False))
-        self.include_spatial_coords = bool(self.norm_cfg.get("include_spatial_coords", False))
+        self.include_downstream = bool(self.norm_cfg.get("include_downstream", True))
+        self.include_spatial_coords = bool(self.norm_cfg.get("include_spatial_coords", True))
 
         self.ts_ids = list(self.unwrapped.ts_ids)
         if multi_agent is None:
@@ -212,20 +212,19 @@ class SafetyShieldedTrafficEnv(gym.Wrapper):
             dtype=np.float32,
         )
 
-        # v2 layout: [counts(12), queues(12), waits(12), out_queues(12), phase(8), elapsed(1), coords(2)] = 59
-        if self.include_downstream or self.include_spatial_coords:
-            parts = [norm_counts, norm_queues, norm_waits]
-            if self.include_downstream:
-                oq = out_queues if out_queues is not None else np.zeros(self.num_lanes, dtype=np.float32)
-                parts.append(np.clip(oq / max_cap, 0.0, 1.0))
-            parts.extend([phase_one_hot, norm_elapsed])
-            if self.include_spatial_coords:
-                parts.append(self.spatial_coords[tid])
-            return np.concatenate(parts).astype(np.float32)
-
-        # v1 layout: [counts(8), queues(8), phase(8), elapsed(1), waits(8)] = 33
+        # Unified layout: [counts(12), queues(12), waits(12), out_queues(12), phase(8), elapsed(1), coords(2)] = 59
+        oq = out_queues if out_queues is not None else np.zeros(self.num_lanes, dtype=np.float32)
+        norm_out_queues = np.clip(oq / max_cap, 0.0, 1.0)
         return np.concatenate(
-            [norm_counts, norm_queues, phase_one_hot, norm_elapsed, norm_waits]
+            [
+                norm_counts,
+                norm_queues,
+                norm_waits,
+                norm_out_queues,
+                phase_one_hot,
+                norm_elapsed,
+                self.spatial_coords[tid],
+            ]
         ).astype(np.float32)
 
     def _snapshot_lane_vehicles(self, ts_id: str | None = None) -> dict[str, set[str]]:

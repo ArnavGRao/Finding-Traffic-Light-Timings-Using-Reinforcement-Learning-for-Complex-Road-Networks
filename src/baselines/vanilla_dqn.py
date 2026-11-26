@@ -1,5 +1,4 @@
 import random
-from collections import deque
 import numpy as np
 import torch
 import torch.nn as nn
@@ -7,7 +6,7 @@ import torch.nn.functional as F
 
 
 class QNetwork(nn.Module):
-    def __init__(self, state_dim: int, num_actions: int, hidden_dim: int = 128):
+    def __init__(self, state_dim: int = 59, num_actions: int = 4, hidden_dim: int = 256):
         super().__init__()
         self.net = nn.Sequential(
             nn.Linear(state_dim, hidden_dim),
@@ -22,54 +21,70 @@ class QNetwork(nn.Module):
 
 
 class ReplayBuffer:
-    def __init__(self, capacity: int = 50_000):
-        self.buffer = deque(maxlen=capacity)
+    """Preallocated NumPy ring buffer for O(1) uniform mini-batch sampling."""
+
+    def __init__(self, capacity: int = 350_000, state_dim: int = 59):
+        self.capacity = max(1, int(capacity))
+        self.state_dim = int(state_dim)
+        self.states = np.zeros((self.capacity, self.state_dim), dtype=np.float32)
+        self.actions = np.zeros(self.capacity, dtype=np.int64)
+        self.rewards = np.zeros(self.capacity, dtype=np.float32)
+        self.next_states = np.zeros((self.capacity, self.state_dim), dtype=np.float32)
+        self.dones = np.zeros(self.capacity, dtype=np.float32)
+        self.write_idx = 0
+        self.size = 0
 
     def push(self, state, action, reward, next_state, done):
-        self.buffer.append((state, action, reward, next_state, done))
+        idx = self.write_idx
+        self.states[idx] = state
+        self.actions[idx] = int(action)
+        self.rewards[idx] = float(reward)
+        self.next_states[idx] = next_state
+        self.dones[idx] = float(done)
+        self.write_idx = (idx + 1) % self.capacity
+        self.size = min(self.size + 1, self.capacity)
 
     def sample(self, batch_size: int):
-        batch = random.sample(self.buffer, batch_size)
-        states, actions, rewards, next_states, dones = zip(*batch)
+        indices = np.random.randint(0, self.size, size=batch_size)
         return (
-            np.asarray(states, dtype=np.float32),
-            np.asarray(actions, dtype=np.int64),
-            np.asarray(rewards, dtype=np.float32),
-            np.asarray(next_states, dtype=np.float32),
-            np.asarray(dones, dtype=np.float32),
+            self.states[indices],
+            self.actions[indices],
+            self.rewards[indices],
+            self.next_states[indices],
+            self.dones[indices],
         )
 
     def __len__(self) -> int:
-        return len(self.buffer)
+        return self.size
 
 
 class VanillaDQNAgent:
-    """Single-stream DQN baseline optimizing queue-length difference without action masking."""
+    """Single-stream DQN baseline optimizing halting queues without action masking."""
 
     def __init__(
         self,
-        state_dim: int = 33,
+        state_dim: int = 59,
         num_actions: int = 4,
-        hidden_dim: int = 128,
-        lr: float = 1e-3,
+        hidden_dim: int = 256,
+        lr: float = 3e-4,
         gamma: float = 0.99,
-        batch_size: int = 64,
-        buffer_capacity: int = 50_000,
-        target_sync_steps: int = 200,
+        batch_size: int = 256,
+        buffer_capacity: int = 350_000,
+        target_sync_steps: int = 1000,
         eps_start: float = 1.0,
         eps_end: float = 0.05,
-        eps_decay_steps: int = 5_000,
+        eps_decay_steps: int = 15_000,
         device: str | None = None,
     ):
         self.state_dim = int(state_dim)
         self.num_actions = int(num_actions)
         self.hidden_dim = int(hidden_dim)
-        self.gamma = gamma
-        self.batch_size = batch_size
-        self.target_sync_steps = target_sync_steps
-        self.eps_start = eps_start
-        self.eps_end = eps_end
-        self.eps_decay_steps = eps_decay_steps
+        self.gamma = float(gamma)
+        self.batch_size = int(batch_size)
+        self.target_sync_steps = max(1, int(target_sync_steps))
+        self.eps_start = float(eps_start)
+        self.eps_end = float(eps_end)
+        self.eps_decay_steps = max(1, int(eps_decay_steps))
         self.step_count = 0
         self.train_steps = 0
         self.non_finite_skips = 0
@@ -84,7 +99,7 @@ class VanillaDQNAgent:
         self.target_net.eval()
 
         self.optimizer = torch.optim.Adam(self.online_net.parameters(), lr=lr)
-        self.replay = ReplayBuffer(capacity=buffer_capacity)
+        self.replay = ReplayBuffer(capacity=buffer_capacity, state_dim=self.state_dim)
 
     def current_epsilon(self) -> float:
         frac = min(1.0, self.step_count / max(1, self.eps_decay_steps))

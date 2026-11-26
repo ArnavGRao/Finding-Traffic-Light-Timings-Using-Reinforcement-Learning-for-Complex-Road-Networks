@@ -184,12 +184,6 @@ NETWORK_SPECS: dict[str, dict[str, Any]] = {
 }
 
 
-def is_v2_config(cfg: dict[str, Any]) -> bool:
-    """Return True when the config targets the v2 architecture/pipeline."""
-    arch = cfg.get("arch_version", cfg.get("agent", {}).get("arch_version", "v1"))
-    return str(arch).strip().lower() == "v2"
-
-
 def resolve_network_paths(
     network: str,
     demand: str,
@@ -306,7 +300,6 @@ def build_controller_or_agent(
     eps_end: float | None = None,
     eps_decay_steps: int | None = None,
     hidden_dim: int | None = None,
-    arch_version: str | None = None,
     grad_clip_norm: float | None = None,
     green_duration_s: float | None = None,
     device: str | None = None,
@@ -314,21 +307,16 @@ def build_controller_or_agent(
     """Instantiate a baseline controller or trainable RL agent using config defaults."""
     agent_cfg = cfg.get("agent", {})
     state_dim = int(cfg["observation"]["state_dim"])
-    resolved_hidden = int(hidden_dim if hidden_dim is not None else agent_cfg.get("hidden_dim", 128))
-    resolved_arch = str(
-        arch_version
-        if arch_version is not None
-        else agent_cfg.get("arch_version", cfg.get("arch_version", "v1"))
-    )
-    resolved_lr = float(lr if lr is not None else agent_cfg.get("lr", 5e-4))
+    resolved_hidden = int(hidden_dim if hidden_dim is not None else agent_cfg.get("hidden_dim", 256))
+    resolved_lr = float(lr if lr is not None else agent_cfg.get("lr", 3e-4))
     resolved_gamma = float(gamma if gamma is not None else agent_cfg.get("gamma", 0.99))
     resolved_tau = float(tau if tau is not None else agent_cfg.get("tau", 0.005))
-    resolved_batch = int(batch_size if batch_size is not None else agent_cfg.get("batch_size", 64))
-    resolved_cap = int(buffer_capacity if buffer_capacity is not None else agent_cfg.get("buffer_capacity", 100_000))
+    resolved_batch = int(batch_size if batch_size is not None else agent_cfg.get("batch_size", 256))
+    resolved_cap = int(buffer_capacity if buffer_capacity is not None else agent_cfg.get("buffer_capacity", 350_000))
     resolved_eps_start = float(eps_start if eps_start is not None else agent_cfg.get("eps_start", 1.0))
     resolved_eps_end = float(eps_end if eps_end is not None else agent_cfg.get("eps_end", 0.05))
     resolved_eps_decay = int(
-        eps_decay_steps if eps_decay_steps is not None else agent_cfg.get("eps_decay_steps", 25_000)
+        eps_decay_steps if eps_decay_steps is not None else agent_cfg.get("eps_decay_steps", 15_000)
     )
     resolved_grad_clip = float(
         grad_clip_norm if grad_clip_norm is not None else agent_cfg.get("grad_clip_norm", 10.0)
@@ -370,7 +358,6 @@ def build_controller_or_agent(
             dueling=model_cfg.dueling,
             double_dqn=model_cfg.double_dqn,
             grad_clip_norm=resolved_grad_clip,
-            arch_version=resolved_arch,
             device=device,
         )
     raise ValueError(f"Unsupported model kind: {model_cfg.kind}")
@@ -389,7 +376,7 @@ def build_agent_from_checkpoint(
         checkpoint_path,
         default_state_dim=int(cfg["observation"]["state_dim"]),
         default_num_actions=int(num_actions),
-        default_hidden_dim=int(cfg.get("agent", {}).get("hidden_dim", 128)),
+        default_hidden_dim=int(cfg.get("agent", {}).get("hidden_dim", 256)),
     )
     if model_cfg.kind == "d3qn":
         agent = D3QNAgent(
@@ -398,7 +385,6 @@ def build_agent_from_checkpoint(
             hidden_dim=ckpt_meta["hidden_dim"],
             dueling=ckpt_meta.get("dueling", model_cfg.dueling),
             double_dqn=ckpt_meta.get("double_dqn", model_cfg.double_dqn),
-            arch_version=ckpt_meta["arch_version"],
             buffer_capacity=64,  # minimal allocation for evaluation-only workers
             device=device,
         )
@@ -447,9 +433,8 @@ def save_agent_checkpoint(
         "network": network,
         "demand": demand,
         "state_dim": int(getattr(agent, "state_dim", OBS_DIM)),
-        "hidden_dim": int(getattr(agent, "hidden_dim", 128)),
+        "hidden_dim": int(getattr(agent, "hidden_dim", 256)),
         "num_actions": int(getattr(agent, "num_actions", 4)),
-        "arch_version": str(getattr(agent, "arch_version", "v1")),
     }
     if model_cfg.kind == "d3qn":
         payload.update(
@@ -500,9 +485,8 @@ def load_agent_checkpoint(
         "episode": int(ckpt.get("episode", -1)),
         "global_step": int(ckpt.get("global_step", 0)),
         "best_reward": float(ckpt.get("best_reward", -float("inf"))),
-        "arch_version": str(ckpt.get("arch_version", getattr(agent, "arch_version", "v1"))),
         "state_dim": int(ckpt.get("state_dim", getattr(agent, "state_dim", OBS_DIM))),
-        "hidden_dim": int(ckpt.get("hidden_dim", getattr(agent, "hidden_dim", 128))),
+        "hidden_dim": int(ckpt.get("hidden_dim", getattr(agent, "hidden_dim", 256))),
         "num_actions": int(ckpt.get("num_actions", getattr(agent, "num_actions", 4))),
     }
 
@@ -726,26 +710,26 @@ def write_summary_aggregates_csv(
     return path
 
 
-def upsert_v2_master_csvs(
+def upsert_master_csvs(
     *,
-    v2_log_dir: str | Path,
+    log_dir: str | Path,
     network: str,
     model_key: str,
     model_display_name: str,
     demand_regime: str,
     per_seed_rows: list[dict[str, Any]],
 ) -> tuple[Path, Path]:
-    """Atomically upsert evaluation results into v2_results_summary.csv and v2_all_eval_per_seed.csv.
+    """Atomically upsert evaluation results into results_summary.csv and all_eval_per_seed.csv.
 
     Preserves rows from other networks, models, and demand regimes so separate regime
     invocations merge cleanly without overwriting each other.
     """
-    out_dir = Path(v2_log_dir)
+    out_dir = Path(log_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    summary_path = out_dir / "v2_results_summary.csv"
-    per_seed_path = out_dir / "v2_all_eval_per_seed.csv"
+    summary_path = out_dir / "results_summary.csv"
+    per_seed_path = out_dir / "all_eval_per_seed.csv"
 
-    # 1. Upsert v2_all_eval_per_seed.csv by (network, model, demand_regime, seed)
+    # 1. Upsert all_eval_per_seed.csv by (network, model, demand_regime, seed)
     per_seed_map: dict[tuple[str, str, str, int], dict[str, Any]] = {}
     if per_seed_path.exists() and per_seed_path.stat().st_size > 0:
         with per_seed_path.open("r", newline="", encoding="utf-8") as stream:
@@ -789,7 +773,7 @@ def upsert_v2_master_csvs(
         os.fsync(stream.fileno())
     os.replace(tmp_ps, per_seed_path)
 
-    # 2. Upsert v2_results_summary.csv by (network, model, demand_regime)
+    # 2. Upsert results_summary.csv by (network, model, demand_regime)
     summary_rows_existing: list[dict[str, Any]] = []
     if summary_path.exists() and summary_path.stat().st_size > 0:
         with summary_path.open("r", newline="", encoding="utf-8") as stream:

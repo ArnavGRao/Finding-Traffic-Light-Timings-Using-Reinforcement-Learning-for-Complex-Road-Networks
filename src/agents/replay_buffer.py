@@ -47,8 +47,8 @@ class SumTree:
 class PrioritizedReplayBuffer:
     def __init__(
         self,
-        capacity: int = 100_000,
-        state_dim: int = 33,
+        capacity: int = 350_000,
+        state_dim: int = 59,
         num_actions: int = 4,
         alpha: float = 0.6,
         beta_start: float = 0.4,

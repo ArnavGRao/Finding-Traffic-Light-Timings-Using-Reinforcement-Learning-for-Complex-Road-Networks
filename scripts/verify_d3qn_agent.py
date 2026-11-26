@@ -1,4 +1,4 @@
-"""Unit tests for DuelingQNetwork, PrioritizedReplayBuffer, and D3QNAgent (v1 & v2)."""
+"""Unit tests for DuelingQNetwork, PrioritizedReplayBuffer, and D3QNAgent."""
 
 from __future__ import annotations
 
@@ -26,17 +26,15 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def test_dueling_network(state_dim: int, num_actions: int, hidden_dim: int, arch_version: str) -> None:
+def test_dueling_network(state_dim: int, num_actions: int, hidden_dim: int) -> None:
     batch_size = 32
     net = DuelingQNetwork(
         state_dim=state_dim,
         num_actions=num_actions,
         hidden_dim=hidden_dim,
-        arch_version=arch_version,
     )
-    if arch_version == "v2":
-        ln_layers = [m for m in net.feature_layer if isinstance(m, nn.LayerNorm)]
-        assert len(ln_layers) == 2, f"Expected 2 LayerNorm layers in v2 trunk, got {len(ln_layers)}"
+    ln_layers = [m for m in net.feature_layer if isinstance(m, nn.LayerNorm)]
+    assert len(ln_layers) == 2, f"Expected 2 LayerNorm layers in trunk, got {len(ln_layers)}"
 
     states = torch.randn(batch_size, state_dim)
     value, advantage = net.forward_streams(states)
@@ -55,7 +53,7 @@ def test_dueling_network(state_dim: int, num_actions: int, hidden_dim: int, arch
     for name, param in net.named_parameters():
         assert param.grad is not None, f"Missing gradient for {name}"
     print(
-        f"[PASS] DuelingQNetwork ({arch_version}, {state_dim}->{hidden_dim}->{num_actions}) "
+        f"[PASS] DuelingQNetwork ({state_dim}->{hidden_dim}->{num_actions}) "
         "forward, stream centering, and backward gradients."
     )
 
@@ -100,14 +98,11 @@ def test_prioritized_replay_buffer(state_dim: int, num_actions: int) -> None:
     )
 
 
-def test_masked_double_dqn_target(
-    state_dim: int, num_actions: int, hidden_dim: int, arch_version: str
-) -> None:
+def test_masked_double_dqn_target(state_dim: int, num_actions: int, hidden_dim: int) -> None:
     agent = D3QNAgent(
         state_dim=state_dim,
         num_actions=num_actions,
         hidden_dim=hidden_dim,
-        arch_version=arch_version,
         gamma=0.9,
         dueling=True,
         double_dqn=True,
@@ -148,7 +143,6 @@ def test_masked_double_dqn_target(
     assert torch.allclose(y_t, expected_y_t, atol=1e-5), f"Target mismatch: {y_t} vs {expected_y_t}"
     assert not torch.isnan(loss) and not torch.isinf(loss), "Loss became NaN/Inf under -1e9 mask"
 
-    # Verify both act() and act_batch() strictly respect -1e9 masks.
     chosen = agent.act(np.zeros(state_dim, dtype=np.float32), next_masks[0].numpy(), epsilon=0.5)
     assert chosen == valid_action, f"Expected masked act() to select {valid_action}, got {chosen}"
 
@@ -162,16 +156,13 @@ def test_masked_double_dqn_target(
     print("[PASS] Masked Double-DQN target Y_t, act(), and act_batch() valid-action selection.")
 
 
-def test_training_convergence_and_checkpoint(
-    state_dim: int, num_actions: int, hidden_dim: int, arch_version: str
-) -> None:
+def test_training_convergence_and_checkpoint(state_dim: int, num_actions: int, hidden_dim: int) -> None:
     np.random.seed(7)
     torch.manual_seed(7)
     agent = D3QNAgent(
         state_dim=state_dim,
         num_actions=num_actions,
         hidden_dim=hidden_dim,
-        arch_version=arch_version,
         batch_size=32,
         buffer_capacity=512,
         lr=1e-3,
@@ -183,7 +174,7 @@ def test_training_convergence_and_checkpoint(
         s = np.random.randn(state_dim).astype(np.float32)
         ns = np.random.randn(state_dim).astype(np.float32)
         mask = np.zeros(num_actions, dtype=np.float32)
-        mask[2:] = -1e9  # Actions 0 and 1 valid
+        mask[2:] = -1e9
         a = agent.act(s, mask, epsilon=0.5)
         optimal_a = 1 if s[0] > 0 else 0
         r = 1.0 if a == optimal_a else -1.0
@@ -199,7 +190,6 @@ def test_training_convergence_and_checkpoint(
         f"Expected loss decrease, got start={np.mean(losses[:20]):.4f} end={np.mean(losses[-20:]):.4f}"
     )
 
-    # Verify deterministic act_batch matches element-wise act().
     test_states = np.random.randn(16, state_dim).astype(np.float32)
     test_masks = np.zeros((16, num_actions), dtype=np.float32)
     test_masks[:, 2:] = -1e9
@@ -211,7 +201,6 @@ def test_training_convergence_and_checkpoint(
         ckpt_path = os.path.join(tmpdir, "d3qn_test.pt")
         agent.save(ckpt_path)
         raw = torch.load(ckpt_path, map_location="cpu", weights_only=True)
-        assert raw["arch_version"] == arch_version
         assert int(raw["state_dim"]) == state_dim
         assert int(raw["hidden_dim"]) == hidden_dim
         assert int(raw["num_actions"]) == num_actions
@@ -220,7 +209,6 @@ def test_training_convergence_and_checkpoint(
             state_dim=state_dim,
             num_actions=num_actions,
             hidden_dim=hidden_dim,
-            arch_version=arch_version,
         )
         reloaded.load(ckpt_path)
         assert reloaded.train_steps == 150
@@ -237,19 +225,17 @@ def main() -> None:
     args = parse_args()
     cfg = load_default_config(args.config)
     state_dim = int(cfg["observation"]["state_dim"])
-    agent_cfg = cfg.get("agent", {})
-    hidden_dim = int(agent_cfg.get("hidden_dim", 128))
-    arch_version = str(agent_cfg.get("arch_version", cfg.get("arch_version", "v1"))).lower()
-    num_actions = 8 if arch_version == "v2" else 4
+    hidden_dim = int(cfg.get("agent", {}).get("hidden_dim", 256))
 
-    print(
-        f"Running D3QN unit tests | config={Path(args.config).name} | "
-        f"arch={arch_version} | state_dim={state_dim} | hidden_dim={hidden_dim} | num_actions={num_actions}"
-    )
-    test_dueling_network(state_dim, num_actions, hidden_dim, arch_version)
-    test_prioritized_replay_buffer(state_dim, num_actions)
-    test_masked_double_dqn_target(state_dim, num_actions, hidden_dim, arch_version)
-    test_training_convergence_and_checkpoint(state_dim, num_actions, hidden_dim, arch_version)
+    for num_actions in (4, 8):
+        print(
+            f"Running D3QN unit tests | config={Path(args.config).name} | "
+            f"state_dim={state_dim} | hidden_dim={hidden_dim} | num_actions={num_actions}"
+        )
+        test_dueling_network(state_dim, num_actions, hidden_dim)
+        test_prioritized_replay_buffer(state_dim, num_actions)
+        test_masked_double_dqn_target(state_dim, num_actions, hidden_dim)
+        test_training_convergence_and_checkpoint(state_dim, num_actions, hidden_dim)
     print("\nAll D3QN agent unit tests passed.")
 
 

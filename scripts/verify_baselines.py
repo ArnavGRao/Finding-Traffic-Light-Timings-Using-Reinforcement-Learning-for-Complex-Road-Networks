@@ -1,4 +1,11 @@
 import json
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
+
 import sumo_rl
 from src.baselines.fixed_time import FixedTimeController
 from src.baselines.max_pressure import MaxPressureController
@@ -66,8 +73,9 @@ def main():
     env = make_env(cfg, use_shield=False, reward_mode="queue_diff", num_seconds=500)
     try:
         agent = VanillaDQNAgent(
-            state_dim=33,
+            state_dim=int(cfg["observation"]["state_dim"]),
             num_actions=env.action_space.n,
+            hidden_dim=int(cfg.get("agent", {}).get("hidden_dim", 256)),
             batch_size=32,
             eps_decay_steps=100,
         )

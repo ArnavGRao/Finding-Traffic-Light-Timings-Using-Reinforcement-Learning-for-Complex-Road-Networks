@@ -9,7 +9,7 @@ class SafetyShield:
         s_cfg = cfg["shield"]
         self.num_actions = int(num_actions)
         self.enabled = bool(enabled)
-        self.min_green_s = float(s_cfg["min_green_s"])  # 10.0 (v1) or 15.0 (v2)
+        self.min_green_s = float(s_cfg["min_green_s"])  # 15.0
         self.yellow_s = float(s_cfg["yellow_s"])        # 3.0
         self.all_red_s = float(s_cfg["all_red_s"])      # 2.0
         self.mask_allow = float(s_cfg["mask_allow"])    # 0.0

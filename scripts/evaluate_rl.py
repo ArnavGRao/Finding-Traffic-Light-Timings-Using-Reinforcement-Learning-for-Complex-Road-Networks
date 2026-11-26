@@ -1,4 +1,4 @@
-"""Legacy deterministic RL evaluation script aligned with v1/v2 contracts & TraCIMetricsLogger."""
+"""Deterministic RL evaluation script aligned with environment contracts & TraCIMetricsLogger."""
 
 from __future__ import annotations
 
@@ -48,10 +48,7 @@ def main() -> None:
     args = parser.parse_args()
 
     ckpt_meta = inspect_checkpoint_architecture(args.checkpoint)
-    cfg_path = args.config
-    if cfg_path is None:
-        v2_cfg = REPO_ROOT / "configs/resco_4x4_v2.json"
-        cfg_path = str(v2_cfg) if ckpt_meta.get("arch_version") == "v2" and v2_cfg.exists() else "configs/default.json"
+    cfg_path = args.config or str(REPO_ROOT / "configs/default.json")
 
     with open(cfg_path, "r", encoding="utf-8") as f:
         cfg = json.load(f)
@@ -87,7 +84,6 @@ def main() -> None:
             state_dim=int(ckpt_meta["state_dim"]),
             num_actions=int(ckpt_meta.get("num_actions", num_actions)),
             hidden_dim=int(ckpt_meta["hidden_dim"]),
-            arch_version=str(ckpt_meta["arch_version"]),
             dueling=bool(ckpt_meta.get("dueling", variant["dueling"])),
             double_dqn=bool(ckpt_meta.get("double_dqn", variant["double_dqn"])),
             buffer_capacity=64,

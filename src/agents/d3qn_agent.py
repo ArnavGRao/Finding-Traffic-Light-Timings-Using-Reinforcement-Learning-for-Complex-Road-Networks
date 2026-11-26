@@ -11,27 +11,25 @@ from src.agents.replay_buffer import PrioritizedReplayBuffer
 class D3QNAgent:
     def __init__(
         self,
-        state_dim: int = 33,
+        state_dim: int = 59,
         num_actions: int = 4,
-        hidden_dim: int = 128,
-        lr: float = 5e-4,
+        hidden_dim: int = 256,
+        lr: float = 3e-4,
         gamma: float = 0.99,
         tau: float = 0.005,
-        batch_size: int = 64,
-        buffer_capacity: int = 100_000,
+        batch_size: int = 256,
+        buffer_capacity: int = 350_000,
         per_alpha: float = 0.6,
         per_beta_start: float = 0.4,
         per_beta_frames: int = 100_000,
         dueling: bool = True,
         double_dqn: bool = True,
         grad_clip_norm: float = 10.0,
-        arch_version: str = "v1",
         device: str | None = None,
     ):
         self.state_dim = int(state_dim)
         self.num_actions = int(num_actions)
         self.hidden_dim = int(hidden_dim)
-        self.arch_version = str(arch_version).strip().lower()
         self.gamma = float(gamma)
         self.tau = float(tau)
         self.batch_size = int(batch_size)
@@ -48,7 +46,6 @@ class D3QNAgent:
             self.state_dim,
             self.num_actions,
             self.hidden_dim,
-            arch_version=self.arch_version,
         ).to(self.device)
         self.target_net = copy.deepcopy(self.online_net).to(self.device)
         self.target_net.eval()
@@ -283,7 +280,6 @@ class D3QNAgent:
                 "train_steps": self.train_steps,
                 "dueling": self.dueling,
                 "double_dqn": self.double_dqn,
-                "arch_version": self.arch_version,
                 "state_dim": self.state_dim,
                 "hidden_dim": self.hidden_dim,
                 "num_actions": self.num_actions,

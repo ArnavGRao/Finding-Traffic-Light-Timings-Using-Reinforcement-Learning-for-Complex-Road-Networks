@@ -3,9 +3,9 @@
 Supports:
 - Pre-import LIBSUMO_AS_TRACI bootstrap (--backend auto|libsumo|traci)
 - Native Windows/Linux/macOS K-worker 'spawn' SUMO rollout pool (--workers auto|K)
-- Single batched GPU forward pass per step across all 16*K junctions
+- Single batched GPU forward pass per step across all junctions
 - Parallel 3-regime deterministic validation via 'spawn' ProcessPoolExecutor
-- Full v1 (configs/default.json) and v2 (configs/resco_4x4_v2.json) compatibility
+- Runtime CPU/GPU thermal, RAM, VRAM, and disk safeguards
 """
 
 from __future__ import annotations
@@ -108,8 +108,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output-dir",
         type=str,
-        default=None,
-        help="Output root directory (defaults to outputs/checkpoints/v2 for v2 configs, else outputs/runs).",
+        default="outputs/checkpoints",
+        help="Output root directory (default: outputs/checkpoints).",
     )
     parser.add_argument("--checkpoint", type=str, default=None, help="Optional .pt checkpoint to resume training from.")
     parser.add_argument("--resume", action="store_true", help="Resume from <output-dir>/<run>/latest.pt if present.")
@@ -205,7 +205,6 @@ def _validate_regime_worker(task: dict[str, Any]) -> tuple[str, dict[str, float]
             num_actions=int(agent_meta["num_actions"]),
             cfg=cfg,
             hidden_dim=int(agent_meta["hidden_dim"]),
-            arch_version=str(agent_meta["arch_version"]),
             buffer_capacity=64,
             device="cpu",
         )
@@ -262,8 +261,7 @@ def _run_cross_regime_validation(
             }
             agent_meta = {
                 "num_actions": int(getattr(controller, "num_actions", 4)),
-                "hidden_dim": int(getattr(controller, "hidden_dim", 128)),
-                "arch_version": str(getattr(controller, "arch_version", "v1")),
+                "hidden_dim": int(getattr(controller, "hidden_dim", 256)),
             }
             mp_ctx = multiprocessing.get_context("spawn")
             pool_size = min(int(val_workers), len(DEMAND_CHOICES))
@@ -512,7 +510,6 @@ def main() -> None:
         MODEL_CONFIGS,
         build_controller_or_agent,
         build_experiment_env,
-        is_v2_config,
         load_agent_checkpoint,
         run_episode,
         save_agent_checkpoint,
@@ -522,7 +519,6 @@ def main() -> None:
     torch.manual_seed(args.seed)
 
     cfg = load_default_config(args.config)
-    v2_mode = is_v2_config(cfg)
     agent_cfg = cfg.get("agent", {})
     eval_cfg = cfg.get("evaluation", {})
     model_cfg = MODEL_CONFIGS[args.model]
@@ -535,11 +531,7 @@ def main() -> None:
 
     eval_every = int(args.eval_every if args.eval_every is not None else eval_cfg.get("eval_every", 5))
     val_seed = int(args.val_seed if args.val_seed is not None else eval_cfg.get("val_seed", 999))
-    output_root = Path(
-        args.output_dir
-        if args.output_dir is not None
-        else ("outputs/checkpoints/v2" if v2_mode else "outputs/runs")
-    )
+    output_root = Path(args.output_dir)
 
     run_dir = output_root / f"{args.model}_{args.network}_{args.demand}"
     ckpt_dir = run_dir / "checkpoints"
@@ -581,21 +573,19 @@ def main() -> None:
     use_vec_env = is_rl and (not args.gui) and (req_workers > 1)
     active_pool_size = min(req_workers, max(1, remaining_episodes)) if use_vec_env else 1
 
-    # Resolve hyperparameters from CLI overrides -> config["agent"] -> v1 defaults.
-    lr = float(args.lr if args.lr is not None else agent_cfg.get("lr", 5e-4))
+    # Resolve hyperparameters from CLI overrides -> config["agent"] -> defaults.
+    lr = float(args.lr if args.lr is not None else agent_cfg.get("lr", 3e-4))
     gamma = float(args.gamma if args.gamma is not None else agent_cfg.get("gamma", 0.99))
     if args.batch_size is not None:
         batch_size = int(args.batch_size)
-    elif v2_mode:
+    else:
         batch_size = int(
             agent_cfg.get("batch_size", 256)
             if active_pool_size >= 4
             else agent_cfg.get("batch_size_small_workers", 128)
         )
-    else:
-        batch_size = int(agent_cfg.get("batch_size", 64))
     buffer_capacity = int(
-        args.buffer_capacity if args.buffer_capacity is not None else agent_cfg.get("buffer_capacity", 100_000)
+        args.buffer_capacity if args.buffer_capacity is not None else agent_cfg.get("buffer_capacity", 350_000)
     )
     warmup_steps = int(
         args.warmup_steps if args.warmup_steps is not None else agent_cfg.get("warmup_steps", 500)
@@ -603,16 +593,21 @@ def main() -> None:
     eps_start = float(args.eps_start if args.eps_start is not None else agent_cfg.get("eps_start", 1.0))
     eps_end = float(args.eps_end if args.eps_end is not None else agent_cfg.get("eps_end", 0.05))
     eps_decay_steps = int(
-        args.eps_decay_steps if args.eps_decay_steps is not None else agent_cfg.get("eps_decay_steps", 25_000)
+        args.eps_decay_steps if args.eps_decay_steps is not None else agent_cfg.get("eps_decay_steps", 15_000)
     )
-    updates_per_step = min(16, 4 * active_pool_size) if (v2_mode or use_vec_env) else 1
+    is_multi_agent_net = args.network == "resco_4x4"
+    updates_per_step = (
+        min(16, 4 * active_pool_size)
+        if is_multi_agent_net
+        else min(4, max(1, active_pool_size))
+    )
 
     device_label = f"CUDA ({torch.cuda.get_device_name(0)})" if torch.cuda.is_available() else "CPU"
     safety_monitor = HardwareSafetyMonitor(safety_cfg, check_path=run_dir)
     init_health = safety_monitor.check_and_guard(stage="train-startup", force=True)
     print(
         f"Training {args.model} on {args.network}/{args.demand} | "
-        f"arch={'v2' if v2_mode else 'v1'} | backend={resolved_backend} | "
+        f"backend={resolved_backend} | "
         f"workers={active_pool_size} (val_workers={min(val_workers, 3)}) | "
         f"batch={batch_size} | updates/step={updates_per_step} | "
         f"buffer={buffer_capacity} | lr={lr} | device={device_label}",

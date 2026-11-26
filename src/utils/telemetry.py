@@ -182,7 +182,7 @@ def compute_episode_kpis(
 def reconstruct_phase_audit(
     telemetry_df: pd.DataFrame,
     delta_time_s: float = 5.0,
-    min_green_s: float = 10.0,
+    min_green_s: float = 15.0,
     yellow_s: float = 3.0,
     all_red_s: float = 2.0,
     phase_labels: dict[int, str] | None = None,
@@ -425,9 +425,10 @@ class TelemetryRecorder:
         delays = tuple(float(x) for x in info["lane_delays"])
         max_waits = tuple(float(x) for x in info["lane_max_waits"])
 
+        active_waits = [w for lid, w in zip(lane_ids, max_waits) if lid]
         total_queue = float(np.sum(queues))
-        max_lane_wait = float(np.max(max_waits)) if max_waits else 0.0
-        lane_wait_var = float(np.var(max_waits)) if max_waits else 0.0
+        max_lane_wait = float(np.max(active_waits)) if active_waits else 0.0
+        lane_wait_var = float(np.var(active_waits)) if active_waits else 0.0
 
         rec = StepRecord(
             episode=ep,
@@ -483,13 +484,16 @@ class TelemetryRecorder:
         rows: list[dict[str, Any]] = []
         for rec in self.records:
             for idx in range(len(rec.lane_ids)):
+                lane_id = rec.lane_ids[idx]
+                if not lane_id:
+                    continue
                 rows.append(
                     {
                         "episode": rec.episode,
                         "sim_time": rec.sim_time,
                         "ts_id": rec.ts_id,
                         "lane_idx": idx,
-                        "lane_id": rec.lane_ids[idx],
+                        "lane_id": lane_id,
                         "vehicle_count": rec.lane_vehicle_counts[idx],
                         "queue": rec.lane_queues[idx],
                         "delay_s": rec.lane_delays[idx],

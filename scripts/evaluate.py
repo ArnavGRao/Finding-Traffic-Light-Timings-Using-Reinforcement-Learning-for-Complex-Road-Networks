@@ -3,8 +3,8 @@
 Supports:
 - Pre-import LIBSUMO_AS_TRACI bootstrap (--backend auto|libsumo|traci)
 - Native Windows/Linux/macOS seed-parallel evaluation via 'spawn' ProcessPoolExecutor (--workers auto|N)
-- CPU checkpoint loading with automatic v1/v2 architecture detection & batched inference (act_batch)
-- Atomic upsert-safe v2_results_summary.csv & v2_all_eval_per_seed.csv logging across regimes
+- CPU checkpoint loading with batched inference (act_batch)
+- Atomic upsert-safe results_summary.csv & all_eval_per_seed.csv logging across regimes
 """
 
 from __future__ import annotations
@@ -63,14 +63,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--output-dir",
         type=str,
-        default=None,
-        help="Output directory (defaults to outputs/logs/v2 for v2 runs, else outputs/eval).",
+        default="outputs/eval",
+        help="Output directory (default: outputs/eval).",
     )
     parser.add_argument(
-        "--v2-log-dir",
+        "--summary-log-dir",
         type=str,
         default=None,
-        help="Optional directory for upsert-safe v2_results_summary.csv & v2_all_eval_per_seed.csv.",
+        help="Optional directory for upsert-safe results_summary.csv & all_eval_per_seed.csv.",
     )
     parser.add_argument(
         "--checkpoint",
@@ -89,8 +89,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--config",
         type=str,
-        default=None,
-        help="Path to JSON config (auto-selects configs/resco_4x4_v2.json for v2 checkpoints, else configs/default.json).",
+        default=str(REPO_ROOT / "configs/default.json"),
+        help="Path to JSON config (default: configs/default.json).",
     )
     parser.add_argument("--route-file", type=str, default=None, help="Optional custom SUMO .rou.xml override.")
     parser.add_argument(
@@ -279,7 +279,6 @@ def main() -> None:
     import torch
 
     from src.utils.contracts import EPISODE_SUMMARY_COLUMNS, load_default_config
-    from src.utils.controllers import inspect_checkpoint_architecture
     from src.utils.demand_generator import generate_random_demand_route
     from src.utils.experiment import (
         MODEL_CONFIGS,
@@ -288,9 +287,8 @@ def main() -> None:
         build_controller_or_agent,
         build_eval_row,
         build_experiment_env,
-        is_v2_config,
         run_episode,
-        upsert_v2_master_csvs,
+        upsert_master_csvs,
         write_summary_aggregates_csv,
     )
 
@@ -301,29 +299,9 @@ def main() -> None:
     if model_cfg.requires_checkpoint and not args.checkpoint:
         raise ValueError(f"Model '{args.model}' requires --checkpoint <path/to/model.pt>.")
 
-    # Auto-detect v2 config when evaluating a v2 checkpoint without explicit --config.
-    config_path = args.config
-    ckpt_arch_version = "v1"
-    if args.checkpoint and Path(args.checkpoint).exists():
-        ckpt_meta = inspect_checkpoint_architecture(args.checkpoint)
-        ckpt_arch_version = str(ckpt_meta.get("arch_version", "v1")).lower()
-    if config_path is None:
-        v2_cfg_candidate = REPO_ROOT / "configs" / "resco_4x4_v2.json"
-        if ckpt_arch_version == "v2" and v2_cfg_candidate.exists():
-            config_path = str(v2_cfg_candidate)
-            print(f"Auto-selected v2 config for checkpoint: {config_path}", flush=True)
-        else:
-            config_path = str(REPO_ROOT / "configs" / "default.json")
-
-    cfg = load_default_config(config_path)
-    v2_mode = is_v2_config(cfg) or ckpt_arch_version == "v2"
-
+    cfg = load_default_config(args.config)
     seed_start = int(args.seed_start if args.seed_start is not None else cfg["evaluation"]["seed_start"])
-    out_dir = Path(
-        args.output_dir
-        if args.output_dir is not None
-        else ("outputs/logs/v2" if v2_mode else "outputs/eval")
-    )
+    out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
     model_tag = args.model
@@ -362,7 +340,7 @@ def main() -> None:
 
     print(
         f"Evaluating {model_tag} ({args.network}/{args.demand}) | "
-        f"arch={'v2' if v2_mode else 'v1'} | backend={resolved_backend} | "
+        f"backend={resolved_backend} | "
         f"workers={eval_workers} | pending_seeds={len(pending_jobs)}/{args.episodes}",
         flush=True,
     )
@@ -640,7 +618,7 @@ def main() -> None:
                 if tmp_dir is not None:
                     shutil.rmtree(tmp_dir, ignore_errors=True)
 
-        # Ensure deterministic ordering in summary_csv and upsert v2 master logs if applicable.
+        # Ensure deterministic ordering in summary_csv and upsert master logs if requested.
         all_rows_sorted = sorted(all_rows, key=lambda r: int(r["seed"]))
         if all_rows_sorted:
             write_summary_aggregates_csv(all_rows_sorted, summary_csv)
@@ -648,18 +626,17 @@ def main() -> None:
         print(f"\nSaved per-seed evaluation rows to: {per_seed_csv}", flush=True)
         print(f"Saved aggregate summary to: {summary_csv}", flush=True)
 
-        if all_rows_sorted and (v2_mode or args.v2_log_dir is not None):
-            v2_master_dir = Path(args.v2_log_dir) if args.v2_log_dir is not None else out_dir
-            v2_sum, v2_ps = upsert_v2_master_csvs(
-                v2_log_dir=v2_master_dir,
+        if all_rows_sorted and args.summary_log_dir is not None:
+            sum_csv, ps_csv = upsert_master_csvs(
+                log_dir=Path(args.summary_log_dir),
                 network=args.network,
                 model_key=model_tag,
                 model_display_name=model_display_name,
                 demand_regime=args.demand,
                 per_seed_rows=all_rows_sorted,
             )
-            print(f"Upserted v2 summary CSV:  {v2_sum}", flush=True)
-            print(f"Upserted v2 per-seed CSV: {v2_ps}", flush=True)
+            print(f"Upserted summary CSV:  {sum_csv}", flush=True)
+            print(f"Upserted per-seed CSV: {ps_csv}", flush=True)
     finally:
         cleanup_sumo_processes(only_children=True)
 

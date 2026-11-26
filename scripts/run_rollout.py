@@ -58,16 +58,7 @@ def run_rollout(
     allow_untrained: bool = False,
 ) -> RolloutResult:
     """Execute one headless SUMO episode with a pluggable controller and export telemetry."""
-    resolved_cfg_path = Path(config_path)
-    if checkpoint_path and resolved_cfg_path.name == "default.json":
-        try:
-            ckpt_meta = inspect_checkpoint_architecture(checkpoint_path)
-            v2_cfg = REPO_ROOT / "configs" / "resco_4x4_v2.json"
-            if ckpt_meta.get("arch_version") == "v2" and v2_cfg.exists():
-                resolved_cfg_path = v2_cfg
-        except Exception:
-            pass
-    cfg = load_default_config(str(resolved_cfg_path))
+    cfg = load_default_config(str(config_path))
     inferred_net, inferred_demand = infer_network_and_demand(net_file, route_file)
     resolved_net = network_name or inferred_net
     resolved_demand = demand_regime or inferred_demand

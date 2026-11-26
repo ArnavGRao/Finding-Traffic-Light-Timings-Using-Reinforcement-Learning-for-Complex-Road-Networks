@@ -26,21 +26,18 @@ class TrafficRewardCalculator:
         self.w2 = float(r_cfg["w2_delay"])          # 0.25
         self.w3 = float(r_cfg["w3_starvation"])     # 0.35
         self.w4 = float(r_cfg["w4_throughput"])     # 0.15
-        self.w5 = float(r_cfg.get("w5_spillback", 0.0))  # 0.0 (v1) or 0.15 (v2)
+        self.w5 = float(r_cfg.get("w5_spillback", 0.15))
         self.w_thresh = float(r_cfg["w_thresh_s"])  # 60.0
         self.alpha = float(r_cfg["alpha"])          # 2.0
-        cap_val = r_cfg.get("starvation_ratio_cap")
+        cap_val = r_cfg.get("starvation_ratio_cap", 3.0)
         self.starvation_ratio_cap: float | None = (
             float(cap_val) if cap_val is not None else None
         )
-        self.mean_scale_lanes = bool(r_cfg.get("mean_scale_lanes", False))
+        self.mean_scale_lanes = bool(r_cfg.get("mean_scale_lanes", True))
         self.t_max = float(r_cfg["t_max_per_step"]) # 10.0
-        self._prev_total_delay = None
-        self._prev_total_queue = None
 
     def reset(self):
-        self._prev_total_delay = None
-        self._prev_total_queue = None
+        return None
 
     def compute(
         self,
@@ -53,22 +50,15 @@ class TrafficRewardCalculator:
         agg = np.mean if self.mean_scale_lanes else np.sum
 
         if self.reward_mode == "delay_diff":
-            total_delay = float(agg(lane_delays_s))
-            if self._prev_total_delay is None:
-                self._prev_total_delay = total_delay
-                return 0.0
-            reward = (self._prev_total_delay - total_delay) / self.w_thresh
-            self._prev_total_delay = total_delay
-            return float(reward)
+            # Dense negative capped average delay (linear in delay; no starvation exponent or spillback).
+            delay_ratio = lane_delays_s / self.w_thresh
+            if self.starvation_ratio_cap is not None:
+                delay_ratio = np.minimum(delay_ratio, self.starvation_ratio_cap)
+            return float(-agg(delay_ratio))
 
         if self.reward_mode == "queue_diff":
-            total_queue = float(agg(norm_queues))
-            if self._prev_total_queue is None:
-                self._prev_total_queue = total_queue
-                return 0.0
-            reward = self._prev_total_queue - total_queue
-            self._prev_total_queue = total_queue
-            return float(reward)
+            # Dense negative normalized halting queue (linear in queue; no starvation or spillback).
+            return float(-agg(norm_queues))
 
         queue_term = self.w1 * float(agg(norm_queues))
         delay_term = self.w2 * float(agg(lane_delays_s / self.w_thresh))

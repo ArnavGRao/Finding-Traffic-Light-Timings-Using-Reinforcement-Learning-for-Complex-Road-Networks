@@ -222,7 +222,7 @@ class VanillaDQNAdapter:
         num_actions: int,
         checkpoint_path: str | Path | None = None,
         state_dim: int = OBS_DIM,
-        hidden_dim: int = 128,
+        hidden_dim: int = 256,
         device: str | None = None,
     ):
         self.name = "VanillaDQN"
@@ -362,9 +362,9 @@ def inspect_checkpoint_architecture(
     checkpoint_path: str | Path,
     default_state_dim: int = OBS_DIM,
     default_num_actions: int = 4,
-    default_hidden_dim: int = 128,
+    default_hidden_dim: int = 256,
 ) -> dict[str, Any]:
-    """Read or infer (state_dim, hidden_dim, num_actions, arch_version, dueling, double_dqn) from a .pt checkpoint."""
+    """Read or infer (state_dim, hidden_dim, num_actions, dueling, double_dqn) from a .pt checkpoint."""
     try:
         ckpt = torch.load(str(checkpoint_path), map_location="cpu", weights_only=True)
     except Exception:
@@ -374,7 +374,6 @@ def inspect_checkpoint_architecture(
         "state_dim": int(default_state_dim),
         "hidden_dim": int(default_hidden_dim),
         "num_actions": int(default_num_actions),
-        "arch_version": "v1",
         "dueling": True,
         "double_dqn": True,
     }
@@ -387,9 +386,6 @@ def inspect_checkpoint_architecture(
             w0 = state_dict["feature_layer.0.weight"]
             meta["hidden_dim"] = int(w0.shape[0])
             meta["state_dim"] = int(w0.shape[1])
-            # v2 places LayerNorm at feature_layer.1 (1D weight); v1 has ReLU there and Linear at index 2.
-            has_ln = "feature_layer.1.weight" in state_dict and state_dict["feature_layer.1.weight"].ndim == 1
-            meta["arch_version"] = "v2" if has_ln else "v1"
         elif "net.0.weight" in state_dict:
             w0 = state_dict["net.0.weight"]
             meta["hidden_dim"] = int(w0.shape[0])
@@ -406,8 +402,6 @@ def inspect_checkpoint_architecture(
         meta["hidden_dim"] = int(ckpt["hidden_dim"])
     if "num_actions" in ckpt:
         meta["num_actions"] = int(ckpt["num_actions"])
-    if "arch_version" in ckpt:
-        meta["arch_version"] = str(ckpt["arch_version"])
     if "dueling" in ckpt:
         meta["dueling"] = bool(ckpt["dueling"])
     if "double_dqn" in ckpt:
@@ -434,7 +428,7 @@ def _instantiate_d3qn_from_checkpoint(
         checkpoint_path,
         default_state_dim=int(cfg.get("observation", {}).get("state_dim", OBS_DIM)),
         default_num_actions=num_actions,
-        default_hidden_dim=int(cfg.get("agent", {}).get("hidden_dim", 128)),
+        default_hidden_dim=int(cfg.get("agent", {}).get("hidden_dim", 256)),
     )
 
     init_params = inspect.signature(agent_cls.__init__).parameters
@@ -449,8 +443,6 @@ def _instantiate_d3qn_from_checkpoint(
         init_kwargs["action_dim"] = ckpt_meta["num_actions"]
     if "hidden_dim" in init_params:
         init_kwargs["hidden_dim"] = ckpt_meta["hidden_dim"]
-    if "arch_version" in init_params:
-        init_kwargs["arch_version"] = ckpt_meta["arch_version"]
     if "dueling" in init_params:
         init_kwargs["dueling"] = ckpt_meta["dueling"]
     if "double_dqn" in init_params:
@@ -622,6 +614,7 @@ def build_controller(
             num_actions=num_actions,
             checkpoint_path=checkpoint_path,
             state_dim=int(cfg["observation"]["state_dim"]),
+            hidden_dim=int(cfg.get("agent", {}).get("hidden_dim", 256)),
         )
 
     if checkpoint_path is None:

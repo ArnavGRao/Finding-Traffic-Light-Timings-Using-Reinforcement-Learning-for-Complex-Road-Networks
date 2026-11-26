@@ -1,8 +1,7 @@
 """Resumable sequential/parallel local queue runner for mixed-demand RL models.
 
 Cross-platform (Windows 10/11, Linux, macOS): uses psutil for process cleanup instead of
-POSIX-only pkill, and supports routing v2 runs cleanly to outputs/checkpoints/v2 and
-outputs/logs/v2 without overwriting v1 artifacts.
+POSIX-only pkill, and includes runtime CPU/GPU thermal and memory safeguards.
 """
 
 from __future__ import annotations
@@ -52,13 +51,6 @@ MODEL_VARIANTS: tuple[str, ...] = (
     "d3qn_proposed",
 )
 
-PENDING_MODELS: tuple[str, ...] = (
-    "d3qn_base",
-    "d3qn_shield",
-    "d3qn_starvation",
-    "d3qn_proposed",
-)
-
 NETWORK_CHOICES: tuple[str, ...] = ("single_intersection", "resco_4x4")
 EVAL_REGIMES: tuple[str, ...] = ("balanced", "asymmetric", "tidal")
 
@@ -72,7 +64,7 @@ SEVEN_METRICS: tuple[str, ...] = (
     "oscillation_switches_per_hr",
 )
 
-# Default hyperparameters (v1 baseline; v2 runs read lr/batch/buffer/decay from config)
+# Queue run parameters (agent hyperparameters are read from configs/default.json)
 HPARAMS: dict[str, Any] = {
     "demand": "mixed",
     "episodes": 60,
@@ -81,14 +73,6 @@ HPARAMS: dict[str, Any] = {
     "checkpoint_every": 5,
     "eval_every": 5,
     "val_seed": 999,
-    "lr": 0.0005,
-    "gamma": 0.99,
-    "batch_size": 64,
-    "buffer_capacity": 100000,
-    "warmup_steps": 500,
-    "eps_start": 1.0,
-    "eps_end": 0.05,
-    "eps_decay_steps": 10000,
     "eval_seed_start": 1000,
     "eval_num_seeds": 50,
 }
@@ -201,25 +185,14 @@ def _model_paths(
     outputs_root: Path,
     network: str,
     model_variant: str,
-    *,
-    v2_mode: bool = False,
 ) -> dict[str, Any]:
-    if v2_mode:
-        ckpt_dir = outputs_root / "checkpoints" / "v2" / network / "mixed" / model_variant
-        run_dir = ckpt_dir / f"{model_variant}_{network}_mixed"
-        train_log_dir = outputs_root / "logs" / "v2" / "training" / network / "mixed" / model_variant
-        eval_regime_dirs = {
-            regime: outputs_root / "logs" / "v2" / "eval_50_seeds" / network / regime / model_variant
-            for regime in EVAL_REGIMES
-        }
-    else:
-        ckpt_dir = outputs_root / "checkpoints" / network / "mixed" / model_variant
-        run_dir = ckpt_dir / f"{model_variant}_{network}_mixed"
-        train_log_dir = outputs_root / "logs" / "training" / network / "mixed" / model_variant
-        eval_regime_dirs = {
-            regime: outputs_root / "logs" / "eval_50_seeds" / network / regime / model_variant
-            for regime in EVAL_REGIMES
-        }
+    ckpt_dir = outputs_root / "checkpoints" / network / "mixed" / model_variant
+    run_dir = ckpt_dir / f"{model_variant}_{network}_mixed"
+    train_log_dir = outputs_root / "logs" / "training" / network / "mixed" / model_variant
+    eval_regime_dirs = {
+        regime: outputs_root / "logs" / "eval_50_seeds" / network / regime / model_variant
+        for regime in EVAL_REGIMES
+    }
     return {
         "ckpt_dir": ckpt_dir,
         "run_dir": run_dir,
@@ -400,10 +373,8 @@ def _build_and_print_leaderboard(
     outputs_root: Path,
     network: str,
     models: list[str],
-    *,
-    v2_mode: bool = False,
 ) -> Path:
-    logs_dir = outputs_root / "logs" / "v2" if v2_mode else outputs_root / "logs"
+    logs_dir = outputs_root / "logs"
     leaderboard_csv = logs_dir / f"{network}_mixed_leaderboard.csv"
     fieldnames = ["network", "model", "regime", "n_seeds"]
     for metric in SEVEN_METRICS:
@@ -411,7 +382,7 @@ def _build_and_print_leaderboard(
 
     rows: list[dict[str, Any]] = []
     for model_variant in models:
-        paths = _model_paths(outputs_root, network, model_variant, v2_mode=v2_mode)
+        paths = _model_paths(outputs_root, network, model_variant)
         for regime in EVAL_REGIMES:
             summary_csv = paths["eval_regime_dirs"][regime] / "summary_mu_sigma.csv"
             combined_csv = paths["eval_regime_dirs"][regime] / "combined_50_seeds.csv"
@@ -439,8 +410,7 @@ def _build_and_print_leaderboard(
 
     _atomic_write_csv(leaderboard_csv, fieldnames, rows)
 
-    tag = "V2 " if v2_mode else ""
-    title = f"{tag}{network.upper().replace('_', '-')} MIXED-DEMAND 50-SEED LEADERBOARD (mean +/- std)"
+    title = f"{network.upper().replace('_', '-')} MIXED-DEMAND 50-SEED LEADERBOARD (mean +/- std)"
     _log("\n" + "=" * 112)
     _log(title)
     _log("=" * 112)
@@ -490,7 +460,6 @@ def _run_single_model(
     network: str,
     model_variant: str,
     config_path: Path,
-    v2_mode: bool,
     backend: str,
     env_workers: str,
     status_csv: Path,
@@ -503,7 +472,7 @@ def _run_single_model(
     model_cooldown_s: float = 5.0,
 ) -> bool:
     """Train and 50-seed evaluate one model with per-stage resume & retry. Returns True on success."""
-    paths = _model_paths(outputs_root, network, model_variant, v2_mode=v2_mode)
+    paths = _model_paths(outputs_root, network, model_variant)
     ckpt_dir: Path = paths["ckpt_dir"]
     run_dir: Path = paths["run_dir"]
     train_log_dir: Path = paths["train_log_dir"]
@@ -585,20 +554,6 @@ def _run_single_model(
                 "--resume",
                 *safety_flags,
             ]
-            # For legacy v1 runs, preserve exact Colab HPARAMS overrides; v2 reads them from config.
-            if not v2_mode:
-                train_cmd.extend(
-                    [
-                        "--lr", str(HPARAMS["lr"]),
-                        "--gamma", str(HPARAMS["gamma"]),
-                        "--batch-size", str(HPARAMS["batch_size"]),
-                        "--buffer-capacity", str(HPARAMS["buffer_capacity"]),
-                        "--warmup-steps", str(HPARAMS["warmup_steps"]),
-                        "--eps-start", str(HPARAMS["eps_start"]),
-                        "--eps-end", str(HPARAMS["eps_end"]),
-                        "--eps-decay-steps", str(HPARAMS["eps_decay_steps"]),
-                    ]
-                )
             _run_subprocess_with_retries(
                 train_cmd,
                 model_prefix=model_variant,
@@ -650,8 +605,6 @@ def _run_single_model(
                 "--save-telemetry",
                 *safety_flags,
             ]
-            if v2_mode:
-                eval_cmd.extend(["--v2-log-dir", str(outputs_root / "logs" / "v2")])
             _run_subprocess_with_retries(
                 eval_cmd,
                 model_prefix=model_variant,
@@ -692,9 +645,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--models",
         nargs="+",
-        default=list(PENDING_MODELS),
+        default=list(MODEL_VARIANTS),
         choices=MODEL_VARIANTS,
-        help="Models to execute (default: the 4 pending D3QN models only).",
+        help="Models to execute (default: all 5 RL model variants).",
     )
     parser.add_argument(
         "--workers",
@@ -711,13 +664,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--config",
         type=str,
-        default=None,
-        help="Path to JSON config (defaults to configs/resco_4x4_v2.json with --v2, else configs/default.json).",
-    )
-    parser.add_argument(
-        "--v2",
-        action="store_true",
-        help="Use configs/resco_4x4_v2.json and route all outputs under outputs/checkpoints/v2 and outputs/logs/v2.",
+        default=str(REPO_ROOT / "configs" / "default.json"),
+        help="Path to JSON config (default: configs/default.json).",
     )
     parser.add_argument(
         "--backend",
@@ -751,18 +699,11 @@ def main() -> None:
     models = list(args.models)
     ordered_keys = [(network, m) for m in MODEL_VARIANTS]
 
-    if args.config is not None:
-        config_path = Path(args.config)
-    elif args.v2:
-        config_path = REPO_ROOT / "configs" / "resco_4x4_v2.json"
-    else:
-        config_path = REPO_ROOT / "configs" / "default.json"
-
-    cfg = load_default_config(str(config_path))
-    v2_mode = bool(args.v2) or str(cfg.get("arch_version", "v1")).lower() == "v2"
+    config_path = Path(args.config)
+    load_default_config(str(config_path))
 
     outputs_root = REPO_ROOT / "outputs"
-    status_dir = outputs_root / "logs" / "v2" if v2_mode else outputs_root / "logs"
+    status_dir = outputs_root / "logs"
     status_csv = status_dir / f"{network}_mixed_queue_status.csv"
     status_map = _load_existing_status(status_csv)
     safety_monitor = HardwareSafetyMonitor(safety_cfg, check_path=outputs_root, log_fn=_log)
@@ -775,7 +716,7 @@ def main() -> None:
         effective_env_workers = str(max(1, total_auto // workers))
 
     _log(
-        f"Starting local mixed queue for {network} (v2={v2_mode}, config={config_path.name}, "
+        f"Starting local mixed queue for {network} (config={config_path.name}, "
         f"models={models}, model_workers={workers}, env_workers={effective_env_workers}, "
         f"backend={args.backend}, max_retries={args.max_retries}) on "
         f"{'CUDA: ' + torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CPU'}"
@@ -791,7 +732,6 @@ def main() -> None:
                     network=network,
                     model_variant=model_variant,
                     config_path=config_path,
-                    v2_mode=v2_mode,
                     backend=args.backend,
                     env_workers=effective_env_workers,
                     status_csv=status_csv,
@@ -814,7 +754,6 @@ def main() -> None:
                         network=network,
                         model_variant=model_variant,
                         config_path=config_path,
-                        v2_mode=v2_mode,
                         backend=args.backend,
                         env_workers=effective_env_workers,
                         status_csv=status_csv,
@@ -835,7 +774,7 @@ def main() -> None:
         # Cross-platform cleanup of any lingering SUMO processes once all workers have exited.
         cleanup_sumo_processes(only_children=False)
 
-    _build_and_print_leaderboard(outputs_root, network, list(MODEL_VARIANTS), v2_mode=v2_mode)
+    _build_and_print_leaderboard(outputs_root, network, list(MODEL_VARIANTS))
     _log(f"Queue status persisted to: {status_csv}")
     if any_failed:
         sys.exit(1)

@@ -6,15 +6,17 @@ from typing import List, TypedDict
 import numpy as np
 
 # Contract 1: Observation & Action-Mask Constants
-OBS_DIM = 33
-NUM_LANES = 8
+OBS_DIM = 59
+NUM_LANES = 12
 MAX_PHASES = 8
 
-SLICE_VEH_COUNTS = slice(0, 8)
-SLICE_QUEUES = slice(8, 16)
-SLICE_PHASE_ONEHOT = slice(16, 24)
-SLICE_ELAPSED_GREEN = slice(24, 25)
-SLICE_MAX_WAITS = slice(25, 33)
+SLICE_VEH_COUNTS = slice(0, 12)
+SLICE_QUEUES = slice(12, 24)
+SLICE_MAX_WAITS = slice(24, 36)
+SLICE_OUT_QUEUES = slice(36, 48)
+SLICE_PHASE_ONEHOT = slice(48, 56)
+SLICE_ELAPSED_GREEN = slice(56, 57)
+SLICE_SPATIAL_COORDS = slice(57, 59)
 
 MASK_ALLOW = np.float32(0.0)
 MASK_BLOCK = np.float32(-1e9)
@@ -26,7 +28,7 @@ def load_default_config(path: str = "configs/default.json") -> dict:
 
 
 def get_config_num_lanes(cfg: dict) -> int:
-    """Read configured lane count supporting both 'max_lanes' (v2) and 'num_lanes' (v1)."""
+    """Read configured incoming lane slot count from observation config."""
     obs_cfg = cfg["observation"]
     return int(obs_cfg.get("max_lanes", obs_cfg["num_lanes"]))
 
@@ -42,10 +44,10 @@ class StepInfo(TypedDict):
     mask_approved: bool
     phase_switched: bool
     lane_ids: List[str]
-    lane_vehicle_counts: List[float]   # length 8, raw vehicle counts
-    lane_queues: List[float]           # length 8, halting vehicle counts
-    lane_delays: List[float]           # length 8, average vehicle delay (s)
-    lane_max_waits: List[float]        # length 8, longest-waiting vehicle (s)
+    lane_vehicle_counts: List[float]   # length NUM_LANES, raw vehicle counts
+    lane_queues: List[float]           # length NUM_LANES, halting vehicle counts
+    lane_delays: List[float]           # length NUM_LANES, average vehicle delay (s)
+    lane_max_waits: List[float]        # length NUM_LANES, longest-waiting vehicle (s)
     step_throughput: int               # vehicles cleared during decision interval
     step_co2_mg: float                 # total CO2 emitted during interval (mg)
     step_distance_m: float             # total vehicle distance traveled during interval (m)

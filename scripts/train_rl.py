@@ -48,7 +48,6 @@ def save_training_state(filepath: str, agent: D3QNAgent, episode: int, global_st
             "train_steps": agent.train_steps,
             "dueling": agent.dueling,
             "double_dqn": agent.double_dqn,
-            "arch_version": agent.arch_version,
             "state_dim": agent.state_dim,
             "hidden_dim": agent.hidden_dim,
             "num_actions": agent.num_actions,
@@ -104,8 +103,7 @@ def main():
     agent = D3QNAgent(
         state_dim=int(cfg["observation"]["state_dim"]),
         num_actions=num_actions,
-        hidden_dim=int(agent_cfg.get("hidden_dim", 128)),
-        arch_version=str(agent_cfg.get("arch_version", cfg.get("arch_version", "v1"))),
+        hidden_dim=int(agent_cfg.get("hidden_dim", 256)),
         lr=args.lr,
         gamma=args.gamma,
         batch_size=args.batch_size,

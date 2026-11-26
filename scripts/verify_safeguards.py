@@ -123,7 +123,7 @@ def test_low_disk_and_ram_critical() -> None:
 
 def test_nan_weight_and_vanilla_dqn_sync_guards() -> None:
     configure_cuda_safety(0.80)
-    agent = D3QNAgent(state_dim=59, num_actions=8, hidden_dim=256, arch_version="v2", batch_size=4, buffer_capacity=32, device="cpu")
+    agent = D3QNAgent(state_dim=59, num_actions=8, hidden_dim=256, batch_size=4, buffer_capacity=32, device="cpu")
     assert check_module_weights_finite(agent.online_net)
 
     # Inject NaN reward to verify NaN-guard skips optimizer step without poisoning weights.

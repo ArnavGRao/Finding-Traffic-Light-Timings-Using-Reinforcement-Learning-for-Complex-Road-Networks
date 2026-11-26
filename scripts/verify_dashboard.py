@@ -213,7 +213,7 @@ def verify_streamlit_apptest(ckpt_path: Path) -> None:
     ):
         assert expected in metric_map, f"Missing KPI metric '{expected}' in {list(metric_map)}"
 
-    # Verify Altair / Vega-Lite charts include 8-lane data, 60s starvation rule, 3s/2s clearances, and 10s min_green.
+    # Verify Altair / Vega-Lite charts include 8-lane data, 60s starvation rule, 3s/2s clearances, and min_green.
     import pyarrow as pa
 
     charts = [e for e in at if "vega" in getattr(e, "type", "")]
@@ -229,7 +229,8 @@ def verify_streamlit_apptest(ckpt_path: Path) -> None:
 
     all_lanes_rendered = set()
     has_60s_marker = False
-    has_10s_min_green = False
+    expected_min_green = float(load_default_config()["shield"]["min_green_s"])
+    has_min_green = False
     has_yellow_3s = False
     has_all_red_2s = False
     for tbl in chart_tables:
@@ -238,8 +239,8 @@ def verify_streamlit_apptest(ckpt_path: Path) -> None:
         if "threshold" in tbl.columns and "label" in tbl.columns:
             if (tbl["threshold"] == 60.0).any() and tbl["label"].astype(str).str.contains("60s").any():
                 has_60s_marker = True
-        if "min_green" in tbl.columns and (tbl["min_green"] == 10.0).any():
-            has_10s_min_green = True
+        if "min_green" in tbl.columns and (tbl["min_green"] == expected_min_green).any():
+            has_min_green = True
         if "signal_state" in tbl.columns:
             states = set(tbl["signal_state"].astype(str).tolist())
             if "Yellow (3s)" in states:
@@ -249,7 +250,7 @@ def verify_streamlit_apptest(ckpt_path: Path) -> None:
 
     assert len(all_lanes_rendered) == 8, f"Expected 8 lanes in charts, got {all_lanes_rendered}"
     assert has_60s_marker, "Missing W_thresh = 60s starvation threshold marker in charts."
-    assert has_10s_min_green, "Missing t_min_green = 10s constraint marker in charts."
+    assert has_min_green, f"Missing t_min_green = {expected_min_green:.0f}s constraint marker in charts."
     assert has_yellow_3s and has_all_red_2s, "Missing 3s Yellow / 2s All-Red clearance transitions in timeline."
 
     # Verify Step Telemetry table matches TELEMETRY_COLUMNS and download button is present.

@@ -95,8 +95,8 @@ _NON_TELEMETRY_EXACT_STEMS: frozenset[str] = frozenset(
         "summary_mu_sigma",
         "master_results_summary",
         "master_all_eval_per_seed",
-        "v2_results_summary",
-        "v2_all_eval_per_seed",
+        "results_summary",
+        "all_eval_per_seed",
     }
 )
 
@@ -118,7 +118,7 @@ def _is_companion_file(path: Path) -> bool:
         return True
     if stem.endswith(_NON_TELEMETRY_SUFFIXES):
         return True
-    if stem.startswith(("combined_", "master_results", "v2_results")):
+    if stem.startswith(("combined_", "master_results", "results_summary")):
         return True
     return False
 
@@ -458,16 +458,7 @@ class LiveRolloutSession:
         self.error_message = None
         self.exported_files = None
 
-        resolved_config_path = Path(config_path)
-        if checkpoint_path and resolved_config_path.name == "default.json":
-            try:
-                ckpt_meta = inspect_checkpoint_architecture(checkpoint_path)
-                v2_cfg_path = REPO_ROOT / "configs" / "resco_4x4_v2.json"
-                if ckpt_meta.get("arch_version") == "v2" and v2_cfg_path.exists():
-                    resolved_config_path = v2_cfg_path
-            except Exception:
-                pass
-        self.cfg = load_default_config(str(resolved_config_path))
+        self.cfg = load_default_config(str(config_path))
         resolved_key = resolve_controller_key(controller_key)
         spec = CONTROLLER_SPECS[resolved_key]
 

@@ -5,16 +5,14 @@ import torch.nn as nn
 class VanillaQNetwork(nn.Module):
     def __init__(
         self,
-        state_dim: int = 33,
+        state_dim: int = 59,
         num_actions: int = 4,
-        hidden_dim: int = 128,
-        arch_version: str = "v1",
+        hidden_dim: int = 256,
     ):
         super().__init__()
         self.state_dim = int(state_dim)
         self.num_actions = int(num_actions)
         self.hidden_dim = int(hidden_dim)
-        self.arch_version = str(arch_version)
         self.net = nn.Sequential(
             nn.Linear(self.state_dim, self.hidden_dim),
             nn.ReLU(),
@@ -30,37 +28,23 @@ class VanillaQNetwork(nn.Module):
 class DuelingQNetwork(nn.Module):
     def __init__(
         self,
-        state_dim: int = 33,
+        state_dim: int = 59,
         num_actions: int = 4,
-        hidden_dim: int = 128,
-        arch_version: str = "v1",
+        hidden_dim: int = 256,
     ):
         super().__init__()
         self.state_dim = int(state_dim)
         self.num_actions = int(num_actions)
         self.hidden_dim = int(hidden_dim)
-        self.arch_version = str(arch_version).strip().lower()
 
-        if self.arch_version == "v2":
-            self.feature_layer = nn.Sequential(
-                nn.Linear(self.state_dim, self.hidden_dim),
-                nn.LayerNorm(self.hidden_dim),
-                nn.ReLU(),
-                nn.Linear(self.hidden_dim, self.hidden_dim),
-                nn.LayerNorm(self.hidden_dim),
-                nn.ReLU(),
-            )
-        elif self.arch_version == "v1":
-            self.feature_layer = nn.Sequential(
-                nn.Linear(self.state_dim, self.hidden_dim),
-                nn.ReLU(),
-                nn.Linear(self.hidden_dim, self.hidden_dim),
-                nn.ReLU(),
-            )
-        else:
-            raise ValueError(
-                f"Unsupported arch_version '{arch_version}'. Expected 'v1' or 'v2'."
-            )
+        self.feature_layer = nn.Sequential(
+            nn.Linear(self.state_dim, self.hidden_dim),
+            nn.LayerNorm(self.hidden_dim),
+            nn.ReLU(),
+            nn.Linear(self.hidden_dim, self.hidden_dim),
+            nn.LayerNorm(self.hidden_dim),
+            nn.ReLU(),
+        )
 
         stream_dim = max(1, self.hidden_dim // 2)
         self.value_stream = nn.Sequential(

@@ -90,24 +90,16 @@ def build_master_csvs(
     eval_root: Path,
     master_per_seed_csv: Path,
     master_summary_csv: Path,
-    v2_eval_root: Path | None = None,
 ) -> tuple[int, int]:
     if not eval_root.exists():
         raise FileNotFoundError(f"Evaluation directory not found: {eval_root}")
 
-    group_map: dict[tuple[str, str, str], Path] = {}
-    for root_dir in (eval_root, v2_eval_root):
-        if root_dir is None or not root_dir.exists():
-            continue
-        for net_dir in sorted(p for p in root_dir.iterdir() if p.is_dir()):
-            for regime_dir in sorted(p for p in net_dir.iterdir() if p.is_dir()):
-                for model_dir in sorted(p for p in regime_dir.iterdir() if p.is_dir()):
-                    # Later root (v2_eval_root) overrides earlier root (v1 eval_root) for the same (network, model, regime).
-                    group_map[(net_dir.name, model_dir.name, regime_dir.name)] = model_dir
+    groups: list[tuple[str, str, str, Path]] = []
+    for net_dir in sorted(p for p in eval_root.iterdir() if p.is_dir()):
+        for regime_dir in sorted(p for p in net_dir.iterdir() if p.is_dir()):
+            for model_dir in sorted(p for p in regime_dir.iterdir() if p.is_dir()):
+                groups.append((net_dir.name, model_dir.name, regime_dir.name, model_dir))
 
-    groups: list[tuple[str, str, str, Path]] = [
-        (net, model, regime, path) for (net, model, regime), path in group_map.items()
-    ]
     groups.sort(key=lambda item: _sort_key_group(item[0], item[1], item[2]))
 
     per_seed_rows: list[dict[str, Any]] = []
@@ -190,16 +182,10 @@ def build_master_csvs(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Concatenate all evaluation CSVs into master CSV files.")
     parser.add_argument("--eval-root", type=Path, default=REPO_ROOT / "outputs/logs/eval_50_seeds")
-    parser.add_argument(
-        "--v2-eval-root",
-        type=Path,
-        default=REPO_ROOT / "outputs/logs/v2/eval_50_seeds",
-        help="Optional v2 evaluation root whose (network, model, regime) groups override v1 groups when present.",
-    )
     parser.add_argument("--master-per-seed", type=Path, default=REPO_ROOT / "outputs/logs/master_all_eval_per_seed.csv")
     parser.add_argument("--master-summary", type=Path, default=REPO_ROOT / "outputs/logs/master_results_summary.csv")
     args = parser.parse_args()
-    build_master_csvs(args.eval_root, args.master_per_seed, args.master_summary, v2_eval_root=args.v2_eval_root)
+    build_master_csvs(args.eval_root, args.master_per_seed, args.master_summary)
 
 
 if __name__ == "__main__":

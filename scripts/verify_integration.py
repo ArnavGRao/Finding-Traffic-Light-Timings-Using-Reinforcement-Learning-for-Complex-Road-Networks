@@ -1,12 +1,11 @@
-"""Integration smoke test across single-intersection and RESCO 4x4 networks (v1 & v2).
+"""Integration smoke test across single-intersection and RESCO 4x4 networks.
 
 Verifies:
-1. Multi-agent SafetyShieldedTrafficEnv wrapping across all 16 RESCO 4x4 ts_ids
-   with configured R^33 (v1) or R^59 (v2) observations and action masks per agent.
-2. All 4 ablation variants (Models A, B, C, D) on both networks for 500s episodes.
+1. Single-agent and multi-agent SafetyShieldedTrafficEnv wrapping with R^59 observations and action masks.
+2. All 4 ablation variants (Models A, B, C, D) on both networks.
 3. Action masks applied during both batched/single action selection and masked Double-DQN Y_t.
 4. Prioritized Experience Replay updates executing cleanly on CUDA (or CPU fallback).
-5. Checkpoint save/reload integrity including v1/v2 architecture metadata.
+5. Checkpoint save/reload integrity including architecture metadata.
 6. All 7 evaluation metrics logged by src/utils/metrics.py (TraCIMetricsLogger).
 """
 
@@ -51,7 +50,7 @@ NETWORK_CONFIGS = {
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run D3QN integration smoke test for v1 or v2 configs.")
+    parser = argparse.ArgumentParser(description="Run D3QN integration smoke test.")
     parser.add_argument("--config", type=str, default=str(REPO_ROOT / "configs/default.json"))
     parser.add_argument("--backend", type=str, default="auto", choices=("auto", "libsumo", "traci"))
     parser.add_argument("--num-seconds", type=int, default=500)
@@ -64,7 +63,6 @@ def verify_masked_double_dqn_on_device(
     state_dim: int,
     num_actions: int,
     hidden_dim: int,
-    arch_version: str,
 ) -> None:
     """Verify Double-DQN target Y_t ignores blocked (-1e9) actions on the active device."""
     import torch
@@ -75,7 +73,6 @@ def verify_masked_double_dqn_on_device(
         state_dim=state_dim,
         num_actions=num_actions,
         hidden_dim=hidden_dim,
-        arch_version=arch_version,
         gamma=0.9,
         dueling=True,
         double_dqn=True,
@@ -141,8 +138,7 @@ def run_episode_smoke_test(
 
     obs_dim = int(cfg["observation"]["state_dim"])
     agent_cfg = cfg.get("agent", {})
-    hidden_dim = int(agent_cfg.get("hidden_dim", 128))
-    arch_version = str(agent_cfg.get("arch_version", cfg.get("arch_version", "v1"))).lower()
+    hidden_dim = int(agent_cfg.get("hidden_dim", 256))
 
     base_env = sumo_rl.SumoEnvironment(
         net_file=str(REPO_ROOT / net_cfg["net_file"]),
@@ -177,7 +173,6 @@ def run_episode_smoke_test(
             state_dim=obs_dim,
             num_actions=num_actions,
             hidden_dim=hidden_dim,
-            arch_version=arch_version,
             batch_size=32,
             buffer_capacity=4096,
             dueling=variant["dueling"],
@@ -292,7 +287,6 @@ def run_episode_smoke_test(
                 state_dim=obs_dim,
                 num_actions=num_actions,
                 hidden_dim=hidden_dim,
-                arch_version=arch_version,
                 dueling=variant["dueling"],
                 double_dqn=variant["double_dqn"],
                 device=str(device),
@@ -337,20 +331,19 @@ def main() -> None:
     cfg = load_default_config(args.config)
     obs_dim = int(cfg["observation"]["state_dim"])
     agent_cfg = cfg.get("agent", {})
-    hidden_dim = int(agent_cfg.get("hidden_dim", 128))
-    arch_version = str(agent_cfg.get("arch_version", cfg.get("arch_version", "v1"))).lower()
+    hidden_dim = int(agent_cfg.get("hidden_dim", 256))
 
     print(
         f"Running D3QN integration smoke test | config={Path(args.config).name} | "
-        f"arch={arch_version} (obs={obs_dim}, hidden={hidden_dim}) | "
+        f"obs={obs_dim}, hidden={hidden_dim} | "
         f"backend={backend} | device={device} ({dev_desc})"
     )
 
     verify_masked_double_dqn_on_device(
-        device, state_dim=obs_dim, num_actions=4, hidden_dim=hidden_dim, arch_version=arch_version
+        device, state_dim=obs_dim, num_actions=4, hidden_dim=hidden_dim
     )
     verify_masked_double_dqn_on_device(
-        device, state_dim=obs_dim, num_actions=8, hidden_dim=hidden_dim, arch_version=arch_version
+        device, state_dim=obs_dim, num_actions=8, hidden_dim=hidden_dim
     )
     print(f"[PASS] Masked Double-DQN Y_t {device.type.upper()} checks (4-action and 8-action).")
 
